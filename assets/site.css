@@ -775,6 +775,23 @@ a:hover { text-decoration-thickness: 2px; }
 .mini-card .project-links { margin-top: 0.85rem; }
 .mini-card .project-links { margin-top: auto; padding-top: 0.85rem; }
 
+/* Card views: plain words / technical */
+.view-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.75rem; }
+.view-tabs button {
+  font: 700 0.85rem/1.2 var(--pixel);
+  color: var(--ink);
+  background: var(--chip);
+  border: 2px solid var(--line);
+  min-height: 32px;
+  padding: 0.25rem 0.65rem;
+  cursor: pointer;
+}
+.view-tabs button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.plain-view { font-size: 0.97rem; }
+.plain-view ul { padding-left: 1.15em; display: grid; gap: 0.55rem; max-width: 58ch; list-style: square; }
+.mini-card .plain-view { font-size: 0.92rem; color: var(--ink-2); }
+.project-card [hidden], .mini-card [hidden] { display: none !important; }
+
 /* 10. Skills, education, experience, certifications --------------------------------- */
 
 .bio-grid { display: grid; gap: 2.5rem; }

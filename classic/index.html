@@ -211,6 +211,13 @@
             <span class="card-stat">0 WRONG OK</span>
           </div>
           <h3 class="project-title">Bursa Filing Agent</h3>
+          <div class="plain-view">
+            <ul>
+              <li>Pulling company accounts out of long Bursa Malaysia reports is slow and easy to get wrong.</li>
+              <li>I built a program that reads each quarterly report and checks that the accounts balance before using any number.</li>
+              <li>On 11 real filings: 8 correct, 2 sent for human review, 1 unreadable scan caught. No wrong number was reported as correct.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Reads Bursa Malaysia quarterly reports and extracts the balance sheet. A guardrail checks that assets = liabilities + equity within 0.5% before any ratio is computed.</li>
@@ -244,6 +251,13 @@
             <span class="card-stat">RECALL@5 0.971</span>
           </div>
           <h3 class="project-title">Belanjawan Bot</h3>
+          <div class="plain-view">
+            <ul>
+              <li>Answering questions about Malaysia's national budget means digging through long official documents.</li>
+              <li>I built a chatbot that answers only from the official budget papers, cites the page for each fact, and says when they don't answer.</li>
+              <li>A better search method found the right passage for about 97% of test questions, up from 79%. The questions partly reuse the documents' wording, which helps.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>RAG chatbot over Malaysia's Budget 2026 and Budget 2027 documents. It answers only from the official Ministry of Finance PDFs, cites the page each fact came from, and says so when the documents don't answer.</li>
@@ -280,6 +294,13 @@
             <span class="card-stat">RECALL@5 0.667</span>
           </div>
           <h3 class="project-title">Semiconductor Datasheet RAG</h3>
+          <div class="plain-view">
+            <ul>
+              <li>Chip manuals hide key facts in dense tables. Does keeping tables whole help a search find the right answer?</li>
+              <li>I tested this on six public Texas Instruments chip manuals (the company makes chips in Melaka).</li>
+              <li>Keeping tables whole put the right answer in the top five for 20 of 30 questions, up from 13. The search is live online.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Compared table-aware chunking with plain page text on the same hybrid retriever (BM25 + bge-small-en-v1.5, Reciprocal Rank Fusion) over 6 public Texas Instruments datasheets (TI manufactures in Melaka).</li>
@@ -317,6 +338,13 @@
             <span class="card-stat">12,196 SERIES</span>
           </div>
           <h3 class="project-title">Real-Time Retail Demand Forecasting</h3>
+          <div class="plain-view">
+            <ul>
+              <li>A retailer needs to know tomorrow's demand for each product in each store to decide how much stock to keep.</li>
+              <li>I replayed 28 days of past Walmart sales as if arriving live, forecasting next-day demand for 12,196 product-store pairs, retraining weekly.</li>
+              <li>In simulated stores, the stock rules met 99.1% of demand from the shelf. The results are in a Power BI report and a live web dashboard.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Streamed 28 held-out days of Walmart M5 sales through Kafka into Spark Structured Streaming, landing events in a Hive-catalogued data lake and closing each business day only after control totals reconcile.</li>
@@ -351,6 +379,13 @@
             <span class="card-stat">N = 109,414 GRADS</span>
           </div>
           <h3 class="project-title">Graduate Salary & Wage Floor Model</h3>
+          <div class="plain-view">
+            <ul>
+              <li>Budget 2027 sets a RM2,500 wage floor for graduates. How many graduates earned that or less?</li>
+              <li>Using the 2024 national graduate study (109,414 first-degree graduates), I found 49.7% did, from 27.7% in computing to 77.2% in education.</li>
+              <li>Six simulated scenarios estimate the floor would raise the total graduate wage bill by 7.1% to 14.4%.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Analysed published salary bands for 109,414 first-degree graduates (KPT Graduate Tracer Study 2024) and found 49.7% earned RM2,500 or less (Budget 2027 graduate wage floor), ranging from 27.7% in ICT to 77.2% in education.</li>
@@ -383,6 +418,13 @@
             <span class="card-stat">776,577 ORDER LINES</span>
           </div>
           <h3 class="project-title">E-Commerce Churn & Market-Basket Intelligence</h3>
+          <div class="plain-view">
+            <ul>
+              <li>Online shops want to spot customers about to stop buying, and to know which products sell together.</li>
+              <li>I analysed real records of 776,577 order lines from 5,852 customers, only letting predictions see what was known at the time.</li>
+              <li>My prediction beat simply checking who bought recently, and I found 249 product-bundle rules. Grouping customers into types worked poorly.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Loaded UCI Online Retail II (5,852 customers, 2009–2011) into a PostgreSQL schema with RFM views and point-in-time SQL functions that cannot look past their cut-off date; 24 tests check the database invariants.</li>
@@ -436,6 +478,13 @@
               <figcaption>3 / 3 · Model check</figcaption>
             </figure>
           </div>
+          <div class="plain-view">
+            <ul>
+              <li>Firms spend money keeping staff, but rarely know who will leave or whether the spending pays off.</li>
+              <li>In real data on 1,116 employees, half of those paid partly off the books had left by 26 months, versus 54 for others. Probation mentoring showed no effect.</li>
+              <li>Across 45 cost scenarios, using my risk scores beat helping nobody or everybody in only 4. So the honest advice: test the programme first.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Kaplan–Meier curves, log-rank and cluster-robust tests (BH-corrected) and a Cox model on real survey data: grey-wage staff stay a median 26 months vs 54; probation mentoring shows no effect.</li>
@@ -488,6 +537,13 @@
               <figcaption>3 / 3 · Does it work?</figcaption>
             </figure>
           </div>
+          <div class="plain-view">
+            <ul>
+              <li>Price inspectors cannot visit every shop, so they need a shortlist of prices worth checking.</li>
+              <li>I compared 16.6 million real price records with the same item at similar shops nearby, producing a weekly list of 20 prices per district.</li>
+              <li>On planted 20% price rises that stayed, a simple method caught 21%; two fancier ones caught 9 to 11%. A flag is a lead, not proof.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Scored every KPDN PriceCatcher price from Jan to Oct 2026 (16.6M records, 7.4M shop-item-weeks) against the same item at similar shops nearby, and turned it into a weekly shortlist of 20 prices per district.</li>
@@ -533,6 +589,13 @@
               </a>
               <figcaption>2 / 2 · Model check</figcaption>
             </figure>
+          </div>
+          <div class="plain-view">
+            <ul>
+              <li>Who was likely to win the Mobile Legends Malaysia Season 18 playoffs?</li>
+              <li>I used all 56 regular-season results, checked against Liquipedia (an esports results site), and simulated the playoffs 50,000 times.</li>
+              <li>SRG won the title in 62.9% of simulations. A review found the model's test score too optimistic, so the report shows a stricter one beside it.</li>
+            </ul>
           </div>
           <div class="project-desc">
             <ul>
@@ -592,6 +655,13 @@
               <figcaption>4 / 4 · New lines</figcaption>
             </figure>
           </div>
+          <div class="plain-view">
+            <ul>
+              <li>Did free fares and network changes actually affect how many people ride Klang Valley trains?</li>
+              <li>I compared daily riders on seven lines (2019 to August 2026) with the normal level expected around six dated events, then double-checked.</li>
+              <li>The June 2022 free month added 19% to 34% riders on three lines. LRT Shah Alam lost about 4 in 10 weekday riders once paid. My50's effect couldn't be measured.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Daily ridership on seven Klang Valley rail lines, 2019 to Aug 2026 (data.gov.my), including MRT Putrajaya and the new LRT Shah Alam: for six dated events, each line is compared with a holiday-, Ramadan-, school-break- and trend-aware baseline, then checked against placebo dates, the level just before, and KTM Komuter Utara as a comparison line.</li>
@@ -649,6 +719,13 @@
               </a>
               <figcaption>4 / 4 · What has changed</figcaption>
             </figure>
+          </div>
+          <div class="plain-view">
+            <ul>
+              <li>Which Malaysian households feel the most cost-of-living pressure?</li>
+              <li>I joined government price, income and budget data. A 17-item grocery basket costs RM143 to RM159 depending on the state; incomes differ far more.</li>
+              <li>Assuming four baskets a month, that takes 30.8% of a bottom-tenth income in Kelantan versus 10.6% in Selangor.</li>
+            </ul>
           </div>
           <div class="project-desc">
             <ul>
@@ -708,6 +785,13 @@
               <figcaption>4 / 4 · What it means for Malaysia</figcaption>
             </figure>
           </div>
+          <div class="plain-view">
+            <ul>
+              <li>Korea proposes huge 2027 spending on AI and chips. Can the current chip boom pay for it?</li>
+              <li>I joined over 26 years of official trade, tax and economy data to test this.</li>
+              <li>Chip export value grew about tenfold from early 2023, with 55% of the rise from higher prices. The plan needs 3.0 times 2024's corporate tax.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Joins Bank of Korea ECOS monthly chip export value, price and volume indices (2000 to 2026) with UN Comtrade, OECD tax revenue and World Bank data, to test whether a chip boom can pay for Korea's proposed 2027 AI and chip megaprojects (21.3 trillion won, up 97.2%).</li>
@@ -740,6 +824,13 @@
             <span class="card-stat">SIMULATION STUDY</span>
           </div>
           <h3 class="project-title">Multi-Channel Retail Demand & Marketing ROI</h3>
+          <div class="plain-view">
+            <ul>
+              <li>Which promotion should a shop run, and how much should it spend on advertising?</li>
+              <li>I built a study of a made-up 12-store Malaysian chain with simulated sales, so the true answers are known. The festive calendar and price index are real.</li>
+              <li>My methods recovered the true promotion effects and best budget, but could not pin down the most that advertising can achieve.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Asks which promotion to run, where to move media budget and how much to spend for a simulated 12-store Malaysian chain. The sales and spend come from a generator with known true parameters; the festive calendar and OpenDOSM CPI are real.</li>
@@ -773,6 +864,13 @@
             <span class="card-stat">320 MONTHS • 51 DAX</span>
           </div>
           <h3 class="project-title">DOSM Trade Engine</h3>
+          <div class="plain-view">
+            <ul>
+              <li>Malaysia's official trade figures need cleaning and checking before they can tell a clear story.</li>
+              <li>I built a three-step process turning three public tables into a tidy dataset covering 320 months of trade, January 2000 to August 2026.</li>
+              <li>It flags 8 unusual export months and 25 sector jumps or drops, and stops automatically if a check fails.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Built a 3-step Python pipeline (ingest, transform, validate) converting 3 OpenDOSM tables into star-schema fact and dimension tables covering 320 months of Malaysian trade (Jan 2000–Aug 2026) and 3,190 month-by-sector rows.</li>
@@ -806,6 +904,13 @@
             <span class="card-stat">2X/WK AUTOMATED ETL</span>
           </div>
           <h3 class="project-title">BudiPulse: Fuel Subsidy Tracker</h3>
+          <div class="plain-view">
+            <ul>
+              <li>How far are market fuel prices above the BUDI MADANI subsidised prices for RON95 and diesel?</li>
+              <li>I built a live dashboard tracking that weekly gap, refreshed automatically twice a week.</li>
+              <li>A calculator estimates your monthly fuel cost against the 300-litre subsidised quota.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Built and deployed a live dashboard tracking the weekly gap between market fuel prices and BUDI MADANI subsidised caps for RON95 and diesel, refreshed twice weekly by a scheduled GitHub Actions ETL job.</li>
@@ -840,6 +945,13 @@
             <span class="card-stat">ADJ. R² = 0.640</span>
           </div>
           <h3 class="project-title">Smartphone Purchase Intention Study (FYP)</h3>
+          <div class="plain-view">
+            <ul>
+              <li>What makes someone want to buy a particular smartphone?</li>
+              <li>For my final-year project, I analysed 100 survey responses with a statistical model that explained 64.0% of the differences in buying intention.</li>
+              <li>Product features and brand image were the strongest factors, and the standard checks on the model passed.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Built a Multiple Linear Regression (MLR) model on 100 respondents (sample size determined via G*Power) that explained 64.0% of variance in purchase intention (adj. R² = 0.640).</li>
@@ -869,6 +981,13 @@
             <span class="card-stat">7,043 CUSTOMERS</span>
           </div>
           <h3 class="project-title">Telco Customer Churn Dashboard (DSC651)</h3>
+          <div class="plain-view">
+            <ul>
+              <li>A phone company wants to know which customers cancel, and when.</li>
+              <li>I analysed 7,043 customers from an IBM sample dataset: 26.54% had left, and 88.55% of those were on month-to-month contracts.</li>
+              <li>1,037 customers left within their first year, so newer customers are the risk group.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Analysed 7,043 IBM Telco customers in Power BI and uncovered an overall 26.54% customer churn rate.</li>
@@ -901,6 +1020,13 @@
             <span class="card-stat">53 AUTOMATED TESTS</span>
           </div>
           <h3 class="project-title">WealthWatch: Personal Finance Tracker</h3>
+          <div class="plain-view">
+            <ul>
+              <li>People want a clear monthly picture of their money, broken down by category.</li>
+              <li>I built a live tracker showing income, expenses and category totals, with secure sign-in keeping each person's data separate.</li>
+              <li>It is online, and 53 automated tests check that the behind-the-scenes service works.</li>
+            </ul>
+          </div>
           <div class="project-desc">
             <ul>
               <li>Built and deployed a live finance tracker serving monthly income, expense, and per-category totals from SQL aggregation queries on PostgreSQL through a 5-endpoint FastAPI service.</li>
@@ -939,84 +1065,98 @@
     <div class="mini-grid">
         <article class="mini-card">
           <h3 class="mini-title">SpaceX Falcon 9 Landing Prediction</h3>
+          <p class="plain-view">Predicts whether a SpaceX Falcon 9 booster will land, using 90 past launches. The models were right on 83.3% of test launches.</p>
           <p class="mini-desc">IBM Data Science capstone: predicts first-stage landings across 90 launches. Four tuned classifiers reach 83.3% test accuracy, and the Decision Tree has the best cross-validation score at 86.3%.</p>
           <div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">SQL</span><span class="tech-pill">Folium</span><span class="tech-pill">Plotly Dash</span><span class="tech-pill">scikit-learn</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/ibm-ds-capstone-spacex" target="_blank" rel="noopener" class="project-link" aria-label="SpaceX Falcon 9 Landing Prediction: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">Program Risk MY</h3>
+          <p class="plain-view">Ranks fields of study by how risky they are for Malaysian graduates, using national survey data from 2020 to 2025, and forecasts ahead.</p>
           <p class="mini-desc">Field-of-study risk index and forecast for Malaysian graduates, built on MOHE Graduate Tracer Study data (2020–2025).</p>
           <div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">Streamlit</span><span class="tech-pill">Forecasting</span></div>
           <div class="project-links"><a href="https://programriskmy.streamlit.app/" target="_blank" rel="noopener" class="project-link" aria-label="Program Risk MY: live site">Live →</a><a href="https://github.com/Downey112/program-risk-my" target="_blank" rel="noopener" class="project-link" aria-label="Program Risk MY: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">PriceCatcher Retail Pricing</h3>
+          <p class="plain-view">Looks at how grocery prices differ between shops and types of store, using more than 20 million government price records.</p>
           <p class="mini-desc">Grocery price dispersion and store-format gap model across 20M+ PriceCatcher records.</p>
           <div class="tech-stack"><span class="tech-pill">DuckDB</span><span class="tech-pill">Fixed-effects OLS</span><span class="tech-pill">Power BI (34 measures)</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/pricecatcher-retail-pricing" target="_blank" rel="noopener" class="project-link" aria-label="PriceCatcher Retail Pricing: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">EV Conformal</h3>
+          <p class="plain-view">Stress-tests a published way of putting uncertainty ranges on electric-vehicle charging forecasts.</p>
           <p class="mini-desc">Stress-tests conformal prediction intervals for hierarchical EV charging forecasts, re-examining arXiv:2610.13588.</p>
           <div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">Conformal Prediction</span><span class="tech-pill">Hierarchical Forecasting</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/ev-conformal" target="_blank" rel="noopener" class="project-link" aria-label="EV Conformal: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">Audit Fraud Detection</h3>
+          <p class="plain-view">Looks for suspicious patterns in more than a million transactions, where fraud is rare.</p>
           <p class="mini-desc">End-to-end anomaly and fraud detection pipeline on 1M+ imbalanced transactions.</p>
           <div class="tech-stack"><span class="tech-pill">SMOTE</span><span class="tech-pill">Logistic Regression</span><span class="tech-pill">Neural Networks</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/audit-fraud-detection" target="_blank" rel="noopener" class="project-link" aria-label="Audit Fraud Detection: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">ESG Multi-Agent Auditor</h3>
+          <p class="plain-view">A design where several AI helpers work together to audit companies' reported greenhouse gas emissions.</p>
           <p class="mini-desc">Event-driven multi-agent architecture for auditing corporate greenhouse gas emissions (Scope 1, 2 and 3).</p>
           <div class="tech-stack"><span class="tech-pill">Multi-Agent AI</span><span class="tech-pill">Gemini Enterprise Agent Platform</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/esg-multiagent-auditor" target="_blank" rel="noopener" class="project-link" aria-label="ESG Multi-Agent Auditor: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">Belanjawan 2027 Wage Cost Model</h3>
+          <p class="plain-view">A spreadsheet showing what the new wage levels mean for employer costs and workers' take-home pay.</p>
           <p class="mini-desc">Formula-driven payroll and fiscal model of employer cost and take-home pay across the Budget 2027 wage tiers (RM2,000, RM2,500, RM3,400).</p>
           <div class="tech-stack"><span class="tech-pill">Excel</span><span class="tech-pill">Payroll Modelling</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/belanjawan-2027-wage-cost-model" target="_blank" rel="noopener" class="project-link" aria-label="Belanjawan 2027 Wage Cost Model: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">Malaysia Inclusive Economy Blueprint</h3>
+          <p class="plain-view">An interactive site for trying out fairer tax and spending ideas, step-by-step living wages, and safety nets for low-cost public housing residents.</p>
           <p class="mini-desc">Interactive policy simulator modelling progressive fiscal reforms, living-wage staircases and PPR urban safety nets.</p>
           <div class="tech-stack"><span class="tech-pill">Interactive SPA</span><span class="tech-pill">Data Visualisation</span></div>
           <div class="project-links"><a href="https://Downey112.github.io/malaysia-inclusive-economy-blueprint/" target="_blank" rel="noopener" class="project-link" aria-label="Malaysia Inclusive Economy Blueprint: live site">Live →</a><a href="https://github.com/Downey112/malaysia-inclusive-economy-blueprint" target="_blank" rel="noopener" class="project-link" aria-label="Malaysia Inclusive Economy Blueprint: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">Perasaan Malaysia</h3>
+          <p class="plain-view">Every day it automatically saves Malaysia's official 7-day weather forecast into an online spreadsheet.</p>
           <p class="mini-desc">Automated daily ETL pulling MetMalaysia 7-day weather forecasts from the data.gov.my API into Google Sheets.</p>
           <div class="tech-stack"><span class="tech-pill">GitHub Actions</span><span class="tech-pill">data.gov.my API</span><span class="tech-pill">Google Sheets</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/perasaan-malaysia" target="_blank" rel="noopener" class="project-link" aria-label="Perasaan Malaysia: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">Antigravity GitHub Ecosystem</h3>
+          <p class="plain-view">An automated helper that keeps my code projects healthy: checking outdated software, sorting issues and reviewing my portfolio.</p>
           <p class="mini-desc">Repository maintenance agent for dependency audits, issue triage and portfolio health checks.</p>
           <div class="tech-stack"><span class="tech-pill">GitHub Actions</span><span class="tech-pill">Automation</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/antigravity-github-ecosystem" target="_blank" rel="noopener" class="project-link" aria-label="Antigravity GitHub Ecosystem: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">free-worker</h3>
+          <p class="plain-view">Sends each task to a free AI service that still has usage left, and switches automatically when one runs out.</p>
           <p class="mini-desc">Read-only MCP worker for Claude Code that sends each task to the first free AI model with quota left (Antigravity, Gemini, Groq, Mistral, OpenRouter) and falls back automatically when one runs out.</p>
           <div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">MCP</span><span class="tech-pill">Claude Code</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/free-worker" target="_blank" rel="noopener" class="project-link" aria-label="free-worker: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">threads-mcp</h3>
+          <p class="plain-view">Lets my AI assistant search and read Threads (Meta's social app) for topic research, with results saved as a spreadsheet.</p>
           <p class="mini-desc">Read-only connector to the official Threads (Meta) API for topic analysis in Claude Code: keyword and topic-tag search, profile lookups, replies and insights, with CSV export.</p>
           <div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">MCP</span><span class="tech-pill">Threads API</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/threads-mcp" target="_blank" rel="noopener" class="project-link" aria-label="threads-mcp: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">GAIA Agent (Hugging Face Agents Course)</h3>
+          <p class="plain-view">An AI assistant that searches the web, reads files and understands images, audio and videos to answer questions. Scored 85% (17 of 20) on a test.</p>
           <p class="mini-desc">Final-assignment agent that scored 85% (17/20) on level-1 GAIA questions: a code-writing agent that searches the web, reads Wikipedia tables, and understands images, audio, spreadsheets and YouTube videos.</p>
           <div class="tech-stack"><span class="tech-pill">smolagents</span><span class="tech-pill">Gemini API</span><span class="tech-pill">GAIA 85%</span></div>
           <div class="project-links"><a href="https://github.com/Downey112/hf-agents-course-gaia" target="_blank" rel="noopener" class="project-link" aria-label="GAIA Agent: GitHub repository">GitHub →</a></div>
         </article>
         <article class="mini-card">
           <h3 class="mini-title">The Residual</h3>
+          <p class="plain-view">A blog digging into Malaysian open data to find what the headlines leave out.</p>
           <p class="mini-desc">Analytics blog exploring the residual in Malaysian open data: the part the headline leaves out.</p>
           <div class="tech-stack"><span class="tech-pill">Vercel</span><span class="tech-pill">Data Writing</span></div>
           <div class="project-links"><a href="https://the-residual-lilac.vercel.app" target="_blank" rel="noopener" class="project-link" aria-label="The Residual: live site">Live →</a><a href="https://github.com/Downey112/the-residual" target="_blank" rel="noopener" class="project-link" aria-label="The Residual: GitHub repository">GitHub →</a></div>
@@ -1242,5 +1382,6 @@
     }
   })();
   </script>
+  <script src="../assets/card-views.js"></script>
 </body>
 </html>
