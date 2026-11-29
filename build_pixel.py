@@ -299,6 +299,17 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px dashed
 .project-footer>span{font-family:'Silkscreen',monospace;font-size:8px;background:#fff;
   border:1px solid #9ec3e8;border-radius:6px;padding:2px 7px;color:#2e4a6e}
 
+/* ---------- card views: plain words / technical ---------- */
+.view-tabs{display:flex;gap:4px;margin:0 0 7px}
+.view-tabs button{font-family:'Silkscreen',monospace;font-size:9px;cursor:pointer;color:#0d2a4a;
+  background:linear-gradient(#a5d3f5,#5f9bd0);border:2px outset #7ab5e8;border-radius:7px;padding:5px 10px;min-height:28px}
+.view-tabs button[aria-pressed="true"]{background:linear-gradient(#ffe28a,#ffab3d);border-style:inset;border-color:#ffd23f;color:#5a3200}
+.plain-view{font-size:11.5px}
+.plain-view ul{margin:4px 0 8px;padding-left:17px;list-style:square}
+.plain-view li{margin-bottom:5px}
+.mini-card .plain-view{font-size:10.5px}
+.proj [hidden],.mini-card [hidden]{display:none!important}
+
 /* ---------- left column: about / stats / contact / certs ---------- */
 .aboutme{font-size:10.5px}
 .hero-actions{margin-top:9px;display:flex;flex-direction:column;gap:7px}
@@ -431,6 +442,7 @@ def project_box(card, index: int) -> str:
     label_tag = card.select_one(".card-label")
     shots_tag = card.select_one(".project-shots")
     desc_html = req(card, ".project-desc", "project description").decode_contents()
+    plain_tag = req(card, ".plain-view", "plain-words view")
     tech_tag = card.select_one(".tech-stack")
     foot_tag = card.select_one(".project-footer")
 
@@ -457,6 +469,7 @@ def project_box(card, index: int) -> str:
     parts.append('<div class="bd">')
     if shots_tag is not None:
         parts.append(fixpaths(str(shots_tag)))
+    parts.append(str(plain_tag))
     parts.append(f'<div class="project-desc">{desc_html}</div>')
     if tech_tag is not None:
         parts.append(fixpaths(str(tech_tag)))
@@ -475,6 +488,7 @@ def mini_item(card) -> str:
     out = (
         '<article class="mini-card">'
         f'<h3 class="mini-title">{title_html}</h3>'
+        f'{req(card, ".plain-view", "mini plain-words view")}'
         f'<p class="mini-desc">{desc_html}</p>'
     )
     if tech_tag is not None:
@@ -828,6 +842,7 @@ def main() -> int:
     )
     body_parts.append("</div>")  # page
     body_parts.append(SCRIPT)
+    body_parts.append('<script src="assets/card-views.js"></script>')
     body_parts.append("</body>\n</html>")
 
     page = "\n".join(head_parts + body_parts) + "\n"
