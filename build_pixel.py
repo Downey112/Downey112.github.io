@@ -94,6 +94,337 @@ SKYLINE_SVG = (
     '</svg>'
 )
 
+CUBES_SCRIPT = """<script>
+(function () {
+  'use strict';
+
+  var canvas = document.getElementById('bg-cubes');
+  if (!canvas || !canvas.getContext) return;
+
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq && mq.matches) return;
+
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var TILE = 16;
+  var HALF = 8;
+  var R = 7;
+  var H = 3.5;
+  var RADIUS = 110;
+  var RADIUS_SQ = RADIUS * RADIUS;
+  var MAX_RISE = 6;
+  var MAX_SCALE = 0.30;
+  var EPS = 0.001;
+  var HALF_PI = Math.PI * 0.5;
+  var INV_SQRT2 = Math.SQRT1_2;
+
+  var BG = '#9ec3e8';
+  var STROKE = '#8fb6d6';
+  var TOP_RGB = [223, 240, 255];
+  var LEFT_RGB = [188, 215, 239];
+  var RIGHT_RGB = [169, 205, 236];
+
+  var viewW = 0;
+  var viewH = 0;
+  var dpr = 1;
+  var cols = 0;
+  var rows = 0;
+  var lifts = new Float32Array(0);
+  var idlePattern = null;
+  var patScale = 1;
+
+  var ptrX = -9999;
+  var ptrY = -9999;
+  var ptrActive = false;
+  var rafId = 0;
+  var lastTime = 0;
+  var running = true;
+
+  function buildIdlePattern() {
+    var tilePx = Math.max(TILE, Math.round(TILE * dpr));
+    var tileCanvas = document.createElement('canvas');
+    tileCanvas.width = tilePx;
+    tileCanvas.height = tilePx;
+    var tctx = tileCanvas.getContext('2d');
+    if (!tctx) return null;
+
+    var s = tilePx / TILE;
+    tctx.setTransform(s, 0, 0, s, 0, 0);
+    tctx.fillStyle = BG;
+    tctx.fillRect(0, 0, TILE, TILE);
+    tctx.strokeStyle = STROKE;
+    tctx.lineWidth = 1;
+    tctx.lineJoin = 'miter';
+
+    tctx.fillStyle = '#dff0ff';
+    tctx.beginPath();
+    tctx.moveTo(8, 1);
+    tctx.lineTo(15, 4.5);
+    tctx.lineTo(8, 8);
+    tctx.lineTo(1, 4.5);
+    tctx.closePath();
+    tctx.fill();
+    tctx.stroke();
+
+    tctx.fillStyle = '#bcd7ef';
+    tctx.beginPath();
+    tctx.moveTo(1, 4.5);
+    tctx.lineTo(8, 8);
+    tctx.lineTo(8, 15);
+    tctx.lineTo(1, 11.5);
+    tctx.closePath();
+    tctx.fill();
+    tctx.stroke();
+
+    tctx.fillStyle = '#a9cdec';
+    tctx.beginPath();
+    tctx.moveTo(15, 4.5);
+    tctx.lineTo(8, 8);
+    tctx.lineTo(8, 15);
+    tctx.lineTo(15, 11.5);
+    tctx.closePath();
+    tctx.fill();
+    tctx.stroke();
+
+    patScale = (TILE * dpr) / tilePx;
+    return ctx.createPattern(tileCanvas, 'repeat');
+  }
+
+  function drawCube(cx, cy, lift) {
+    var scale = 1 + lift * MAX_SCALE;
+    var rise = lift * MAX_RISE;
+    var r = R * scale;
+    var h = H * scale;
+    var boost = lift * 8;
+    var y0 = cy - rise;
+    var k;
+
+    /* ground shadow while the cube is lifted */
+    if (lift > 0.03) {
+      ctx.fillStyle = 'rgba(70,100,130,' + (0.22 * lift).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + 2);
+      ctx.lineTo(cx + r * 0.8, cy + h);
+      ctx.lineTo(cx, cy + 2 * h - 2);
+      ctx.lineTo(cx - r * 0.8, cy + h);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    var tx = [cx, cx + r, cx, cx - r];
+    var ty = [y0, y0 - h, y0 - 2 * h, y0 - h];
+    var by = [y0 + 2 * h, y0 + h, y0, y0 + h];
+
+    ctx.strokeStyle = STROKE;
+    ctx.lineWidth = 1;
+    ctx.lineJoin = 'miter';
+
+    /* right face (edges 0-1), left face (edges 3-0), then the top */
+    var quads = [
+      [tx[0], ty[0], tx[1], ty[1], tx[1], by[1], tx[0], by[0], RIGHT_RGB],
+      [tx[3], ty[3], tx[0], ty[0], tx[0], by[0], tx[3], by[3], LEFT_RGB]
+    ];
+    for (k = 0; k < 2; k++) {
+      var q = quads[k];
+      var rgb = q[8];
+      var cr = Math.min(255, Math.round(rgb[0] + boost));
+      var cg = Math.min(255, Math.round(rgb[1] + boost));
+      var cb = Math.min(255, Math.round(rgb[2] + boost));
+      ctx.fillStyle = 'rgb(' + cr + ',' + cg + ',' + cb + ')';
+      ctx.beginPath();
+      ctx.moveTo(q[0], q[1]);
+      ctx.lineTo(q[2], q[3]);
+      ctx.lineTo(q[4], q[5]);
+      ctx.lineTo(q[6], q[7]);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    var tr = Math.min(255, Math.round(TOP_RGB[0] + boost));
+    var tg = Math.min(255, Math.round(TOP_RGB[1] + boost));
+    var tb = Math.min(255, Math.round(TOP_RGB[2] + boost));
+    ctx.fillStyle = 'rgb(' + tr + ',' + tg + ',' + tb + ')';
+    ctx.beginPath();
+    ctx.moveTo(tx[2], ty[2]);
+    ctx.lineTo(tx[1], ty[1]);
+    ctx.lineTo(tx[0], ty[0]);
+    ctx.lineTo(tx[3], ty[3]);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  function drawBackground() {
+    if (idlePattern) {
+      ctx.setTransform(patScale, 0, 0, patScale, 0, 0);
+      ctx.fillStyle = idlePattern;
+      ctx.fillRect(0, 0, canvas.width / patScale, canvas.height / patScale);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    } else {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, viewW, viewH);
+    }
+  }
+
+  function renderFrame(activeList) {
+    drawBackground();
+    if (!activeList || activeList.length === 0) return;
+
+    var i, idx, col, row;
+    ctx.fillStyle = BG;
+    for (i = 0; i < activeList.length; i++) {
+      idx = activeList[i];
+      col = idx % cols;
+      row = (idx - col) / cols;
+      ctx.fillRect(col * TILE, row * TILE, TILE, TILE);
+    }
+
+    activeList.sort(function (a, b) {
+      return lifts[a] - lifts[b];
+    });
+
+    for (i = 0; i < activeList.length; i++) {
+      idx = activeList[i];
+      col = idx % cols;
+      row = (idx - col) / cols;
+      drawCube(col * TILE + HALF, row * TILE + HALF, lifts[idx]);
+    }
+  }
+
+  function step(now) {
+    rafId = 0;
+    if (!running || document.hidden) return;
+
+    var dt = lastTime ? Math.min((now - lastTime) * 0.001, 0.05) : 0.016;
+    lastTime = now;
+
+    var kIn = 1 - Math.exp(-dt * 10);
+    var kOut = 1 - Math.exp(-dt * 6.5);
+    var total = cols * rows;
+    var activeList = [];
+    var stillMoving = false;
+
+    for (var idx = 0; idx < total; idx++) {
+      var col = idx % cols;
+      var row = (idx - col) / cols;
+      var target = 0;
+
+      if (ptrActive) {
+        var dx = col * TILE + HALF - ptrX;
+        var dy = row * TILE + HALF - ptrY;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < RADIUS_SQ) {
+          var u = 1 - Math.sqrt(d2) / RADIUS;
+          target = u * u * (3 - 2 * u);
+        }
+      }
+
+      var cur = lifts[idx];
+      var diff = target - cur;
+
+      if (Math.abs(diff) > EPS) {
+        cur += diff * (target > cur ? kIn : kOut);
+        lifts[idx] = cur;
+        stillMoving = true;
+      } else {
+        lifts[idx] = target;
+      }
+
+      if (lifts[idx] > EPS) {
+        activeList.push(idx);
+      }
+    }
+
+    renderFrame(activeList);
+
+    if (stillMoving) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      lastTime = 0;
+    }
+  }
+
+  function schedule() {
+    if (!running || document.hidden || rafId) return;
+    lastTime = 0;
+    rafId = requestAnimationFrame(step);
+  }
+
+  function rebuild() {
+    if (!running) return;
+    dpr = window.devicePixelRatio || 1;
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    canvas.width = Math.max(1, Math.round(viewW * dpr));
+    canvas.height = Math.max(1, Math.round(viewH * dpr));
+    cols = Math.ceil(viewW / TILE) + 1;
+    rows = Math.ceil(viewH / TILE) + 1;
+    var total = cols * rows;
+    lifts = new Float32Array(total);
+    idlePattern = buildIdlePattern();
+    renderFrame(null);
+    if (ptrActive) schedule();
+  }
+
+  function onPointerMove(e) {
+    ptrX = e.clientX;
+    ptrY = e.clientY;
+    ptrActive = true;
+    schedule();
+  }
+
+  function onPointerOut() {
+    if (!ptrActive) return;
+    ptrActive = false;
+    schedule();
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTime = 0;
+    } else if (running) {
+      schedule();
+    }
+  }
+
+  function teardown() {
+    running = false;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('blur', onPointerOut);
+    document.documentElement.removeEventListener('pointerleave', onPointerOut);
+    window.removeEventListener('resize', rebuild);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    document.body.classList.remove('bg-cubes-on');
+  }
+
+  document.body.classList.add('bg-cubes-on');
+  rebuild();
+
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('blur', onPointerOut);
+  document.documentElement.addEventListener('pointerleave', onPointerOut);
+  window.addEventListener('resize', rebuild);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', function (ev) {
+      if (ev.matches) teardown();
+    });
+  }
+})();
+</script>"""
+
 SCRIPT = """<script>
 (function () {
   'use strict';
@@ -115,6 +446,9 @@ CSS = r"""/* ==== LUQMAN HAKIM — pixel portfolio, mid-2000s maximalist skin ==
 html,body{min-height:100%;margin:0;min-width:1000px;
   font:12px/1.5 Verdana,Tahoma,Geneva,sans-serif;color:#222;background-color:#9ec3e8;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M8 1L15 4.5 8 8 1 4.5Z' fill='%23dff0ff' stroke='%238fb6d6' stroke-width='1'/%3E%3Cpath d='M1 4.5L8 8 8 15 1 11.5Z' fill='%23bcd7ef' stroke='%238fb6d6' stroke-width='1'/%3E%3Cpath d='M15 4.5L8 8 8 15 15 11.5Z' fill='%23a9cdec' stroke='%238fb6d6' stroke-width='1'/%3E%3C/svg%3E")}
+#bg-cubes{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+body.bg-cubes-on{background:transparent}
+@media (prefers-reduced-motion:reduce){#bg-cubes{display:none}}
 a{color:#0b4fa8}
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px dashed #d81e3f;outline-offset:2px}
 .page{width:960px;margin:14px auto 30px;position:relative}
@@ -660,6 +994,7 @@ def main() -> int:
         f"<style>\n{CSS}</style>",
         "</head>",
         "<body>",
+        '<canvas id="bg-cubes" aria-hidden="true"></canvas>',
     ]
 
     nav_html = ['<nav aria-label="Primary"><ul class="nav">']
@@ -841,6 +1176,7 @@ def main() -> int:
         f"</footer>"
     )
     body_parts.append("</div>")  # page
+    body_parts.append(CUBES_SCRIPT)
     body_parts.append(SCRIPT)
     body_parts.append('<script src="assets/card-views.js"></script>')
     body_parts.append("</body>\n</html>")
