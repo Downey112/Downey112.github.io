@@ -1,1499 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=1000">
-<title>Muhammad Luqman Hakim bin Syahrulnizam | AI Engineer Portfolio</title>
-<meta content="AI engineer portfolio of Muhammad Luqman Hakim bin Syahrulnizam (B.Sc. Statistics, UiTM), graduating February 2027 and open to graduate AI Engineer roles in Kuala Lumpur from March 2027: LLM agents, RAG systems, econometric models, OpenDOSM pipelines, Power BI and live Python apps." name="description"/>
-<meta content="#1d2633" name="theme-color"/>
-<meta content="website" property="og:type"/>
-<meta content="Luqman Hakim | AI Engineer Portfolio" property="og:title"/>
-<meta content="LLM agents, RAG systems, econometrics, OpenDOSM pipelines and live Python apps. B.Sc. Statistics, UiTM. Open to graduate AI Engineer roles from March 2027, Kuala Lumpur." property="og:description"/>
-<meta content="summary" name="twitter:card"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chewy&family=Comic+Neue:ital,wght@0,400;0,700;1,400&family=Lilita+One&family=Pacifico&family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&family=Saira+Stencil+One&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
-<style>
-/* ==== LUQMAN HAKIM — pixel portfolio, mid-2000s maximalist skin ==== */
-*{box-sizing:border-box}
-html,body{min-height:100%;margin:0;min-width:1000px;
-  font:12px/1.5 Verdana,Tahoma,Geneva,sans-serif;color:#222;background-color:#9ec3e8;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M8 1L15 4.5 8 8 1 4.5Z' fill='%23dff0ff' stroke='%238fb6d6' stroke-width='1'/%3E%3Cpath d='M1 4.5L8 8 8 15 1 11.5Z' fill='%23bcd7ef' stroke='%238fb6d6' stroke-width='1'/%3E%3Cpath d='M15 4.5L8 8 8 15 15 11.5Z' fill='%23a9cdec' stroke='%238fb6d6' stroke-width='1'/%3E%3C/svg%3E")}
-#bg-cubes{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
-body.bg-cubes-on{background:transparent}
-@media (prefers-reduced-motion:reduce){#bg-cubes{display:none}}
-a{color:#0b4fa8}
-a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px dashed #d81e3f;outline-offset:2px}
-.page{width:960px;margin:14px auto 30px;position:relative}
-.skip-link{position:absolute;left:-999px;top:0;z-index:99;background:#ffd23f;color:#5a3200;padding:6px 10px;
-  font-family:'Silkscreen',monospace;font-size:10px;text-decoration:none;border:2px solid #5a3200}
-.skip-link:focus{left:8px;top:8px}
-
-/* ---------- ticker ---------- */
-.ticker{background:#101323;border:2px solid #454f6e;border-radius:4px;color:#ffe14d;
-  font-family:'VT323',monospace;font-size:17px;letter-spacing:1px;padding:3px 6px;margin-bottom:8px}
-
-/* ---------- header ---------- */
-.hdr{position:relative;margin:0 0 10px;padding:16px 18px 12px;
-  background:linear-gradient(#eaf5ff 0%,#c8e2f7 55%,#a9cdec 100%);
-  border:3px solid #2e4a6e;border-radius:10px;box-shadow:4px 4px 0 rgba(0,0,0,.25)}
-.hdr-left{width:430px}
-.logo{margin:0;font-family:'Bungee',cursive;font-size:29px;line-height:1.1;
-  color:#ff4d6d;text-shadow:3px 3px 0 #7a1f33,6px 6px 0 rgba(0,0,0,.22);letter-spacing:1px}
-.logo .t1{color:#ffd23f}.logo .t2{color:#54d1c8}.logo .t3{color:#ff8fb1}
-.tagline{font-family:'Chewy',cursive;font-size:18px;color:#2e4a6e;margin:6px 0 10px}
-.counter{display:inline-block;font-family:'Press Start 2P',monospace;font-size:10px;
-  background:#101323;color:#7cfc9a;border:2px inset #666;padding:7px 10px;border-radius:3px}
-.counter.wig{animation:wig .32s ease}
-@keyframes wig{25%{transform:rotate(-2.5deg) scale(1.06)}75%{transform:rotate(2deg) scale(1.02)}}
-.hdr-sky{position:absolute;right:14px;top:10px;width:330px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.2))}
-.hdr-note{margin:8px 0 0;font-family:'Comic Neue',cursive;font-size:12px;color:#5c3b1e;font-style:italic}
-
-/* ---------- nav tabs ---------- */
-.nav{list-style:none;display:flex;gap:5px;margin:0;padding:0 4px;flex-wrap:wrap}
-.nav a{display:block;padding:8px 18px;text-decoration:none;color:#0d2a4a;
-  font-family:'Silkscreen',monospace;font-size:11px;
-  background:linear-gradient(#a5d3f5 0%,#5f9bd0 100%);border:2px outset #7ab5e8;
-  border-radius:7px 7px 0 0;text-shadow:1px 1px 0 #dcefff}
-.nav a:hover{background:linear-gradient(#c9e6ff 0%,#7fb3e0 100%)}
-.nav .on a{background:linear-gradient(#ffe28a 0%,#ffab3d 100%);border-color:#ffd23f;color:#5a3200}
-.nav li:nth-child(2){transform:rotate(-1.5deg)}
-.nav li:nth-child(4){transform:rotate(1.8deg) translateY(2px)}
-.nav li:nth-child(6){transform:rotate(-1deg) translateY(-1px)}
-
-/* ---------- cert banner "ad" strip ---------- */
-.adstrip{position:relative;min-height:96px;margin:12px 0;display:flex;align-items:center;gap:18px;
-  padding:12px 20px 12px 84px;
-  background:repeating-linear-gradient(45deg,#141b33 0 18px,#1b2447 18px 36px);
-  border:3px ridge #ffd23f;border-radius:6px;overflow:hidden;transform:rotate(-.6deg)}
-.adstrip .adtag{position:absolute;left:0;top:0;background:#ffd23f;color:#5a3200;
-  font-family:'Silkscreen',monospace;font-size:8px;padding:3px 6px;
-  border-right:2px solid #5a3200;border-bottom:2px solid #5a3200}
-.adbig{font-family:'Bungee',cursive;font-size:17px;line-height:1.3;color:#ffd23f;
-  text-shadow:3px 3px 0 #a10f2b;max-width:500px}
-.adbig .blink{color:#ff5252;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:.15}}
-.adsmall{font-family:'Pacifico',cursive;font-size:14px;color:#9fd0ff}
-.adcta{margin-left:auto;font-family:'Lilita One',cursive;font-size:16px;color:#fff;white-space:nowrap;
-  background:linear-gradient(#7ce07c,#2f9e2f);border:3px outset #63c563;padding:9px 16px;
-  border-radius:8px;text-decoration:none;text-shadow:1px 1px 0 #145214}
-.adcta:hover{filter:brightness(1.08)}
-
-/* ---------- full-width project hall ---------- */
-.hall{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;align-items:start;margin-top:6px}
-.hall>*{margin-bottom:0!important;width:auto!important;margin-left:0!important;margin-right:0!important}
-.hall>*:nth-child(4n+2){margin-top:22px!important}
-.hall>*:nth-child(4n+3){margin-top:-10px!important}
-.morehall{margin-top:22px;transform:rotate(-.4deg)}
-.moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 18px;align-items:start}
-/* ---------- 3-column layout ---------- */
-.layout{display:flex;gap:14px;align-items:flex-start;margin-top:4px;position:relative}
-.colL{width:172px;flex:none;margin-top:18px}
-.colC{flex:1;min-width:0}
-.colR{width:216px;flex:none;margin-top:-6px}
-
-.box{background:#fff;border:2px solid #2e4a6e;border-radius:7px;
-  box-shadow:3px 3px 0 rgba(0,0,0,.28);margin-bottom:16px;overflow:hidden}
-.box>h3,.box>h2{margin:0;padding:6px 10px;font-weight:400;font-size:15px;color:#fff;
-  border-bottom:2px solid rgba(0,0,0,.35);text-shadow:1px 1px 0 rgba(0,0,0,.45)}
-.box .bd{padding:9px 10px}
-
-.h-news>h3,.h-news>h2{font-family:'Chewy',cursive;background:linear-gradient(#7ab5e8,#3d6da0)}
-.h-room>h3,.h-room>h2{font-family:'Bungee',cursive;font-size:12px;background:linear-gradient(#ff9d6b,#d84f1f)}
-.h-lb>h3,.h-lb>h2{font-family:'Press Start 2P',monospace;font-size:10px;background:linear-gradient(#8e6fd8,#5a3fa0)}
-.h-shout>h3,.h-shout>h2{font-family:'Lilita One',cursive;background:linear-gradient(#6fcf97,#2b8a55)}
-.h-poll>h3,.h-poll>h2{font-family:'Saira Stencil One',sans-serif;letter-spacing:1px;background:linear-gradient(#f2a63c,#b56a10)}
-.h-picks>h3,.h-picks>h2{font-family:'Pixelify Sans',cursive;background:linear-gradient(#ef7fae,#b03a72)}
-.h-status>h3,.h-status>h2{font-family:'VT323',monospace;font-size:19px;background:linear-gradient(#5f9bd0,#2e4a6e)}
-.h-hot>h3,.h-hot>h2{font-family:'Silkscreen',monospace;font-size:11px;background:linear-gradient(#ff8fb1,#c22553)}
-.h-pals>h3,.h-pals>h2{font-family:'Chewy',cursive;background:linear-gradient(#54d1c8,#1f8a82)}
-.h-link>h3,.h-link>h2{font-family:'Saira Stencil One',sans-serif;background:linear-gradient(#9fd0ff,#3d6da0)}
-
-/* scatter / rotations / staggered offsets */
-.rA{transform:rotate(-1.1deg)}
-.rB{transform:rotate(1.3deg)}
-.rC{transform:rotate(-2.1deg)}
-.rD{transform:rotate(2.3deg)}
-.rE{transform:rotate(.7deg) translateX(-8px)}
-.pr1{transform:rotate(-1.2deg)}
-.pr2{transform:rotate(1.5deg)}
-.pr3{transform:rotate(-.9deg) translateX(-6px)}
-.pr4{transform:rotate(1.1deg) translateX(6px)}
-.pr5{transform:rotate(-1.4deg)}
-.offL{width:88%;margin-left:auto}
-.push{margin-left:14px}
-
-/* ---------- stickers / badges ---------- */
-.badgenew{position:absolute;top:-26px;left:-30px;width:56px;height:56px;display:flex;
-  align-items:center;justify-content:center;text-align:center;border-radius:50%;
-  background:#ff3b30;color:#fff;border:2px dashed #fff;font-family:'Press Start 2P',monospace;
-  font-size:8px;line-height:1.3;transform:rotate(-14deg);box-shadow:2px 3px 0 rgba(0,0,0,.3);z-index:5;padding:4px}
-.hotstar{position:absolute;top:-20px;right:-8px;width:74px;height:74px;display:flex;align-items:center;
-  justify-content:center;text-align:center;background:#ffd23f;color:#7a1f33;
-  font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.4;transform:rotate(11deg);
-  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-  z-index:5;padding:6px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.25))}
-.hotstar span{transform:rotate(-8deg);display:block}
-.credstick{position:absolute;right:-24px;top:96px;z-index:6;transform:rotate(-9deg);
-  font-family:'Pacifico',cursive;font-size:16px;color:#7a1f33;background:#ffd23f;
-  border:2px solid #b8860b;border-radius:12px;padding:5px 12px;box-shadow:2px 3px 0 rgba(0,0,0,.3)}
-.flt{position:absolute;z-index:7;pointer-events:none;box-shadow:2px 3px 0 rgba(0,0,0,.3)}
-.flt.wow{left:-46px;top:560px;transform:rotate(-16deg);background:#54d1c8;color:#0d2a4a;
-  font-family:'Bungee',cursive;font-size:14px;padding:6px 10px;border:2px solid #0d2a4a;border-radius:4px}
-.flt.tape{left:470px;top:-8px;width:90px;height:22px;background:rgba(255,240,160,.8);transform:rotate(4deg);box-shadow:none}
-.flt.rad{right:-58px;top:880px;transform:rotate(12deg);background:#fff;color:#c22553;
-  font-family:'Pacifico',cursive;font-size:15px;padding:4px 12px;border:2px dashed #c22553;border-radius:20px}
-.flt.pix{right:-52px;top:1450px;transform:rotate(-8deg);background:#101323;color:#ffd23f;
-  font-family:'Press Start 2P',monospace;font-size:8px;padding:8px;border:2px solid #ffd23f}
-
-/* ---------- enter box ---------- */
-.enter{padding:14px 10px 16px;text-align:center;border:3px double #b8860b;border-radius:9px;
-  background:
-    radial-gradient(circle at 30% 20%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%),
-    repeating-linear-gradient(90deg,#fff9d6 0 14px,#ffef9c 14px 28px);
-  box-shadow:3px 3px 0 rgba(0,0,0,.28);margin-bottom:16px}
-.enter h2{margin:0 0 10px;font-family:'Saira Stencil One',sans-serif;font-size:19px;color:#7a1f33;letter-spacing:2px}
-.bigbtn{display:inline-block;font-family:'Bungee',cursive;font-size:23px;color:#fff;
-  background:linear-gradient(#ffc36b 0%,#ff5e3a 45%,#e8321f 100%);
-  border:3px outset #ff9d2e;border-radius:14px;padding:13px 34px 11px;
-  text-shadow:2px 2px 0 #7a1f1f;text-decoration:none;
-  box-shadow:0 6px 0 #a32414,0 11px 16px rgba(0,0,0,.35)}
-.bigbtn:hover{filter:brightness(1.08)}
-.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #a32414}
-.enter .fine{font-size:10px;color:#7a5a1f;margin-top:8px}
-
-/* ---------- section header bars ---------- */
-.sechdr{margin:0 0 14px;font-family:'Saira Stencil One',sans-serif;font-size:16px;letter-spacing:1px;color:#fff;
-  background:linear-gradient(#f2a63c,#b56a10);border:2px solid #7a4a00;border-radius:7px;padding:8px 13px;
-  text-shadow:1px 1px 0 rgba(0,0,0,.4);box-shadow:3px 3px 0 rgba(0,0,0,.28);transform:rotate(-.5deg)}
-.colR .sechdr{font-size:13px}
-
-/* ---------- project boxes ---------- */
-.proj{margin-bottom:20px}
-.proj>h3{padding:8px 12px}
-.pmeta{display:block;font-family:'Silkscreen',monospace;font-size:7px;letter-spacing:1px;margin-bottom:3px}
-.ptitle{display:block}
-.pstat{display:inline-block;font-family:'VT323',monospace;font-size:14px;background:rgba(0,0,0,.4);
-  border:1px solid rgba(255,255,255,.4);padding:0 7px;border-radius:4px;margin-top:4px}
-.flag{display:inline-block;font-family:'Press Start 2P',monospace;font-size:7px;background:#ffd23f;color:#5a3200;
-  border:1px dashed #b8860b;padding:2px 5px;margin-right:5px;vertical-align:middle}
-.project-desc{font-size:11px}
-.project-desc ul{margin:4px 0 8px;padding-left:17px;list-style:square}
-.project-desc li{margin-bottom:5px}
-.project-desc code{font-family:'Courier New',monospace;background:#eaf5ff;border:1px solid #bcd7ef;padding:0 3px}
-.project-shots{display:flex;gap:10px;overflow-x:auto;padding:9px 6px;margin:6px 0 10px;
-  background:#eaf5ff;border:2px inset #9ec3e8}
-.project-shots figure{margin:0;flex:none;max-width:235px}
-.project-shots img{height:150px;width:auto;display:block;border:2px solid #2e4a6e;border-radius:3px;background:#fff}
-.project-shots figcaption{font-family:'VT323',monospace;font-size:13px;color:#b56a10;margin-top:2px}
-
-/* tech tags as tilted mini badges (cycled colours) */
-.tech-pill{display:inline-block;margin:2px 3px 2px 0;padding:2px 6px;border-radius:8px;
-  font-family:'Press Start 2P',monospace;font-size:6px;color:#fff;background:#c22553;
-  border:1px dashed rgba(255,255,255,.6);transform:rotate(-3deg)}
-.tech-pill:nth-of-type(3n+1){background:#2b8a55;transform:rotate(2deg)}
-.tech-pill:nth-of-type(3n){background:#3d6da0;transform:rotate(-1deg)}
-
-/* project links as chunky 3D buttons */
-.project-link{display:inline-block;margin:4px 6px 2px 0;padding:5px 12px;text-decoration:none;
-  font-family:'Lilita One',cursive;font-size:13px;color:#fff;
-  background:linear-gradient(#7ce07c,#2f9e2f);border:3px outset #63c563;border-radius:8px;
-  text-shadow:1px 1px 0 #145214;box-shadow:0 4px 0 #1c6b1c}
-.project-link:hover{filter:brightness(1.08)}
-.project-link:active{transform:translateY(3px);box-shadow:0 1px 0 #1c6b1c}
-.project-footer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;
-  border-top:2px dashed #b9cfe6;padding-top:7px;margin-top:4px}
-.project-footer>span{font-family:'Silkscreen',monospace;font-size:8px;background:#fff;
-  border:1px solid #9ec3e8;border-radius:6px;padding:2px 7px;color:#2e4a6e}
-
-/* ---------- card views: plain words / technical ---------- */
-.view-tabs{display:flex;gap:4px;margin:0 0 7px}
-.view-tabs button{font-family:'Silkscreen',monospace;font-size:9px;cursor:pointer;color:#0d2a4a;
-  background:linear-gradient(#a5d3f5,#5f9bd0);border:2px outset #7ab5e8;border-radius:7px;padding:5px 10px;min-height:28px}
-.view-tabs button[aria-pressed="true"]{background:linear-gradient(#ffe28a,#ffab3d);border-style:inset;border-color:#ffd23f;color:#5a3200}
-.plain-view{font-size:11.5px}
-.plain-view ul{margin:4px 0 8px;padding-left:17px;list-style:square}
-.plain-view li{margin-bottom:5px}
-.mini-card .plain-view{font-size:10.5px}
-.proj [hidden],.mini-card [hidden]{display:none!important}
-
-/* ---------- left column: about / stats / contact / certs ---------- */
-.aboutme{font-size:10.5px}
-.hero-actions{margin-top:9px;display:flex;flex-direction:column;gap:7px}
-.hero-actions .btn-primary{display:block;text-align:center;text-decoration:none;
-  font-family:'Lilita One',cursive;font-size:12px;color:#fff;
-  background:linear-gradient(#ffc36b,#ff5e3a);border:3px outset #ff9d2e;border-radius:9px;padding:8px 10px;
-  text-shadow:1px 1px 0 #7a1f1f;box-shadow:0 4px 0 #a32414}
-.hero-actions .btn-primary:hover{filter:brightness(1.08)}
-.hero-actions .btn-primary:active{transform:translateY(3px);box-shadow:0 1px 0 #a32414}
-.hero-actions .link-secondary{display:block;text-align:center;font-family:'Silkscreen',monospace;font-size:9px}
-
-.stats-list{margin:0}
-.stats-list .stat{padding:6px 0;border-bottom:1px dashed #b9cfe6}
-.stats-list .stat:last-child{border-bottom:0}
-.stats-list dt{font-family:'Chewy',cursive;font-size:13px;color:#2e4a6e}
-.stats-list .stat-value{margin:0;font-family:'VT323',monospace;font-size:20px;color:#2b8a55}
-.stats-list .stat-sub{margin:0;font-size:9px;color:#667}
-
-.contact-list{margin:0;padding:0;list-style:none}
-.contact-list li{overflow-wrap:anywhere;padding:4px 2px;border-bottom:1px dotted #bfe0cd;list-style:none}
-.contact-list li:last-child{border-bottom:0}
-
-.cert-exam{font-family:'VT323',monospace;font-size:14px;line-height:1.35;background:#101323;color:#7cfc9a;
-  border:2px inset #555;padding:7px 9px;margin:0 0 9px}
-.cert-exam span{display:block;color:#ffd23f;letter-spacing:1px}
-.cert-list{margin:0}
-.cert-list dt{font-family:'Chewy',cursive;font-size:12px;color:#5a3fa0;margin-top:7px;padding:1px 3px}
-.cert-list dd{margin:0 0 3px;font-size:10px;color:#333;padding:0 3px}
-.cert-list dt.isnew,.cert-list dd.isnew{background:#fff3b0;border:1px dashed #b8860b;border-radius:4px}
-.newbadge{display:inline-block;font-family:'Press Start 2P',monospace;font-size:7px;color:#fff;background:#ff3b30;
-  border:1px dashed #fff;border-radius:4px;padding:2px 5px;margin-left:4px;vertical-align:middle;
-  animation:blink .9s steps(1) infinite}
-
-/* ---------- right column: skills / experience / education ---------- */
-.skill-row{padding:6px 0;border-bottom:1px dashed #cbb8ec}
-.skill-row:last-child{border-bottom:0}
-.skill-cat{font-family:'Chewy',cursive;font-size:13px;color:#8c2a56;margin-bottom:3px}
-
-.timeline-list{margin:0}
-.timeline-item{padding:7px 0;border-bottom:1px dashed #b9cfe6}
-.timeline-item:last-child{border-bottom:0}
-.timeline-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;
-  font-family:'Pixelify Sans',cursive;font-size:11px;font-weight:700;color:#0d2a4a}
-.timeline-date{font-family:'VT323',monospace;font-size:14px;color:#b56a10;white-space:nowrap}
-.timeline-sub{margin:3px 0 0;font-size:10px;color:#444}
-
-/* ---------- more projects (compact list) ---------- */
-.mini-card{padding:7px 0;border-bottom:1px dashed #ffd1e0}
-.mini-card:last-child{border-bottom:0}
-.mini-title{margin:0;font-family:'Pixelify Sans',cursive;font-size:12px;color:#8c0f38}
-.mini-desc{margin:3px 0 4px;font-size:10px;color:#555}
-.mini-card .project-link{font-size:11px;padding:4px 10px}
-
-/* ---------- 88x31 buttons ---------- */
-.tbtn{display:block;width:88px;height:31px;margin:8px auto 0;line-height:31px;text-align:center;
-  font-family:'Silkscreen',monospace;font-size:8px;text-decoration:none;border:2px outset #ccc;
-  border-radius:2px;overflow:hidden;white-space:nowrap}
-.tbtn.a{background:linear-gradient(#333,#000);color:#7cfc9a}
-.tbtn.b{background:linear-gradient(#ffd23f,#e2a100);color:#5a3200}
-.tbtn:hover{filter:brightness(1.15)}
-
-/* ---------- footer ---------- */
-.footer{margin-top:8px;background:linear-gradient(#2e4a6e,#0d1c30);border:3px solid #08111f;
-  border-radius:9px;padding:14px 16px;color:#cfe0f4}
-.footer a{color:#ffd23f;text-decoration:none}
-.footer a:hover{text-decoration:underline}
-.fname{text-align:center;margin:0 0 10px;font-family:'Pixelify Sans',cursive;font-size:13px;color:#ffd23f}
-.flinks-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;
-  margin:0 0 12px;padding:0;font-size:10px;text-align:center}
-.fbadges{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
-.fbadge{display:inline-block;font-family:'Silkscreen',monospace;font-size:8px;padding:2px 7px;
-  border:1px solid #5f7ea3;border-radius:2px;background:#16273f;color:#9fd0ff}
-.odigits{display:flex;justify-content:center;gap:2px;margin:10px 0}
-.odigits span{font-family:'VT323',monospace;font-size:22px;background:#000;color:#7cfc9a;
-  border:1px inset #454f6e;padding:1px 6px}
-.fcopy{text-align:center;font-size:10px;color:#8fa3c8;margin:10px 0 0}
-
-@media (prefers-reduced-motion:reduce){
-  .adbig .blink,.newbadge,.counter.wig{animation:none}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Muhammad Luqman Hakim bin Syahrulnizam: AI engineer grounded in statistics. Open to graduate AI Engineer roles in Kuala Lumpur from March 2027.">
+  <meta property="og:title" content="Muhammad Luqman Hakim — AI Engineer">
+  <meta property="og:description" content="AI engineer, grounded in statistics. Kuala Lumpur, from March 2027.">
+  <title>Muhammad Luqman Hakim — AI Engineer, grounded in statistics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0d'/%3E%3Ctext x='16' y='49' font-family='Georgia' font-size='46' font-weight='700' fill='%23ef5545'%3EL%3C/text%3E%3C/svg%3E">
+  <script>try{var s=localStorage.getItem("luqman-reduced-motion");if(s==="true"||(s===null&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("is-reduced");else if(s==="false")document.documentElement.classList.add("motion-on")}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css?v=20261204-5">
+  <script src="script.js?v=20261204-5" defer></script>
 </head>
 <body>
-<canvas id="bg-cubes" aria-hidden="true"></canvas>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="page">
-<div class="ticker"><marquee scrollamount="4" behavior="scroll" direction="left" aria-label="Portfolio news ticker">Open to graduate AI Engineer roles in Kuala Lumpur from March 2027 &#9733; NEW CERT: SAS – UiTM Academic Specialization in Data Analytics (Nov 2026) &#9733; EXAM-BASED • DATACAMP (NOV 2026, VALID TO 2028) Data Scientist • AI Engineer for Data Scientists Associate • AI Engineer for Developers Associate &#9733; 32 PROJECTS SHIPPED &#9733; Graduating February 2027</marquee></div>
-<header class="hdr">
-  <span class="badgenew" aria-hidden="true">NEW CERT!</span>
-  <span class="hotstar" aria-hidden="true"><span>OPEN TO WORK</span></span>
-  <span class="credstick" aria-hidden="true">Mar 2027</span>
-  <div class="hdr-left">
-    <h1 class="logo"><span class="t">Muhammad</span> <span class="1">Luqman</span> <span class="2">Hakim</span></h1>
-    <p class="tagline">AI engineer · B.Sc. Statistics, UiTM · Kuala Lumpur</p>
-    <p class="counter">Projects shipped: <span id="shipped">32</span></p>
-    <p class="hdr-note">Open to graduate AI Engineer roles from March 2027</p>
-  </div>
-  <svg class="hdr-sky" viewBox="0 0 220 90" aria-hidden="true" focusable="false">
-<rect x="0" y="0" width="220" height="90" fill="#1b2a55"/>
-<rect x="12" y="12" width="2" height="2" fill="#fff"/><rect x="60" y="8" width="2" height="2" fill="#fff"/>
-<rect x="150" y="14" width="2" height="2" fill="#fff"/><rect x="188" y="20" width="2" height="2" fill="#fff"/>
-<circle cx="200" cy="14" r="7" fill="#fff7c0"/><rect x="194" y="16" width="4" height="4" fill="#1b2a55"/>
-<polygon points="2,88 2,50 12,50 12,38 22,38 22,88" fill="#5a8fd6"/>
-<rect x="6" y="56" width="4" height="4" fill="#fff8b0"/><rect x="14" y="56" width="4" height="4" fill="#fff8b0"/>
-<rect x="6" y="66" width="4" height="4" fill="#fff8b0"/><rect x="14" y="66" width="4" height="4" fill="#8fb6d6"/>
-<rect x="6" y="76" width="4" height="4" fill="#fff8b0"/>
-<polygon points="26,88 26,18 36,18 36,8 56,8 56,88" fill="#7aa7e0"/>
-<rect x="30" y="24" width="4" height="4" fill="#fff8b0"/><rect x="40" y="24" width="4" height="4" fill="#fff8b0"/>
-<rect x="48" y="24" width="4" height="4" fill="#fff8b0"/><rect x="30" y="36" width="4" height="4" fill="#8fb6d6"/>
-<rect x="40" y="36" width="4" height="4" fill="#fff8b0"/><rect x="48" y="36" width="4" height="4" fill="#fff8b0"/>
-<rect x="30" y="48" width="4" height="4" fill="#fff8b0"/><rect x="40" y="48" width="4" height="4" fill="#fff8b0"/>
-<rect x="30" y="60" width="4" height="4" fill="#fff8b0"/><rect x="48" y="60" width="4" height="4" fill="#fff8b0"/>
-<polygon points="60,88 60,58 70,58 70,44 90,44 90,88" fill="#6b9bd8"/>
-<rect x="64" y="64" width="4" height="4" fill="#fff8b0"/><rect x="76" y="64" width="4" height="4" fill="#8fb6d6"/>
-<rect x="64" y="74" width="4" height="4" fill="#fff8b0"/><rect x="76" y="74" width="4" height="4" fill="#fff8b0"/>
-<polygon points="94,88 94,24 104,24 104,14 124,14 124,88" fill="#8db4e8"/>
-<rect x="111" y="0" width="3" height="14" fill="#4a6a9a"/><circle cx="112.5" cy="1" r="2.5" fill="#ff5050"/>
-<rect x="106" y="30" width="16" height="10" fill="#14143c"/>
-<text x="114" y="38" text-anchor="middle" font-family="Silkscreen, monospace" font-size="6" fill="#ffd23f">KL</text>
-<rect x="98" y="44" width="4" height="4" fill="#fff8b0"/><rect x="110" y="44" width="4" height="4" fill="#fff8b0"/>
-<rect x="98" y="56" width="4" height="4" fill="#fff8b0"/><rect x="116" y="56" width="4" height="4" fill="#8fb6d6"/>
-<polygon points="128,88 128,52 138,52 138,34 158,34 158,88" fill="#6b9bd8"/>
-<rect x="132" y="58" width="4" height="4" fill="#fff8b0"/><rect x="144" y="58" width="4" height="4" fill="#fff8b0"/>
-<rect x="132" y="68" width="4" height="4" fill="#fff8b0"/><rect x="144" y="68" width="4" height="4" fill="#fff8b0"/>
-<polygon points="162,88 162,28 172,28 172,48 192,48 192,88" fill="#7aa7e0"/>
-<rect x="166" y="54" width="4" height="4" fill="#fff8b0"/><rect x="178" y="54" width="4" height="4" fill="#fff8b0"/>
-<rect x="166" y="66" width="4" height="4" fill="#8fb6d6"/><rect x="178" y="66" width="4" height="4" fill="#fff8b0"/>
-<polygon points="196,88 196,40 204,40 204,30 216,30 216,88" fill="#5a8fd6"/>
-<rect x="199" y="46" width="4" height="4" fill="#fff8b0"/><rect x="208" y="46" width="4" height="4" fill="#fff8b0"/>
-<rect x="63" y="40" width="10" height="6" fill="#ffd23f"/><rect x="71" y="35" width="6" height="6" fill="#ffd23f"/>
-<rect x="77" y="37" width="3" height="3" fill="#ff8c00"/><rect x="72" y="36" width="2" height="2" fill="#222"/>
-<rect x="0" y="88" width="220" height="2" fill="#0d1c30"/>
-</svg>
-</header>
-<nav aria-label="Primary"><ul class="nav"><li class="on"><a href="#projects">Projects</a></li><li><a href="#more-projects">More</a></li><li><a href="#skills">Skills</a></li><li><a href="about/">About</a></li><li><a href="https://github.com/Downey112" target="_blank" rel="noopener">GitHub</a></li><li><a href="classic/">Classic view</a></li></ul></nav>
-<div class="adstrip" role="complementary" aria-label="New certification announcement">
-  <span class="adtag">NEW</span>
-  <span class="adbig">&#9733; <span class="blink">NEW! SAS – UiTM Academic Specialization in Data Analytics</span> &#9733;</span>
-  <span class="adsmall">new, Nov 2026</span>
-  <a class="adcta" href="https://www.linkedin.com/in/luqmansyahrulnizam/details/certifications/" target="_blank" rel="noopener">View on LinkedIn</a>
-</div>
-<main id="main">
-<div class="layout">
-<span class="flt wow" aria-hidden="true">WOW!</span>
-<span class="flt tape" aria-hidden="true"></span>
-<span class="flt rad" aria-hidden="true">so rad!!</span>
-<span class="flt pix" aria-hidden="true">LVL UP!</span>
-<div class="colL">
-<div class="box h-news rA">
-  <h3>About me</h3>
-  <div class="bd">
-    <div class="aboutme">I build LLM agents, RAG systems, econometric models, OpenDOSM pipelines and live Python apps. Right now I'm a business analyst intern at Alto Soft while I finish my Statistics degree.</div>
-    <div class="hero-actions">
-<a class="btn-primary" href="mailto:luqmansyahrulnizam@gmail.com?subject=Graduate%20role">Email me about a role</a>
-<a class="link-secondary" href="#projects">See the projects</a>
-</div>
-  </div>
-</div>
-<div class="box h-status rB">
-  <h3>Stats</h3>
-  <div class="bd"><dl class="stats-list">
-<div class="stat">
-<dt>Retail fill rate</dt>
-<dd class="stat-value">99.1%</dd>
-<dd class="stat-sub">12,196 SKU-Store Series • Kafka + Spark</dd>
-</div>
-<div class="stat">
-<dt>KPT Tracer Study Sample</dt>
-<dd class="stat-value">109,414</dd>
-<dd class="stat-sub">Graduates Modeled • Budget 2027 Floor</dd>
-</div>
-<div class="stat">
-<dt>OpenDOSM Trade Horizon</dt>
-<dd class="stat-value">320 months</dd>
-<dd class="stat-sub">3,190 Sector Rows • 51 DAX Measures</dd>
-</div>
-<div class="stat">
-<dt>FYP OLS Explanatory Power</dt>
-<dd class="stat-value">64.0%</dd>
-<dd class="stat-sub">Adj. R² = 0.640 • N = 100 (G*Power)</dd>
-</div>
-<div class="stat">
-<dt>Live Deployments</dt>
-<dd class="stat-value">8 live</dd>
-<dd class="stat-sub">Apps, Sites &amp; APIs • Streamlit • Vercel • Render • GitHub Pages</dd>
-</div>
-</dl></div>
-</div>
-<div class="box h-shout rC">
-  <h3>Contact</h3>
-  <div class="bd"><ul class="contact-list">
-<li><a href="mailto:luqmansyahrulnizam@gmail.com">luqmansyahrulnizam@gmail.com</a></li>
-<li><a href="tel:+60102477357">+6010-247-7357</a></li>
-<li><a href="https://linkedin.com/in/luqmansyahrulnizam" rel="noopener" target="_blank">LinkedIn</a></li>
-<li><a href="https://github.com/Downey112" rel="noopener" target="_blank">GitHub</a></li>
-<li><a href="#main">Back to top</a></li>
-</ul></div>
-</div>
-<div class="box h-lb rD" id="certifications">
-  <h3>Certifications</h3>
-  <div class="bd">
-    <div class="cert-item cert-exam">
-<span>EXAM-BASED • DATACAMP (NOV 2026, VALID TO 2028)</span>
-          Data Scientist • AI Engineer for Data Scientists Associate • AI Engineer for Developers Associate
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="rail" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="topbar" id="top">
+    <span class="topbar-place">Kuala Lumpur</span>
+    <nav aria-label="Profiles">
+      <a href="https://github.com/Downey112">GitHub</a>
+      <a href="https://linkedin.com/in/luqmansyahrulnizam">LinkedIn</a>
+      <button class="motion-toggle" type="button" aria-pressed="false" hidden>Reduce motion</button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-stage" aria-hidden="true">
+        <div class="word">
+          <div class="word-line">
+            <span data-l="L" style="--i:0;--z:40">L</span><span data-l="U" style="--i:1;--z:110">U</span><span data-l="Q" style="--i:2;--z:200">Q</span>
+          </div>
+          <div class="word-line">
+            <span data-l="M" style="--i:3;--z:160">M</span><span data-l="A" style="--i:4;--z:80">A</span><span data-l="N" style="--i:5;--z:20">N</span>
+          </div>
         </div>
-    <dl class="cert-list">
-<dt class="isnew">SAS (new, Nov 2026) <span class="newbadge">NEW!</span></dt>
-<dd class="isnew">SAS – UiTM Academic Specialization in Data Analytics</dd>
-<dt>IBM professional certificates (Coursera)</dt>
-<dd>Data Science (2026) • Data Analyst (2025)</dd>
-<dt>Google professional certificates (Coursera)</dt>
-<dd>Advanced Data Analytics • Business Intelligence • Data Analytics • Cloud Data Analytics • Project Management</dd>
-<dt>Coursera specializations &amp; courses</dt>
-<dd>AWS Cloud Solutions Architect (AWS) • Certified AI Practitioner (CertNexus) • AI Agent Developer (Vanderbilt) • Statistical Business Analyst (SAS) • Generative AI for Everyone (DeepLearning.AI) • Understanding Digital Transformation (MyDIGITAL)</dd>
-<dt>LinkedIn Learning (Microsoft)</dt>
-<dd>Azure AI Essentials • Career Essentials in Data Analysis</dd>
-<dt>Other</dt>
-<dd>Hugging Face AI Agents Course (final GAIA agent scored 85%) • Oracle Academy Database Programming with SQL</dd>
-<dt>Awards</dt>
-<dd>PIITRAM 2023 Silver Medal (UPM) • Arduino Showcase 2022 Consolation Prize (UiTM) • Class Representative Leadership Course (UiTM)</dd>
-</dl>
-  </div>
-</div>
-</div>
-<div class="colC">
-<div class="enter rC">
-  <h2>&#9654; Luqman Hakim | AI Engineer Portfolio &#9664;</h2>
-  <a class="bigbtn" href="#projects">Enter my portfolio</a>
-  <p class="fine">Graduating February 2027</p>
-</div>
-<section id="projects">
-<h2 class="sechdr">Projects &amp; Production Pipelines</h2>
-<article class="box proj h-news pr1" data-category="ai"><h3><span class="pmeta">NOV 2026 // AGENT + GUARDRAIL</span><span class="ptitle">Bursa Filing Agent</span><span class="pstat">0 WRONG OK</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>Pulling company accounts out of long Bursa Malaysia reports is slow and easy to get wrong.</li>
-<li>I built a program that reads each quarterly report and checks that the accounts balance before using any number.</li>
-<li>On 11 real filings: 8 correct, 2 sent for human review, 1 unreadable scan caught. No wrong number was reported as correct.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Reads Bursa Malaysia quarterly reports and extracts the balance sheet. A guardrail checks that assets = liabilities + equity within 0.5% before any ratio is computed.</li>
-<li>A LangGraph state machine tries rules first, then falls back to an LLM filling a Pydantic schema, with at most 3 extraction attempts per filing.</li>
-<li>On 11 real filings (June/July 2026 quarter): 8 correct, 2 sent to review, 1 detected as unsupported (scanned PDF), 0 wrong numbers reported as ok. CI fails if that zero ever breaks. Tools are served over MCP (<code>list_filings</code>, <code>analyse_filing</code>, <code>compute_ratios</code>).</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">Python</span>
-<span class="tech-pill">LangGraph</span>
-<span class="tech-pill">Pydantic</span>
-<span class="tech-pill">MCP</span>
-<span class="tech-pill">GitHub Actions</span>
-</div><div class="project-footer">
-<span>Agentic AI &amp; Finance</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/bursa-filing-agent" rel="noopener" target="_blank">GitHub →</a>
-</div>
-</div></div></article>
-<article class="box proj h-room pr2 push" data-category="ai"><h3><span class="pmeta">NOV 2026 // HYBRID RAG + EVAL IN CI</span><span class="ptitle">Belanjawan Bot</span><span class="pstat">RECALL@5 0.971</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>Answering questions about Malaysia's national budget means digging through long official documents.</li>
-<li>I built a chatbot that answers only from the official budget papers, cites the page for each fact, and says when they don't answer.</li>
-<li>A better search method found the right passage for about 97% of test questions, up from 79%. The questions partly reuse the documents' wording, which helps.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>RAG chatbot over Malaysia's Budget 2026 and Budget 2027 documents. It answers only from the official Ministry of Finance PDFs, cites the page each fact came from, and says so when the documents don't answer.</li>
-<li>v2 moved to hybrid retrieval: BM25 keyword search and MiniLM vector search fused by Reciprocal Rank Fusion, then a cross-encoder rerank. On a 34-question golden set, recall@5 rose from 0.794 (v1, vector only) to 0.971 and hit@1 from 0.324 to 0.559. Caveat: most golden questions reuse the documents' own wording, which flatters keyword search.</li>
-<li>CI re-runs the retrieval eval on every pull request and fails if any mode drops by more than 0.03. Guardrails refuse before calling the LLM when nothing relevant is found and drop citations that point at a page never retrieved. Served as a Streamlit chat and a FastAPI API sharing the same code.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">Python</span>
-<span class="tech-pill">FastAPI</span>
-<span class="tech-pill">Streamlit</span>
-<span class="tech-pill">BM25 + MiniLM (RRF)</span>
-<span class="tech-pill">FlashRank rerank</span>
-<span class="tech-pill">Groq (GPT-OSS 120B)</span>
-<span class="tech-pill">GitHub Actions</span>
-</div><div class="project-footer">
-<span>RAG &amp; Guardrails</span>
-<div class="project-links">
-<a class="project-link" href="https://belanjawan-bot-ut48esxousutb5xbp8ehqz.streamlit.app/" rel="noopener" target="_blank">Live App →</a>
-<a class="project-link" href="https://github.com/Downey112/belanjawan-bot" rel="noopener" target="_blank">GitHub →</a>
-</div>
-</div></div></article>
-<article class="box proj h-lb pr3 offL" data-category="ai"><h3><span class="pmeta">NOV 2026 // RETRIEVAL &amp; RAG API</span><span class="ptitle">Semiconductor Datasheet RAG</span><span class="pstat">RECALL@5 0.667</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>Chip manuals hide key facts in dense tables. Does keeping tables whole help a search find the right answer?</li>
-<li>I tested this on six public Texas Instruments chip manuals (the company makes chips in Melaka).</li>
-<li>Keeping tables whole put the right answer in the top five for 20 of 30 questions, up from 13. The search is live online.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Compared table-aware chunking with plain page text on the same hybrid retriever (BM25 + bge-small-en-v1.5, Reciprocal Rank Fusion) over 6 public Texas Instruments datasheets (TI manufactures in Melaka).</li>
-<li>On 30 golden questions about pins, I2C addresses and register values, keeping tables intact raised hit@1 from 0.233 to 0.400, recall@5 from 0.433 to 0.667 and MRR@10 from 0.309 to 0.525. The answer lands in the top 5 for 20 of 30 questions instead of 13. Most misses are TCA9555/TCA9535 pin tables where pdfplumber merges cells.</li>
-<li>Served as a FastAPI <code>POST /v1/search</code> endpoint in a Docker image on GHCR, evaluated in CI and live on Render (free tier: the first request after 15 idle minutes takes about a minute).</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">Python</span>
-<span class="tech-pill">FastAPI</span>
-<span class="tech-pill">BM25 + bge-small-en-v1.5</span>
-<span class="tech-pill">Reciprocal Rank Fusion</span>
-<span class="tech-pill">Docker</span>
-<span class="tech-pill">GitHub Actions</span>
-<span class="tech-pill">Render</span>
-</div><div class="project-footer">
-<span>RAG &amp; Retrieval</span>
-<div class="project-links">
-<a class="project-link" href="https://semicon-datasheet-rag.onrender.com/docs" rel="noopener" target="_blank">Live API →</a>
-<a class="project-link" href="https://github.com/Downey112/semicon-datasheet-rag" rel="noopener" target="_blank">GitHub →</a>
-</div>
-</div></div></article>
-<article class="box proj h-poll pr4" data-category="pipelines"><h3><span class="flag">Flagship</span><span class="pmeta">OCT 2026 // STREAMING REPLAY</span><span class="ptitle">Real-Time Retail Demand Forecasting</span><span class="pstat">12,196 SERIES</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>A retailer needs to know tomorrow's demand for each product in each store to decide how much stock to keep.</li>
-<li>I replayed 28 days of past Walmart sales as if arriving live, forecasting next-day demand for 12,196 product-store pairs, retraining weekly.</li>
-<li>In simulated stores, the stock rules met 99.1% of demand from the shelf. The results are in a Power BI report and a live web dashboard.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Streamed 28 held-out days of Walmart M5 sales through Kafka into Spark Structured Streaming, landing events in a Hive-catalogued data lake and closing each business day only after control totals reconcile.</li>
-<li>Forecast next-day demand for 12,196 SKU-store series with an MLlib random forest (backtest WAPE 0.710, live 0.725), with a weekly champion/challenger retrain that runs without blocking the stream.</li>
-<li>Set reorder points from negative-binomial lead-time demand and a newsvendor service level; the simulated stores reached a 99.1% fill rate. Results published as a Power BI report and a live web dashboard.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">Kafka</span>
-<span class="tech-pill">Spark Structured Streaming</span>
-<span class="tech-pill">Hive</span>
-<span class="tech-pill">MLlib</span>
-<span class="tech-pill">Power BI</span>
-</div><div class="project-footer">
-<span>Streaming ML &amp; Inventory</span>
-<div class="project-links">
-<a class="project-link" href="https://downey112.github.io/retail-demand-rt/dashboard/" rel="noopener" target="_blank">Live Dashboard →</a>
-<a class="project-link" href="https://github.com/Downey112/retail-demand-rt" rel="noopener" target="_blank">GitHub →</a>
-</div>
-</div></div></article>
-</section>
-</div>
-<div class="colR">
-<section id="skills">
-<h2 class="sechdr">Skills, experience and education</h2>
-<div class="box h-picks rB">
-  <h3>Technical Stack</h3>
-  <div class="bd"><div class="skill-row">
-<div class="skill-cat">AI Engineering</div>
-<div class="tech-stack"><span class="tech-pill">LangGraph</span><span class="tech-pill">MCP servers</span><span class="tech-pill">RAG (BM25 + embeddings)</span><span class="tech-pill">Pydantic</span><span class="tech-pill">FastAPI</span><span class="tech-pill">Docker</span><span class="tech-pill">CI/CD (GitHub Actions)</span></div>
-</div>
-<div class="skill-row">
-<div class="skill-cat">Languages &amp; Query</div>
-<div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">pandas</span><span class="tech-pill">statsmodels</span><span class="tech-pill">scikit-learn</span><span class="tech-pill">NumPy</span><span class="tech-pill">Plotly</span><span class="tech-pill">Streamlit</span><span class="tech-pill">FastAPI</span><span class="tech-pill">SQL</span><span class="tech-pill">DuckDB</span><span class="tech-pill">R</span><span class="tech-pill">SAS</span></div>
-</div>
-<div class="skill-row">
-<div class="skill-cat">BI &amp; Visualisation</div>
-<div class="tech-stack"><span class="tech-pill">Power BI (DAX, star schema)</span><span class="tech-pill">Tableau</span><span class="tech-pill">Looker Studio</span><span class="tech-pill">Excel (LINEST, matrix formulas)</span></div>
-</div>
-<div class="skill-row">
-<div class="skill-cat">Statistics</div>
-<div class="tech-stack"><span class="tech-pill">Multiple linear regression</span><span class="tech-pill">Fixed-effects regression</span><span class="tech-pill">Survival analysis</span><span class="tech-pill">Conformal prediction</span><span class="tech-pill">Monte Carlo simulation</span><span class="tech-pill">OLS diagnostics</span><span class="tech-pill">Hypothesis testing</span><span class="tech-pill">Correlation</span><span class="tech-pill">T-tests</span><span class="tech-pill">Z-score anomaly detection</span></div>
-</div>
-<div class="skill-row">
-<div class="skill-cat">Data &amp; Cloud</div>
-<div class="tech-stack"><span class="tech-pill">PySpark</span><span class="tech-pill">Kafka</span><span class="tech-pill">Supabase (PostgreSQL)</span><span class="tech-pill">Vercel</span><span class="tech-pill">GitHub Actions</span><span class="tech-pill">Git</span><span class="tech-pill">Azure</span><span class="tech-pill">Google Cloud</span><span class="tech-pill">AWS</span></div>
-</div>
-<div class="skill-row">
-<div class="skill-cat">Statistical Software</div>
-<div class="tech-stack"><span class="tech-pill">SPSS</span><span class="tech-pill">SAS Enterprise Miner</span><span class="tech-pill">RapidMiner</span><span class="tech-pill">G*Power</span></div>
-</div></div>
-</div>
-<div class="box h-poll rD" id="experience">
-  <h3>Experience</h3>
-  <div class="bd"><div class="timeline-list">
-<div class="timeline-item">
-<div class="timeline-head">
-<span>Business Analyst Intern — Alto Soft Sdn Bhd</span>
-<span class="timeline-date">OCT 2026 – PRESENT</span>
-</div>
-<div class="timeline-sub">
-              Wrote the user requirements specification and 235 UAT cases for v2 of a public-sector attendance, booking and complaints system with 17 user roles, found an HTTP 500 bug during UAT, and retest developer fixes against their Jira tickets. Updating the user manuals for each role, writing the first SOP for setting up fingerprint attendance devices (nothing was documented before) and taking meeting minutes.
-            </div>
-</div>
-<div class="timeline-item">
-<div class="timeline-head">
-<span>Customer Service Agent (Part-time) — SRG Asia Pacific / Maxis</span>
-<span class="timeline-date">AUG 2025 – SEP 2025</span>
-</div>
-<div class="timeline-sub">
-              Resolved 20+ technical and billing inquiries daily in CRM platforms.
-            </div>
-</div>
-<div class="timeline-item">
-<div class="timeline-head">
-<span>Committee Member, Multimedia &amp; Publicity — COMOBISTA, UiTM</span>
-<span class="timeline-date">OCT 2023 – FEB 2024</span>
-</div>
-<div class="timeline-sub">
-              Produced digital and print publicity content for faculty events under tight deadlines.
-            </div>
-</div>
-<div class="timeline-item">
-<div class="timeline-head">
-<span>Retail Assistant (Part-time) — Zara</span>
-<span class="timeline-date">AUG 2023 – OCT 2023</span>
-</div>
-<div class="timeline-sub">
-              Met monthly sales targets and kept floor inventory and merchandising to brand standard in a high-traffic Kuala Lumpur store.
-            </div>
-</div>
-</div></div>
-</div>
-<div class="box h-status rA">
-  <h3>Education</h3>
-  <div class="bd"><div class="timeline-list">
-<div class="timeline-item">
-<div class="timeline-head">
-<span>B.Sc. (Hons.) Statistics — Universiti Teknologi MARA (UiTM), Kota Bharu</span>
-<span class="timeline-date">OCT 2023 – FEB 2027</span>
-</div>
-<div class="timeline-sub">
-<strong>CGPA 3.11.</strong> Coursework: Programming for Data Science (R/Python), Business Data Analytics, Data Reporting &amp; Visualisation.
-            </div>
-</div>
-<div class="timeline-item">
-<div class="timeline-head">
-<span>Foundation in Engineering — UiTM Selangor</span>
-<span class="timeline-date">AUG 2022 – JUN 2023</span>
-</div>
-<div class="timeline-sub">
-<strong>CGPA 3.44.</strong> Silver Medal, PIITRAM 2023 Pre-University Innovation Competition.
-            </div>
-</div>
-</div></div>
-</div>
-</section>
-<div class="box h-link rB offL">
-  <h3>Find me</h3>
-  <div class="bd">
-    <a class="tbtn a" href="https://github.com/Downey112" target="_blank" rel="noopener">GITHUB</a>
-    <a class="tbtn b" href="https://linkedin.com/in/luqmansyahrulnizam" target="_blank" rel="noopener">LINKEDIN</a>
-    <a class="tbtn a" href="classic/">CLASSIC VIEW</a>
-  </div>
-</div>
-</div>
-</div>
-<section class="hall" aria-label="Projects, continued">
-<article class="box proj h-picks pr5 push" data-category="econometrics"><h3><span class="pmeta">OCT 2026 // ECONOMETRIC SIMULATION</span><span class="ptitle">Graduate Salary &amp; Wage Floor Model</span><span class="pstat">N = 109,414 GRADS</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>Budget 2027 sets a RM2,500 wage floor for graduates. How many graduates earned that or less?</li>
-<li>Using the 2024 national graduate study (109,414 first-degree graduates), I found 49.7% did, from 27.7% in computing to 77.2% in education.</li>
-<li>Six simulated scenarios estimate the floor would raise the total graduate wage bill by 7.1% to 14.4%.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Analysed published salary bands for 109,414 first-degree graduates (KPT Graduate Tracer Study 2024) and found 49.7% earned RM2,500 or less (Budget 2027 graduate wage floor), ranging from 27.7% in ICT to 77.2% in education.</li>
-<li>Simulated the floor under 6 scenarios with a rank-preserving wage compression rule, estimating a 7.1–14.4% rise in the graduate wage bill.</li>
-<li>Fitted a log-salary regression with HC3 robust errors and VIF, Breusch-Pagan, White, and RESET diagnostics on a 1,000-row calibrated sample, reproduced in Excel via <code>LINEST</code> and <code>MMULT</code>/<code>MINVERSE</code>.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">Python</span>
-<span class="tech-pill">statsmodels (HC3 OLS)</span>
-<span class="tech-pill">Excel (LINEST / MMULT)</span>
-<span class="tech-pill">Policy Simulation</span>
-</div><div class="project-footer">
-<span>Econometrics &amp; Policy</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/fresh-grad-salary-model" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-status pr1 offL" data-category="econometrics"><h3><span class="pmeta">OCT 2026 // CHURN + BASKET MINING</span><span class="ptitle">E-Commerce Churn &amp; Market-Basket Intelligence</span><span class="pstat">776,577 ORDER LINES</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>Online shops want to spot customers about to stop buying, and to know which products sell together.</li>
-<li>I analysed real records of 776,577 order lines from 5,852 customers, only letting predictions see what was known at the time.</li>
-<li>My prediction beat simply checking who bought recently, and I found 249 product-bundle rules. Grouping customers into types worked poorly.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Loaded UCI Online Retail II (5,852 customers, 2009–2011) into a PostgreSQL schema with RFM views and point-in-time SQL functions that cannot look past their cut-off date; 24 tests check the database invariants.</li>
-<li>Predicted 30-day churn with a logistic regression (out-of-time AUC 0.755 vs 0.684 for recency alone) and a decision tree, reporting Hosmer-Lemeshow calibration honestly: it passes in-sample but fails on the seasonal test month.</li>
-<li>Mined 249 bundle rules with Apriori; all 259 frequent pairs match an independent SQL self-join, and FP-Growth reproduces all 873 itemsets. PCA + K-Means segmentation is reported as weak (silhouette 0.28).</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">PostgreSQL</span>
-<span class="tech-pill">Docker</span>
-<span class="tech-pill">Logistic Regression</span>
-<span class="tech-pill">Apriori</span>
-<span class="tech-pill">PCA / K-Means</span>
-</div><div class="project-footer">
-<span>Churn &amp; Cross-Sell</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/ecom-churn-basket" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-hot pr2" data-category="econometrics"><h3><span class="pmeta">OCT 2026 // SURVIVAL + DECISION</span><span class="ptitle">Employee Turnover: Who Leaves, and Is Retention Worth Paying For?</span><span class="pstat">1,116 REAL EMPLOYEES</span></h3><div class="bd"><div aria-label="Power BI report pages, scroll sideways for more" class="project-shots" tabindex="0">
-<figure>
-<a href="assets/hr-attrition-who-leaves.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'who leaves, and how fast': KPI cards (1,116 employees, median tenure 51 months, 14.4% leave within 12 months, C-index 0.60), Kaplan–Meier curves by industry, first-year leaving rate by industry from 25% (state sector) to 11% (manufacturing), and tables of hazard ratios and factor tests." height="674" loading="lazy" src="assets/hr-attrition-who-leaves.webp" width="1200"/>
-</a>
-<figcaption>1 / 3 · Who leaves →</figcaption>
-</figure>
-<figure>
-<a href="assets/hr-attrition-decision.webp" rel="noopener" target="_blank">
-<img alt="Power BI retention decision simulator: dropdowns for loss, programme cost and effectiveness above KPI cards (risk threshold 33.3%, 4 staff to target, back-tested gain 0.0%), a histogram of 12-month leaving risk with the few bins above the threshold in blue, targeting rates by gender and age at hire, and the list of the 4 staff to target." height="674" loading="lazy" src="assets/hr-attrition-decision.webp" width="1200"/>
-</a>
-<figcaption>2 / 3 · Decision simulator →</figcaption>
-</figure>
-<figure>
-<a href="assets/hr-attrition-model-check.webp" rel="noopener" target="_blank">
-<img alt="Power BI model check page: predicted vs observed 12-month leaving by risk quintile (predictions squeezed, 9–21% vs 7–24% observed), the back-test table of 45 cost scenarios with the best gain 4.3%, calibration by age and gender showing under-prediction for hires aged 36+, and a how-to-read note." height="674" loading="lazy" src="assets/hr-attrition-model-check.webp" width="1200"/>
-</a>
-<figcaption>3 / 3 · Model check</figcaption>
-</figure>
-</div><div class="plain-view">
-<ul>
-<li>Firms spend money keeping staff, but rarely know who will leave or whether the spending pays off.</li>
-<li>In real data on 1,116 employees, half of those paid partly off the books had left by 26 months, versus 54 for others. Probation mentoring showed no effect.</li>
-<li>Across 45 cost scenarios, using my risk scores beat helping nobody or everybody in only 4. So the honest advice: test the programme first.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Kaplan–Meier curves, log-rank and cluster-robust tests (BH-corrected) and a Cox model on real survey data: grey-wage staff stay a median 26 months vs 54; probation mentoring shows no effect.</li>
-<li>Turned 12-month risk into a cost rule (intervene if risk × effectiveness × loss &gt; cost) and back-tested it with IPCW over 45 scenarios: the model (C-index 0.60) beats "nobody" or "everybody" in only 4, so the honest advice is to pilot the intervention first.</li>
-<li>Power BI decision simulator generated from code (TMDL + PBIR), a two-page HR memo, and a fairness audit showing that leaving age out under-predicts risk for older hires.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">lifelines (Cox PH)</span>
-<span class="tech-pill">Survival Analysis</span>
-<span class="tech-pill">Power BI (PBIP)</span>
-<span class="tech-pill">Decision Analysis</span>
-</div><div class="project-footer">
-<span>People Analytics</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/hr-attrition-decision" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-pals pr3 push" data-category="pipelines"><h3><span class="pmeta">OCT 2026 // ANOMALY DETECTION + BI</span><span class="ptitle">Which Shop Prices Should Inspectors Check This Week?</span><span class="pstat">16.6M REAL PRICES</span></h3><div class="bd"><div aria-label="Power BI report pages, scroll sideways for more" class="project-shots" tabindex="0">
-<figure>
-<a href="assets/pricecatcher-this-week.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'Which shop prices should inspectors check this week?': KPI cards (3,285 flagged prices, 165 districts, typical flagged price 1.22 times peers, 45% persistent premium, 209 possible data issues), bars of flags by state, likely cause and item category, and the inspection shortlist table for the week of 19 Oct 2026 led by cooking oil at RM32.80 against a RM6.90 peer median." height="675" loading="lazy" src="assets/pricecatcher-this-week.webp" width="1200"/>
-</a>
-<figcaption>1 / 3 · This week's shortlist →</figcaption>
-</figure>
-<figure>
-<a href="assets/pricecatcher-over-time.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'Is the pattern stable week to week?': stacked weekly columns of about 3,300 flagged prices across 40 weeks of 2026, split by likely cause (persistent premium in dark blue, spikes in red), and a table of the items flagged most often, led by an infant formula at 8.8%." height="675" loading="lazy" src="assets/pricecatcher-over-time.webp" width="1200"/>
-</a>
-<figcaption>2 / 3 · Over time →</figcaption>
-</figure>
-<figure>
-<a href="assets/pricecatcher-does-it-work.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'Does the detector catch overpricing?': share of planted price rises caught by the MAD baseline, Isolation Forest and ECOD (baseline 21% of held +20% rises vs 9 to 11%), a paired bootstrap table of the differences with 95% intervals, and the data funnel from 16,572,022 raw records to 7,375,691 scored prices." height="675" loading="lazy" src="assets/pricecatcher-does-it-work.webp" width="1200"/>
-</a>
-<figcaption>3 / 3 · Does it work?</figcaption>
-</figure>
-</div><div class="plain-view">
-<ul>
-<li>Price inspectors cannot visit every shop, so they need a shortlist of prices worth checking.</li>
-<li>I compared 16.6 million real price records with the same item at similar shops nearby, producing a weekly list of 20 prices per district.</li>
-<li>On planted 20% price rises that stayed, a simple method caught 21%; two fancier ones caught 9 to 11%. A flag is a lead, not proof.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Scored every KPDN PriceCatcher price from Jan to Oct 2026 (16.6M records, 7.4M shop-item-weeks) against the same item at similar shops nearby, and turned it into a weekly shortlist of 20 prices per district.</li>
-<li>No profiteering labels exist, so I planted known price rises in held-out weeks: a simple robust z-score beat Isolation Forest and ECOD on modest and held markups (21% vs 9–11% of held +20% rises caught, paired bootstrap), while Isolation Forest wins only on big one-week jumps.</li>
-<li>An adversarial review led to 12 fixes (batch-independent scoring, a held-markup test, 21-day history rule). Three-page Power BI report generated from code (TMDL + PBIR); a flag is presented as a lead, not proof.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">scikit-learn</span>
-<span class="tech-pill">Anomaly Detection</span>
-<span class="tech-pill">Power BI (PBIP)</span>
-<span class="tech-pill">Open Data (data.gov.my)</span>
-</div><div class="project-footer">
-<span>Public Sector Analytics</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/pricecatcher-anomaly" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-news pr4 offL" data-category="econometrics"><h3><span class="pmeta">OCT 2026 // SPORTS ANALYTICS + MONTE CARLO</span><span class="ptitle">Who Wins MPL Malaysia Season 18?</span><span class="pstat">50,000 BRACKETS</span></h3><div class="bd"><div aria-label="Power BI report pages, scroll sideways for more" class="project-shots" tabindex="0">
-<figure>
-<a href="assets/mpl-s18-forecast.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'MPL MY S18 playoffs forecast' in a dark navy and gold esports theme: KPI cards (title favourite SRG 62.9%, race for the second M8 slot TR 50% vs VMS 43%, most likely Grand Final SRG vs TR 39.7%, title chance for seeds 4 to 6 combined 4.1%), bars of title and Grand Final odds by team, each team's finishing distribution in medal colours, key series odds and the regular-season standings." height="675" loading="lazy" src="assets/mpl-s18-forecast.webp" width="1200"/>
-</a>
-<figcaption>1 / 2 · Playoffs forecast →</figcaption>
-</figure>
-<figure>
-<a href="assets/mpl-s18-model-check.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'Model check, how much to trust the forecast': standardised logistic regression weights led by towers per game (+1.07) with pre-match Elo at −1.06, a cross-validation table (blended model ROC-AUC 0.776 vs 0.675 for the leak-free pre-match Elo reference), and a list of limitations." height="675" loading="lazy" src="assets/mpl-s18-model-check.webp" width="1200"/>
-</a>
-<figcaption>2 / 2 · Model check</figcaption>
-</figure>
-</div><div class="plain-view">
-<ul>
-<li>Who was likely to win the Mobile Legends Malaysia Season 18 playoffs?</li>
-<li>I used all 56 regular-season results, checked against Liquipedia (an esports results site), and simulated the playoffs 50,000 times.</li>
-<li>SRG won the title in 62.9% of simulations. A review found the model's test score too optimistic, so the report shows a stricter one beside it.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Forecasts the Mobile Legends MPL Malaysia S18 playoffs (Oct 28 – Nov 1, 2026) from the 56 regular-season Bo3 results, all checked against Liquipedia: Elo, Bradley-Terry and a from-scratch NumPy logistic model give game odds, exact Bo5/Bo7 maths turns them into series odds, and 50,000 simulated brackets give each team's finish.</li>
-<li>SRG win the title in 62.9% of runs and take an M8 World Championship slot in 86.9%; the second slot is close (TR 50% vs VMS 43%).</li>
-<li>A review found the team-season averages leak the outcome, so the model's cross-validation (AUC 0.776) is optimistic; the report shows the leak-free pre-match Elo bar (AUC 0.675) beside it. Two-page Power BI report generated from code (TMDL + PBIR).</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">NumPy</span>
-<span class="tech-pill">Monte Carlo</span>
-<span class="tech-pill">Power BI (PBIP)</span>
-<span class="tech-pill">Esports Data</span>
-</div><div class="project-footer">
-<span>Sports Analytics</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/mpl-my-s18-ml-predictor" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-room pr5" data-category="econometrics"><h3><span class="pmeta">OCT 2026 // TRANSPORT + CAUSAL INFERENCE</span><span class="ptitle">Did Fares and Network Changes Move KL Rail Riders?</span><span class="pstat">6 EVENTS · 3 CHECKS</span></h3><div class="bd"><div aria-label="Power BI report pages, scroll sideways for more" class="project-shots" tabindex="0">
-<figure>
-<a href="assets/lrt-overview.webp" rel="noopener" target="_blank">
-<img alt="Power BI page with a Kelana Jaya LRT train photo panel and the question 'Did fares and network changes move rail riders?': cards of riders vs 2019 for Jan to Aug 2026 (LRT Kelana Jaya 96%, LRT Ampang/Sri Petaling 114%, MRT Kajang 153%, KL Monorail 177%) in each line's map colour, monthly riders per day from 2019 to 2026 on seven lines including MRT Putrajaya and LRT Shah Alam, the six events tested, and a summary of what changed riders." height="675" loading="lazy" src="assets/lrt-overview.webp" width="1200"/>
-</a>
-<figcaption>1 / 4 · Overview →</figcaption>
-</figure>
-<figure>
-<a href="assets/lrt-event-effects.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'What did each event change?' for the June to July 2022 free month: a table of effects by line with the noise band and two checks (LRT Kelana Jaya +16% but not robust against the comparison line, Ampang/Sri Petaling +19%, MRT Kajang +30% and KL Monorail +34% clear rises), and a daily chart of Kelana Jaya actual riders against two expected lines." height="675" loading="lazy" src="assets/lrt-event-effects.webp" width="1200"/>
-</a>
-<figcaption>2 / 4 · Event effects →</figcaption>
-</figure>
-<figure>
-<a href="assets/lrt-recovery-my50.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'Are riders back to 2019 levels?': monthly riders as a share of the same month in 2019 by line from 2022 to 2026, weekly riders around the My50 relaunch, Monorail riders per 100 LRT riders stepping up in Nov 2022 and Feb 2023, and a list of limits." height="675" loading="lazy" src="assets/lrt-recovery-my50.webp" width="1200"/>
-</a>
-<figcaption>3 / 4 · Recovery &amp; My50 →</figcaption>
-</figure>
-<figure>
-<a href="assets/lrt-new-lines.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'How are the newer lines doing?': monthly riders on MRT Putrajaya (rising to about 165,000 a day), KTM Komuter in the Klang Valley (slipping) and LRT Shah Alam, and LRT Shah Alam weekday riders by fare phase: 55,418 while free, 45,839 in the extension and 33,729 once paid." height="675" loading="lazy" src="assets/lrt-new-lines.webp" width="1200"/>
-</a>
-<figcaption>4 / 4 · New lines</figcaption>
-</figure>
-</div><div class="plain-view">
-<ul>
-<li>Did free fares and network changes actually affect how many people ride Klang Valley trains?</li>
-<li>I compared daily riders on seven lines (2019 to August 2026) with the normal level expected around six dated events, then double-checked.</li>
-<li>The June 2022 free month added 19% to 34% riders on three lines. LRT Shah Alam lost about 4 in 10 weekday riders once paid. My50's effect couldn't be measured.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Daily ridership on seven Klang Valley rail lines, 2019 to Aug 2026 (data.gov.my), including MRT Putrajaya and the new LRT Shah Alam: for six dated events, each line is compared with a holiday-, Ramadan-, school-break- and trend-aware baseline, then checked against placebo dates, the level just before, and KTM Komuter Utara as a comparison line.</li>
-<li>Free fares added riders: +19% to +34% on three lines in the June 2022 free month, and LRT Shah Alam lost about 4 in 10 weekday riders when its free rides ended (55k to 34k). While Kelana Jaya was shut, the Monorail gained 16%.</li>
-<li>The My50 pass still can't be measured: inside ±12–17% noise, and the comparison line is distorted by holiday travel. Four-page LRT-themed Power BI report generated from code (TMDL + PBIR) and validated against Microsoft's schemas.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">Python</span>
-<span class="tech-pill">Placebo Tests</span>
-<span class="tech-pill">Power BI (PBIP)</span>
-<span class="tech-pill">Open Data</span>
-</div><div class="project-footer">
-<span>Public Transport</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/lrt-ridership-events" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-lb pr1 push" data-category="econometrics"><h3><span class="pmeta">NOV 2026 // COST OF LIVING + OPEN DATA</span><span class="ptitle">Malaysia Affordability Atlas: Who Is Under the Most Pressure?</span><span class="pstat">16 STATES · 45 CHECKS</span></h3><div class="bd"><div aria-label="Power BI report pages, scroll sideways for more" class="project-shots" tabindex="0">
-<figure>
-<a href="assets/affordability-pressure.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'Who is under pressure?' under an illustrated street from a kampung house to city towers: Kelantan has the highest burden at 30.8% and Selangor the lowest at 10.6%, with a bar chart by state, ten coins for every RM10 earned and a table of pressure ranks." height="841" loading="lazy" src="assets/affordability-pressure.webp" width="1200"/>
-</a>
-<figcaption>1 / 4 · Who is under pressure →</figcaption>
-</figure>
-<figure>
-<a href="assets/affordability-drivers.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'What drives it?' under an illustrated pasar stall and balance scale: 102.7% of the gap between states comes from income and -2.7% from prices, with income and basket cost by state and each burden recalculated with a typical price and with Malaysia's income." height="841" loading="lazy" src="assets/affordability-drivers.webp" width="1200"/>
-</a>
-<figcaption>2 / 4 · What drives it →</figcaption>
-</figure>
-<figure>
-<a href="assets/affordability-budgets.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'Can households meet a reference budget?' under an illustrated terrace house, flats and families: ten figures per state show the share of households earning under the Belanjawanku budget, from 73% in Kelantan to 20% in Selangor, beside budgets and poverty rates." height="841" loading="lazy" src="assets/affordability-budgets.webp" width="1200"/>
-</a>
-<figcaption>3 / 4 · Reference budgets →</figcaption>
-</figure>
-<figure>
-<a href="assets/affordability-growth.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'What has changed, and where within states?' under an illustrated landscape of paddy terraces and a longhouse: real income growth and real formal wage growth by state, and a table of districts sorted by poverty rate." height="841" loading="lazy" src="assets/affordability-growth.webp" width="1200"/>
-</a>
-<figcaption>4 / 4 · What has changed</figcaption>
-</figure>
-</div><div class="plain-view">
-<ul>
-<li>Which Malaysian households feel the most cost-of-living pressure?</li>
-<li>I joined government price, income and budget data. A 17-item grocery basket costs RM143 to RM159 depending on the state; incomes differ far more.</li>
-<li>Assuming four baskets a month, that takes 30.8% of a bottom-tenth income in Kelantan versus 10.6% in Selangor.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Joins KPDN PriceCatcher shelf prices to DOSM income, spending, CPI and wage data, the official poverty line and the Belanjawanku reference budgets, to measure pressure by state, income position and household type.</li>
-<li>It is an income gap, not a price gap: a 17-item basket costs RM143 to RM159 across states, yet four purchases a month (an assumption) take 30.8% of a 10th-percentile income in Kelantan and 10.6% in Selangor. Income accounts for 101–106% of the gap between states, and prices slightly offset it.</li>
-<li>73% of Kelantan households earn under the family budget, against 20% in Selangor. Four-page illustrated Power BI report generated from code (TMDL + PBIR), with original banners, people and coin pictograms drawn by DAX, and a pipeline that reruns to identical files.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">SQL (DuckDB)</span>
-<span class="tech-pill">Python</span>
-<span class="tech-pill">Power BI (PBIP)</span>
-<span class="tech-pill">Open Data</span>
-</div><div class="project-footer">
-<span>Cost of Living</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/malaysia-affordability-atlas" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-poll pr2 offL" data-category="pipelines"><h3><span class="pmeta">NOV 2026 // AI BUDGET + CHIP CYCLE</span><span class="ptitle">Korea's AI Bet: Smart Move or Bigger Risk?</span><span class="pstat">321 MONTHS · 17 CHECKS</span></h3><div class="bd"><div aria-label="Power BI report pages, scroll sideways for more" class="project-shots" tabindex="0">
-<figure>
-<a href="assets/korea-pressure.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'Why would Korea bet on AI?': Korea's fertility rate of 0.75, 20.3% of people aged 65 and over, potential growth of about 1.8% and R&amp;D at 4.94% of GDP, with ageing and fertility lines for Korea, Japan and Malaysia and an R&amp;D bar chart." height="841" loading="lazy" src="assets/korea-pressure.webp" width="1200"/>
-</a>
-<figcaption>1 / 4 · Why bet on AI →</figcaption>
-</figure>
-<figure>
-<a href="assets/korea-boom.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'This chip boom runs on prices': chip export value up 917% from February 2023 to September 2026 with 55% of the rise from higher prices, value, volume and price index charts since 2000, the price share of each upswing and a table of six downturns." height="841" loading="lazy" src="assets/korea-boom.webp" width="1200"/>
-</a>
-<figcaption>2 / 4 · The boom runs on prices →</figcaption>
-</figure>
-<figure>
-<a href="assets/korea-exposure.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'A bust would hit the budget twice': chips at an estimated 41.8% of Korea's exports, corporate tax tracking the previous year's chip exports with r = 0.50, and a 2027 plan that needs 3.0 times the corporate tax of 2024, with the 2027 budget lines." height="841" loading="lazy" src="assets/korea-exposure.webp" width="1200"/>
-</a>
-<figcaption>3 / 4 · A bust hits the budget twice →</figcaption>
-</figure>
-<figure>
-<a href="assets/korea-malaysia.webp" rel="noopener" target="_blank">
-<img alt="Power BI page 'What it means for Malaysia': chips were 23.3% of Malaysia's exports in 2024 against 17.6% for Korea, Malaysia spends 1.01% of GDP on R&amp;D, with chip export shares for three countries since 2000 and three takeaways." height="841" loading="lazy" src="assets/korea-malaysia.webp" width="1200"/>
-</a>
-<figcaption>4 / 4 · What it means for Malaysia</figcaption>
-</figure>
-</div><div class="plain-view">
-<ul>
-<li>Korea proposes huge 2027 spending on AI and chips. Can the current chip boom pay for it?</li>
-<li>I joined over 26 years of official trade, tax and economy data to test this.</li>
-<li>Chip export value grew about tenfold from early 2023, with 55% of the rise from higher prices. The plan needs 3.0 times 2024's corporate tax.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Joins Bank of Korea ECOS monthly chip export value, price and volume indices (2000 to 2026) with UN Comtrade, OECD tax revenue and World Bank data, to test whether a chip boom can pay for Korea's proposed 2027 AI and chip megaprojects (21.3 trillion won, up 97.2%).</li>
-<li>This boom runs on prices: chip export value rose about tenfold from February 2023 to September 2026, and higher prices drove 55% of it, where every earlier upswing since 2001 was led by volume. Corporate tax tracks the previous year's chip exports (r = 0.50), and the plan needs 3.0 times the corporate tax of 2024.</li>
-<li>Malaysia is more concentrated in chips (23.3% of 2024 exports against Korea's 17.6%) on 1.01% of GDP in R&amp;D. Four-page Power BI report generated from code (TMDL + PBIR); cross-checks against DOSM caught and flagged two bad Comtrade rows.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">Python</span>
-<span class="tech-pill">SQL (DuckDB)</span>
-<span class="tech-pill">Power BI (PBIP)</span>
-<span class="tech-pill">Open Data APIs</span>
-</div><div class="project-footer">
-<span>Trade &amp; Fiscal</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/korea-ai-bet" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-picks pr3" data-category="econometrics"><h3><span class="pmeta">OCT 2026 // MARKETING MIX + PROMO EXPERIMENT</span><span class="ptitle">Multi-Channel Retail Demand &amp; Marketing ROI</span><span class="pstat">SIMULATION STUDY</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>Which promotion should a shop run, and how much should it spend on advertising?</li>
-<li>I built a study of a made-up 12-store Malaysian chain with simulated sales, so the true answers are known. The festive calendar and price index are real.</li>
-<li>My methods recovered the true promotion effects and best budget, but could not pin down the most that advertising can achieve.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Asks which promotion to run, where to move media budget and how much to spend for a simulated 12-store Malaysian chain. The sales and spend come from a generator with known true parameters; the festive calendar and OpenDOSM CPI are real.</li>
-<li>Split-plot ANOVA on a randomised promo experiment, an ADBUDG response curve with adstock (block-bootstrap intervals), and a 13-week forecast whose festive, promo and media regressors beat seasonal naive on the holdout (MAPE 2.2% vs 6.3%). The data and forecasts are stored in a 3NF PostgreSQL schema.</li>
-<li>A 100-run Monte Carlo checks whether the methods recover the truth: promo lifts and the profit-optimal budget do, while the curve's ceiling is reported as weakly identified and two intervals as slightly too narrow. A test blocks the analysis from reading the simulator.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">PostgreSQL</span>
-<span class="tech-pill">Docker</span>
-<span class="tech-pill">Split-plot ANOVA</span>
-<span class="tech-pill">Marketing Mix Model</span>
-<span class="tech-pill">Streamlit</span>
-</div><div class="project-footer">
-<span>Promo &amp; Media ROI</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/Multi-Channel-Retail-Demand-Forecasting-Marketing-ROI-Optimizer" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-status pr4 push" data-category="pipelines"><h3><span class="pmeta">OCT 2026 // STAR-SCHEMA &amp; DAX</span><span class="ptitle">DOSM Trade Engine</span><span class="pstat">320 MONTHS • 51 DAX</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>Malaysia's official trade figures need cleaning and checking before they can tell a clear story.</li>
-<li>I built a three-step process turning three public tables into a tidy dataset covering 320 months of trade, January 2000 to August 2026.</li>
-<li>It flags 8 unusual export months and 25 sector jumps or drops, and stops automatically if a check fails.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Built a 3-step Python pipeline (ingest, transform, validate) converting 3 OpenDOSM tables into star-schema fact and dimension tables covering 320 months of Malaysian trade (Jan 2000–Aug 2026) and 3,190 month-by-sector rows.</li>
-<li>Flagged 8 export anomaly months and 25 sector spikes with z-score rules on YoY growth; validation checks halt on failure and report a 10–16% source revision gap (Jun–Jul 2024).</li>
-<li>Modelled in Power BI with a date table and 51 DAX measures (YoY growth, 3-month moving averages, latest-month KPI cards).</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">Python</span>
-<span class="tech-pill">pandas</span>
-<span class="tech-pill">Power BI</span>
-<span class="tech-pill">51 DAX Measures</span>
-<span class="tech-pill">Z-Score Anomaly</span>
-</div><div class="project-footer">
-<span>ETL &amp; Star-Schema BI</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/dosm_trade_engine" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-hot pr5 offL" data-category="apps"><h3><span class="pmeta">SEP 2026 – PRESENT // LIVE STREAMLIT</span><span class="ptitle">BudiPulse: Fuel Subsidy Tracker</span><span class="pstat">2X/WK AUTOMATED ETL</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>How far are market fuel prices above the BUDI MADANI subsidised prices for RON95 and diesel?</li>
-<li>I built a live dashboard tracking that weekly gap, refreshed automatically twice a week.</li>
-<li>A calculator estimates your monthly fuel cost against the 300-litre subsidised quota.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Built and deployed a live dashboard tracking the weekly gap between market fuel prices and BUDI MADANI subsidised caps for RON95 and diesel, refreshed twice weekly by a scheduled GitHub Actions ETL job.</li>
-<li>Loaded cleaned OpenDOSM price data into PostgreSQL with primary-key upserts that prevent duplicate records.</li>
-<li>Added an interactive calculator estimating each user's monthly fuel cost against the 300 L subsidised quota.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">Python</span>
-<span class="tech-pill">PostgreSQL</span>
-<span class="tech-pill">Streamlit</span>
-<span class="tech-pill">GitHub Actions</span>
-<span class="tech-pill">OpenDOSM</span>
-</div><div class="project-footer">
-<span>Automated Public Data App</span>
-<div class="project-links">
-<a class="project-link" href="https://budi-pulse.streamlit.app" rel="noopener" target="_blank">Live App →</a>
-<a class="project-link" href="https://github.com/Downey112/budi-pulse" rel="noopener" target="_blank">GitHub →</a>
-</div>
-</div></div></article>
-<article class="box proj h-pals pr1" data-category="econometrics"><h3><span class="pmeta">2024 – PRESENT // FINAL YEAR PROJECT</span><span class="ptitle">Smartphone Purchase Intention Study (FYP)</span><span class="pstat">ADJ. R² = 0.640</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>What makes someone want to buy a particular smartphone?</li>
-<li>For my final-year project, I analysed 100 survey responses with a statistical model that explained 64.0% of the differences in buying intention.</li>
-<li>Product features and brand image were the strongest factors, and the standard checks on the model passed.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Built a Multiple Linear Regression (MLR) model on 100 respondents (sample size determined via G*Power) that explained 64.0% of variance in purchase intention (adj. R² = 0.640).</li>
-<li>Identified Product Features (β = 0.431, p &lt; 0.001) and Brand Image (β = 0.404) as the strongest predictors.</li>
-<li>Validated full parametric assumptions including multicollinearity, homoscedasticity, and normality diagnostics.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">R</span>
-<span class="tech-pill">SPSS</span>
-<span class="tech-pill">G*Power</span>
-<span class="tech-pill">Multiple Linear Regression</span>
-</div><div class="project-footer">
-<span>UiTM Honours Thesis</span>
-</div></div></article>
-<article class="box proj h-news pr2 push" data-category="pipelines"><h3><span class="pmeta">2024 // DSC651 BI ANALYTICS</span><span class="ptitle">Telco Customer Churn Dashboard (DSC651)</span><span class="pstat">7,043 CUSTOMERS</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>A phone company wants to know which customers cancel, and when.</li>
-<li>I analysed 7,043 customers from an IBM sample dataset: 26.54% had left, and 88.55% of those were on month-to-month contracts.</li>
-<li>1,037 customers left within their first year, so newer customers are the risk group.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Analysed 7,043 IBM Telco customers in Power BI and uncovered an overall 26.54% customer churn rate.</li>
-<li>Demonstrated that month-to-month contracts accounted for 88.55% of all churned accounts.</li>
-<li>Isolated early-tenure vulnerability with 1,037 customers churning within their first 12 months of service.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">Power BI</span>
-<span class="tech-pill">DAX</span>
-<span class="tech-pill">Customer Retention</span>
-<span class="tech-pill">Cohort Analysis</span>
-</div><div class="project-footer">
-<span>Retention Intelligence</span>
-<div class="project-links">
-<a class="project-link" href="https://github.com/Downey112/DSC651-TelcoChurn-PowerBI" rel="noopener" target="_blank">GitHub Repo →</a>
-</div>
-</div></div></article>
-<article class="box proj h-room pr3 offL" data-category="apps"><h3><span class="pmeta">MAY 2026 – OCT 2026 // FULL-STACK SQL</span><span class="ptitle">WealthWatch: Personal Finance Tracker</span><span class="pstat">53 AUTOMATED TESTS</span></h3><div class="bd"><div class="plain-view">
-<ul>
-<li>People want a clear monthly picture of their money, broken down by category.</li>
-<li>I built a live tracker showing income, expenses and category totals, with secure sign-in keeping each person's data separate.</li>
-<li>It is online, and 53 automated tests check that the behind-the-scenes service works.</li>
-</ul>
-</div><div class="project-desc">
-<ul>
-<li>Built and deployed a live finance tracker serving monthly income, expense, and per-category totals from SQL aggregation queries on PostgreSQL through a 5-endpoint FastAPI service.</li>
-<li>Engineered secure JWT sign-in and Supabase PostgreSQL Row-Level Security (RLS).</li>
-<li>Verified backend reliability with a suite of 53 automated tests and deployed frontend on Vercel.</li>
-</ul>
-</div><div class="tech-stack">
-<span class="tech-pill">React</span>
-<span class="tech-pill">FastAPI</span>
-<span class="tech-pill">Supabase (PostgreSQL)</span>
-<span class="tech-pill">Vercel</span>
-<span class="tech-pill">Pytest (53 Tests)</span>
-</div><div class="project-footer">
-<span>Full-Stack Financial App</span>
-<div class="project-links">
-<a class="project-link" href="https://wealthwatch-six.vercel.app" rel="noopener" target="_blank">Live App →</a>
-<a class="project-link" href="https://github.com/Downey112/wealthwatch" rel="noopener" target="_blank">GitHub →</a>
-</div>
-</div></div></article>
-</section>
-<section class="box h-hot morehall" id="more-projects">
-  <h2>More Projects</h2>
-  <div class="bd moregrid"><article class="mini-card"><h3 class="mini-title">SpaceX Falcon 9 Landing Prediction</h3><p class="plain-view">Predicts whether a SpaceX Falcon 9 booster will land, using 90 past launches. The models were right on 83.3% of test launches.</p><p class="mini-desc">IBM Data Science capstone: predicts first-stage landings across 90 launches. Four tuned classifiers reach 83.3% test accuracy, and the Decision Tree has the best cross-validation score at 86.3%.</p><div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">SQL</span><span class="tech-pill">Folium</span><span class="tech-pill">Plotly Dash</span><span class="tech-pill">scikit-learn</span></div><div class="project-links"><a aria-label="SpaceX Falcon 9 Landing Prediction: GitHub repository" class="project-link" href="https://github.com/Downey112/ibm-ds-capstone-spacex" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">Program Risk MY</h3><p class="plain-view">Ranks fields of study by how risky they are for Malaysian graduates, using national survey data from 2020 to 2025, and forecasts ahead.</p><p class="mini-desc">Field-of-study risk index and forecast for Malaysian graduates, built on MOHE Graduate Tracer Study data (2020–2025).</p><div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">Streamlit</span><span class="tech-pill">Forecasting</span></div><div class="project-links"><a aria-label="Program Risk MY: live site" class="project-link" href="https://programriskmy.streamlit.app/" rel="noopener" target="_blank">Live →</a><a aria-label="Program Risk MY: GitHub repository" class="project-link" href="https://github.com/Downey112/program-risk-my" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">PriceCatcher Retail Pricing</h3><p class="plain-view">Looks at how grocery prices differ between shops and types of store, using more than 20 million government price records.</p><p class="mini-desc">Grocery price dispersion and store-format gap model across 20M+ PriceCatcher records.</p><div class="tech-stack"><span class="tech-pill">DuckDB</span><span class="tech-pill">Fixed-effects OLS</span><span class="tech-pill">Power BI (34 measures)</span></div><div class="project-links"><a aria-label="PriceCatcher Retail Pricing: GitHub repository" class="project-link" href="https://github.com/Downey112/pricecatcher-retail-pricing" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">EV Conformal</h3><p class="plain-view">Stress-tests a published way of putting uncertainty ranges on electric-vehicle charging forecasts.</p><p class="mini-desc">Stress-tests conformal prediction intervals for hierarchical EV charging forecasts, re-examining arXiv:2610.13588.</p><div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">Conformal Prediction</span><span class="tech-pill">Hierarchical Forecasting</span></div><div class="project-links"><a aria-label="EV Conformal: GitHub repository" class="project-link" href="https://github.com/Downey112/ev-conformal" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">Audit Fraud Detection</h3><p class="plain-view">Looks for suspicious patterns in more than a million transactions, where fraud is rare.</p><p class="mini-desc">End-to-end anomaly and fraud detection pipeline on 1M+ imbalanced transactions.</p><div class="tech-stack"><span class="tech-pill">SMOTE</span><span class="tech-pill">Logistic Regression</span><span class="tech-pill">Neural Networks</span></div><div class="project-links"><a aria-label="Audit Fraud Detection: GitHub repository" class="project-link" href="https://github.com/Downey112/audit-fraud-detection" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">ESG Multi-Agent Auditor</h3><p class="plain-view">A design where several AI helpers work together to audit companies' reported greenhouse gas emissions.</p><p class="mini-desc">Event-driven multi-agent architecture for auditing corporate greenhouse gas emissions (Scope 1, 2 and 3).</p><div class="tech-stack"><span class="tech-pill">Multi-Agent AI</span><span class="tech-pill">Gemini Enterprise Agent Platform</span></div><div class="project-links"><a aria-label="ESG Multi-Agent Auditor: GitHub repository" class="project-link" href="https://github.com/Downey112/esg-multiagent-auditor" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">Belanjawan 2027 Wage Cost Model</h3><p class="plain-view">A spreadsheet showing what the new wage levels mean for employer costs and workers' take-home pay.</p><p class="mini-desc">Formula-driven payroll and fiscal model of employer cost and take-home pay across the Budget 2027 wage tiers (RM2,000, RM2,500, RM3,400).</p><div class="tech-stack"><span class="tech-pill">Excel</span><span class="tech-pill">Payroll Modelling</span></div><div class="project-links"><a aria-label="Belanjawan 2027 Wage Cost Model: GitHub repository" class="project-link" href="https://github.com/Downey112/belanjawan-2027-wage-cost-model" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">Malaysia Inclusive Economy Blueprint</h3><p class="plain-view">An interactive site for trying out fairer tax and spending ideas, step-by-step living wages, and safety nets for low-cost public housing residents.</p><p class="mini-desc">Interactive policy simulator modelling progressive fiscal reforms, living-wage staircases and PPR urban safety nets.</p><div class="tech-stack"><span class="tech-pill">Interactive SPA</span><span class="tech-pill">Data Visualisation</span></div><div class="project-links"><a aria-label="Malaysia Inclusive Economy Blueprint: live site" class="project-link" href="https://Downey112.github.io/malaysia-inclusive-economy-blueprint/" rel="noopener" target="_blank">Live →</a><a aria-label="Malaysia Inclusive Economy Blueprint: GitHub repository" class="project-link" href="https://github.com/Downey112/malaysia-inclusive-economy-blueprint" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">Perasaan Malaysia</h3><p class="plain-view">Every day it automatically saves Malaysia's official 7-day weather forecast into an online spreadsheet.</p><p class="mini-desc">Automated daily ETL pulling MetMalaysia 7-day weather forecasts from the data.gov.my API into Google Sheets.</p><div class="tech-stack"><span class="tech-pill">GitHub Actions</span><span class="tech-pill">data.gov.my API</span><span class="tech-pill">Google Sheets</span></div><div class="project-links"><a aria-label="Perasaan Malaysia: GitHub repository" class="project-link" href="https://github.com/Downey112/perasaan-malaysia" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">Antigravity GitHub Ecosystem</h3><p class="plain-view">An automated helper that keeps my code projects healthy: checking outdated software, sorting issues and reviewing my portfolio.</p><p class="mini-desc">Repository maintenance agent for dependency audits, issue triage and portfolio health checks.</p><div class="tech-stack"><span class="tech-pill">GitHub Actions</span><span class="tech-pill">Automation</span></div><div class="project-links"><a aria-label="Antigravity GitHub Ecosystem: GitHub repository" class="project-link" href="https://github.com/Downey112/antigravity-github-ecosystem" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">free-worker</h3><p class="plain-view">Sends each task to a free AI service that still has usage left, and switches automatically when one runs out.</p><p class="mini-desc">Read-only MCP worker for Claude Code that sends each task to the first free AI model with quota left (Antigravity, Gemini, Groq, Mistral, OpenRouter) and falls back automatically when one runs out.</p><div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">MCP</span><span class="tech-pill">Claude Code</span></div><div class="project-links"><a aria-label="free-worker: GitHub repository" class="project-link" href="https://github.com/Downey112/free-worker" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">threads-mcp</h3><p class="plain-view">Lets my AI assistant search and read Threads (Meta's social app) for topic research, with results saved as a spreadsheet.</p><p class="mini-desc">Read-only connector to the official Threads (Meta) API for topic analysis in Claude Code: keyword and topic-tag search, profile lookups, replies and insights, with CSV export.</p><div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">MCP</span><span class="tech-pill">Threads API</span></div><div class="project-links"><a aria-label="threads-mcp: GitHub repository" class="project-link" href="https://github.com/Downey112/threads-mcp" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">GAIA Agent (Hugging Face Agents Course)</h3><p class="plain-view">An AI assistant that searches the web, reads files and understands images, audio and videos to answer questions. Scored 85% (17 of 20) on a test.</p><p class="mini-desc">Final-assignment agent that scored 85% (17/20) on level-1 GAIA questions: a code-writing agent that searches the web, reads Wikipedia tables, and understands images, audio, spreadsheets and YouTube videos.</p><div class="tech-stack"><span class="tech-pill">smolagents</span><span class="tech-pill">Gemini API</span><span class="tech-pill">GAIA 85%</span></div><div class="project-links"><a aria-label="GAIA Agent: GitHub repository" class="project-link" href="https://github.com/Downey112/hf-agents-course-gaia" rel="noopener" target="_blank">GitHub →</a></div></article>
-<article class="mini-card"><h3 class="mini-title">The Residual</h3><p class="plain-view">A blog digging into Malaysian open data to find what the headlines leave out.</p><p class="mini-desc">Analytics blog exploring the residual in Malaysian open data: the part the headline leaves out.</p><div class="tech-stack"><span class="tech-pill">Vercel</span><span class="tech-pill">Data Writing</span></div><div class="project-links"><a aria-label="The Residual: live site" class="project-link" href="https://the-residual-lilac.vercel.app" rel="noopener" target="_blank">Live →</a><a aria-label="The Residual: GitHub repository" class="project-link" href="https://github.com/Downey112/the-residual" rel="noopener" target="_blank">GitHub →</a></div></article></div>
-</section>
-</main>
-<footer class="footer">
-  <p class="fname">Muhammad Luqman Hakim bin Syahrulnizam · Kuala Lumpur, Malaysia</p>
-  <ul class="flinks-list">
-<li><a href="mailto:luqmansyahrulnizam@gmail.com">luqmansyahrulnizam@gmail.com</a></li>
-<li><a href="tel:+60102477357">+6010-247-7357</a></li>
-<li><a href="https://linkedin.com/in/luqmansyahrulnizam" rel="noopener" target="_blank">LinkedIn</a></li>
-<li><a href="https://github.com/Downey112" rel="noopener" target="_blank">GitHub</a></li>
-<li><a href="#main">Back to top</a></li>
-</ul>
-  <div class="fbadges">
-    <span class="fbadge">BEST VIEWED IN 1024x768</span>
-    <span class="fbadge">MADE IN KL</span>
-    <span class="fbadge">POWER BI INSIDE</span>
-  </div>
-  <div class="odigits" role="img" aria-label="Project counter: 32 projects shipped"><span>0</span><span>0</span><span>0</span><span>0</span><span>3</span><span>2</span></div>
-  <p class="fcopy">© 2026 Muhammad Luqman Hakim bin Syahrulnizam</p>
-</footer>
-</div>
-<script>
-(function () {
-  'use strict';
+      </div>
+      <div class="hero-copy">
+        <h1 id="hero-title">
+          <span class="hero-name">Muhammad Luqman Hakim bin Syahrulnizam</span>
+          <span class="hero-role">AI engineer, grounded in <em>statistics.</em></span>
+        </h1>
+        <div class="hero-side">
+          <p>Open to graduate AI Engineer roles in Kuala Lumpur from March 2027.</p>
+          <div class="actions">
+            <a class="button button--red" href="#work">See the work</a>
+            <a class="button button--line" href="mailto:luqmansyahrulnizam@gmail.com">Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  var canvas = document.getElementById('bg-cubes');
-  if (!canvas || !canvas.getContext) return;
+    <section class="proof" aria-labelledby="proof-title" data-progress>
+      <h2 class="sr-only" id="proof-title">Proof</h2>
+      <ul class="proof-list">
+        <li><strong>32</strong><span>projects shipped</span></li>
+        <li><strong>8</strong><span>live deployments: apps, sites and APIs</span></li>
+        <li><strong>0.640</strong><span>adjusted R², final-year project, N = 100 (G*Power)</span></li>
+      </ul>
+      <p class="proof-line">LLM agents / RAG systems / Econometric models / OpenDOSM pipelines / Live Python apps</p>
+    </section>
 
-  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  if (mq && mq.matches) return;
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 class="work-title" id="work-title">Four systems. <em>Measured.</em></h2>
 
-  var ctx = canvas.getContext('2d');
-  if (!ctx) return;
+      <div class="sequence" id="sequence">
+        <div class="seq-stage">
+          <div class="seq-steps" role="tablist" aria-label="Featured projects">
+            <button type="button" role="tab" id="tab-filings" aria-controls="panel-filings" aria-selected="true" aria-current="step">Filings</button>
+            <button type="button" role="tab" id="tab-budget" aria-controls="panel-budget" aria-selected="false" tabindex="-1">Budget</button>
+            <button type="button" role="tab" id="tab-chips" aria-controls="panel-chips" aria-selected="false" tabindex="-1">Chips</button>
+            <button type="button" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="false" tabindex="-1">Retail</button>
+          </div>
 
-  var TILE = 16;
-  var HALF = 8;
-  var R = 7;
-  var H = 3.5;
-  var RADIUS = 110;
-  var RADIUS_SQ = RADIUS * RADIUS;
-  var MAX_RISE = 6;
-  var MAX_SCALE = 0.30;
-  var EPS = 0.001;
-  var HALF_PI = Math.PI * 0.5;
-  var INV_SQRT2 = Math.SQRT1_2;
+          <div class="seq-panels" id="seq-panels">
+            <article class="project" id="panel-filings" role="tabpanel" aria-labelledby="tab-filings">
+              <div class="project-text">
+                <h3><a href="https://github.com/Downey112/bursa-filing-agent">Bursa Filing Agent ↗</a></h3>
+                <p>Tested on 11 real filings. No wrong number was reported as correct.</p>
+              </div>
+              <div class="project-proof">
+                <p class="figure"><strong>8/11</strong><span>correct</span></p>
+                <div class="cells cells--filings" aria-hidden="true">
+                  <i class="on" style="--i:0"></i><i class="on" style="--i:1"></i><i class="on" style="--i:2"></i><i class="on" style="--i:3"></i><i class="on" style="--i:4"></i><i class="on" style="--i:5"></i><i class="on" style="--i:6"></i><i class="on" style="--i:7"></i><i class="review" style="--i:8"></i><i class="review" style="--i:9"></i><i class="red" style="--i:10"></i>
+                </div>
+                <p class="legend">2 sent for human review. 1 unreadable scan caught.</p>
+              </div>
+            </article>
 
-  var BG = '#9ec3e8';
-  var STROKE = '#8fb6d6';
-  var TOP_RGB = [223, 240, 255];
-  var LEFT_RGB = [188, 215, 239];
-  var RIGHT_RGB = [169, 205, 236];
+            <article class="project" id="panel-budget" role="tabpanel" aria-labelledby="tab-budget">
+              <div class="project-text">
+                <h3><a href="https://github.com/Downey112/belanjawan-bot">Belanjawan Bot ↗</a></h3>
+                <p>Official budget papers, with page citations and abstention.</p>
+                <p class="note">Test questions partly reuse source wording.</p>
+              </div>
+              <div class="project-proof">
+                <p class="figure"><strong>0.971</strong><span>Recall@5</span></p>
+                <div class="bars" aria-hidden="true">
+                  <i style="--w:.79"></i><i class="red" style="--w:.97"></i>
+                </div>
+                <p class="legend">Better search found the right passage for about 97% of test questions, up from 79%.</p>
+              </div>
+            </article>
 
-  var viewW = 0;
-  var viewH = 0;
-  var dpr = 1;
-  var cols = 0;
-  var rows = 0;
-  var lifts = new Float32Array(0);
-  var idlePattern = null;
-  var patScale = 1;
+            <article class="project" id="panel-chips" role="tabpanel" aria-labelledby="tab-chips">
+              <div class="project-text">
+                <h3><a href="https://github.com/Downey112/semicon-datasheet-rag">Semiconductor Datasheet RAG ↗</a></h3>
+                <p>Table-aware retrieval across six public TI chip manuals.</p>
+              </div>
+              <div class="project-proof">
+                <p class="figure"><strong>0.667</strong><span>Recall@5</span></p>
+                <div class="cells cells--chips" aria-hidden="true">
+                  <i class="on" style="--i:0"></i><i class="on" style="--i:1"></i><i class="on" style="--i:2"></i><i class="on" style="--i:3"></i><i class="on" style="--i:4"></i><i class="on" style="--i:5"></i><i class="on" style="--i:6"></i><i class="on" style="--i:7"></i><i class="on" style="--i:8"></i><i class="on" style="--i:9"></i>
+                  <i class="on" style="--i:10"></i><i class="on" style="--i:11"></i><i class="on" style="--i:12"></i><i class="red" style="--i:13"></i><i class="red" style="--i:14"></i><i class="red" style="--i:15"></i><i class="red" style="--i:16"></i><i class="red" style="--i:17"></i><i class="red" style="--i:18"></i><i class="red" style="--i:19"></i>
+                  <i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i>
+                </div>
+                <p class="legend">Right answer in the top five for 20/30 questions, up from 13/30.</p>
+              </div>
+            </article>
 
-  var ptrX = -9999;
-  var ptrY = -9999;
-  var ptrActive = false;
-  var rafId = 0;
-  var lastTime = 0;
-  var running = true;
+            <article class="project" id="panel-retail" role="tabpanel" aria-labelledby="tab-retail">
+              <div class="project-text">
+                <h3><a href="https://downey112.github.io/retail-demand-rt/dashboard/">Real-Time Retail Demand Forecasting ↗</a></h3>
+                <p>12,196 product-store series. Kafka + Spark. Live dashboard.</p>
+              </div>
+              <div class="project-proof">
+                <p class="figure"><strong>99.1%</strong><span>simulated</span></p>
+                <div class="bars" aria-hidden="true">
+                  <i class="red" style="--w:.991"></i>
+                </div>
+                <p class="legend">Demand met from shelf under simulated stock rules.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
 
-  function buildIdlePattern() {
-    var tilePx = Math.max(TILE, Math.round(TILE * dpr));
-    var tileCanvas = document.createElement('canvas');
-    tileCanvas.width = tilePx;
-    tileCanvas.height = tilePx;
-    var tctx = tileCanvas.getContext('2d');
-    if (!tctx) return null;
+      <p class="work-more"><a class="button button--line" href="portfolio.html">Open all 32 projects</a></p>
+    </section>
 
-    var s = tilePx / TILE;
-    tctx.setTransform(s, 0, 0, s, 0, 0);
-    tctx.fillStyle = BG;
-    tctx.fillRect(0, 0, TILE, TILE);
-    tctx.strokeStyle = STROKE;
-    tctx.lineWidth = 1;
-    tctx.lineJoin = 'miter';
+    <section class="record" aria-labelledby="record-title">
+      <h2 id="record-title">The record.</h2>
+      <div class="record-grid">
+        <article>
+          <h3>Business Analyst Intern</h3>
+          <p class="when">Alto Soft Sdn Bhd · Oct 2026 – present</p>
+          <p>Wrote the URS and 235 UAT cases for v2 of a public-sector attendance, booking and complaints system with 17 user roles.</p>
+          <p>Found an HTTP 500 bug in UAT. Retests Jira fixes.</p>
+        </article>
+        <article>
+          <h3>B.Sc. (Hons.) Statistics</h3>
+          <p class="when">UiTM Kota Bharu · Oct 2023 – Feb 2027</p>
+          <p>CGPA 3.11. Graduating February 2027.</p>
+        </article>
+        <article>
+          <h3>Credentials</h3>
+          <ul>
+            <li>IBM Data Science Professional Certificate</li>
+            <li>Google Advanced Data Analytics Professional Certificate</li>
+            <li>SAS Statistical Business Analyst Professional Certificate</li>
+          </ul>
+          <a class="text-link" href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">View badges on Credly</a>
+        </article>
+      </div>
+    </section>
 
-    tctx.fillStyle = '#dff0ff';
-    tctx.beginPath();
-    tctx.moveTo(8, 1);
-    tctx.lineTo(15, 4.5);
-    tctx.lineTo(8, 8);
-    tctx.lineTo(1, 4.5);
-    tctx.closePath();
-    tctx.fill();
-    tctx.stroke();
+    <section class="contact" id="contact" aria-labelledby="contact-title" data-progress>
+      <h2 id="contact-title"><span>Hire the</span> <span>evidence.</span></h2>
+      <p>Graduate AI Engineer. Kuala Lumpur. From March 2027.</p>
+      <a class="button button--ivory" href="mailto:luqmansyahrulnizam@gmail.com">Email Luqman</a>
+      <p class="email">luqmansyahrulnizam@gmail.com</p>
+      <nav class="contact-links" aria-label="Elsewhere">
+        <a href="https://downey112.github.io/">Portfolio</a>
+        <a href="https://github.com/Downey112">GitHub</a>
+        <a href="https://linkedin.com/in/luqmansyahrulnizam">LinkedIn</a>
+        <a href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">Credly</a>
+      </nav>
+    </section>
+  </main>
 
-    tctx.fillStyle = '#bcd7ef';
-    tctx.beginPath();
-    tctx.moveTo(1, 4.5);
-    tctx.lineTo(8, 8);
-    tctx.lineTo(8, 15);
-    tctx.lineTo(1, 11.5);
-    tctx.closePath();
-    tctx.fill();
-    tctx.stroke();
-
-    tctx.fillStyle = '#a9cdec';
-    tctx.beginPath();
-    tctx.moveTo(15, 4.5);
-    tctx.lineTo(8, 8);
-    tctx.lineTo(8, 15);
-    tctx.lineTo(15, 11.5);
-    tctx.closePath();
-    tctx.fill();
-    tctx.stroke();
-
-    patScale = (TILE * dpr) / tilePx;
-    return ctx.createPattern(tileCanvas, 'repeat');
-  }
-
-  function drawCube(cx, cy, lift) {
-    var scale = 1 + lift * MAX_SCALE;
-    var rise = lift * MAX_RISE;
-    var r = R * scale;
-    var h = H * scale;
-    var boost = lift * 8;
-    var y0 = cy - rise;
-    var k;
-
-    /* ground shadow while the cube is lifted */
-    if (lift > 0.03) {
-      ctx.fillStyle = 'rgba(70,100,130,' + (0.22 * lift).toFixed(3) + ')';
-      ctx.beginPath();
-      ctx.moveTo(cx, cy + 2);
-      ctx.lineTo(cx + r * 0.8, cy + h);
-      ctx.lineTo(cx, cy + 2 * h - 2);
-      ctx.lineTo(cx - r * 0.8, cy + h);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    var tx = [cx, cx + r, cx, cx - r];
-    var ty = [y0, y0 - h, y0 - 2 * h, y0 - h];
-    var by = [y0 + 2 * h, y0 + h, y0, y0 + h];
-
-    ctx.strokeStyle = STROKE;
-    ctx.lineWidth = 1;
-    ctx.lineJoin = 'miter';
-
-    /* right face (edges 0-1), left face (edges 3-0), then the top */
-    var quads = [
-      [tx[0], ty[0], tx[1], ty[1], tx[1], by[1], tx[0], by[0], RIGHT_RGB],
-      [tx[3], ty[3], tx[0], ty[0], tx[0], by[0], tx[3], by[3], LEFT_RGB]
-    ];
-    for (k = 0; k < 2; k++) {
-      var q = quads[k];
-      var rgb = q[8];
-      var cr = Math.min(255, Math.round(rgb[0] + boost));
-      var cg = Math.min(255, Math.round(rgb[1] + boost));
-      var cb = Math.min(255, Math.round(rgb[2] + boost));
-      ctx.fillStyle = 'rgb(' + cr + ',' + cg + ',' + cb + ')';
-      ctx.beginPath();
-      ctx.moveTo(q[0], q[1]);
-      ctx.lineTo(q[2], q[3]);
-      ctx.lineTo(q[4], q[5]);
-      ctx.lineTo(q[6], q[7]);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-    }
-
-    var tr = Math.min(255, Math.round(TOP_RGB[0] + boost));
-    var tg = Math.min(255, Math.round(TOP_RGB[1] + boost));
-    var tb = Math.min(255, Math.round(TOP_RGB[2] + boost));
-    ctx.fillStyle = 'rgb(' + tr + ',' + tg + ',' + tb + ')';
-    ctx.beginPath();
-    ctx.moveTo(tx[2], ty[2]);
-    ctx.lineTo(tx[1], ty[1]);
-    ctx.lineTo(tx[0], ty[0]);
-    ctx.lineTo(tx[3], ty[3]);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-  }
-
-  function drawBackground() {
-    if (idlePattern) {
-      ctx.setTransform(patScale, 0, 0, patScale, 0, 0);
-      ctx.fillStyle = idlePattern;
-      ctx.fillRect(0, 0, canvas.width / patScale, canvas.height / patScale);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    } else {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = BG;
-      ctx.fillRect(0, 0, viewW, viewH);
-    }
-  }
-
-  function renderFrame(activeList) {
-    drawBackground();
-    if (!activeList || activeList.length === 0) return;
-
-    var i, idx, col, row;
-    ctx.fillStyle = BG;
-    for (i = 0; i < activeList.length; i++) {
-      idx = activeList[i];
-      col = idx % cols;
-      row = (idx - col) / cols;
-      ctx.fillRect(col * TILE, row * TILE, TILE, TILE);
-    }
-
-    activeList.sort(function (a, b) {
-      return lifts[a] - lifts[b];
-    });
-
-    for (i = 0; i < activeList.length; i++) {
-      idx = activeList[i];
-      col = idx % cols;
-      row = (idx - col) / cols;
-      drawCube(col * TILE + HALF, row * TILE + HALF, lifts[idx]);
-    }
-  }
-
-  function step(now) {
-    rafId = 0;
-    if (!running || document.hidden) return;
-
-    var dt = lastTime ? Math.min((now - lastTime) * 0.001, 0.05) : 0.016;
-    lastTime = now;
-
-    var kIn = 1 - Math.exp(-dt * 10);
-    var kOut = 1 - Math.exp(-dt * 6.5);
-    var total = cols * rows;
-    var activeList = [];
-    var stillMoving = false;
-
-    for (var idx = 0; idx < total; idx++) {
-      var col = idx % cols;
-      var row = (idx - col) / cols;
-      var target = 0;
-
-      if (ptrActive) {
-        var dx = col * TILE + HALF - ptrX;
-        var dy = row * TILE + HALF - ptrY;
-        var d2 = dx * dx + dy * dy;
-        if (d2 < RADIUS_SQ) {
-          var u = 1 - Math.sqrt(d2) / RADIUS;
-          target = u * u * (3 - 2 * u);
-        }
-      }
-
-      var cur = lifts[idx];
-      var diff = target - cur;
-
-      if (Math.abs(diff) > EPS) {
-        cur += diff * (target > cur ? kIn : kOut);
-        lifts[idx] = cur;
-        stillMoving = true;
-      } else {
-        lifts[idx] = target;
-      }
-
-      if (lifts[idx] > EPS) {
-        activeList.push(idx);
-      }
-    }
-
-    renderFrame(activeList);
-
-    if (stillMoving) {
-      rafId = requestAnimationFrame(step);
-    } else {
-      lastTime = 0;
-    }
-  }
-
-  function schedule() {
-    if (!running || document.hidden || rafId) return;
-    lastTime = 0;
-    rafId = requestAnimationFrame(step);
-  }
-
-  function rebuild() {
-    if (!running) return;
-    dpr = window.devicePixelRatio || 1;
-    viewW = window.innerWidth;
-    viewH = window.innerHeight;
-    canvas.width = Math.max(1, Math.round(viewW * dpr));
-    canvas.height = Math.max(1, Math.round(viewH * dpr));
-    cols = Math.ceil(viewW / TILE) + 1;
-    rows = Math.ceil(viewH / TILE) + 1;
-    var total = cols * rows;
-    lifts = new Float32Array(total);
-    idlePattern = buildIdlePattern();
-    renderFrame(null);
-    if (ptrActive) schedule();
-  }
-
-  function onPointerMove(e) {
-    ptrX = e.clientX;
-    ptrY = e.clientY;
-    ptrActive = true;
-    schedule();
-  }
-
-  function onPointerOut() {
-    if (!ptrActive) return;
-    ptrActive = false;
-    schedule();
-  }
-
-  function onVisibilityChange() {
-    if (document.hidden) {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      lastTime = 0;
-    } else if (running) {
-      schedule();
-    }
-  }
-
-  function teardown() {
-    running = false;
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
-    window.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('blur', onPointerOut);
-    document.documentElement.removeEventListener('pointerleave', onPointerOut);
-    window.removeEventListener('resize', rebuild);
-    document.removeEventListener('visibilitychange', onVisibilityChange);
-    document.body.classList.remove('bg-cubes-on');
-  }
-
-  document.body.classList.add('bg-cubes-on');
-  rebuild();
-
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('blur', onPointerOut);
-  document.documentElement.addEventListener('pointerleave', onPointerOut);
-  window.addEventListener('resize', rebuild);
-  document.addEventListener('visibilitychange', onVisibilityChange);
-
-  if (mq && mq.addEventListener) {
-    mq.addEventListener('change', function (ev) {
-      if (ev.matches) teardown();
-    });
-  }
-})();
-</script>
-<script>
-(function () {
-  'use strict';
-  /* The only dynamic bit: a periodic wiggle on the (constant, real)
-     "Projects shipped" counter. No fake numbers are ever generated. */
-  var el = document.getElementById('shipped');
-  if (!el) { return; }
-  var box = el.parentElement;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-  setInterval(function () {
-    box.classList.add('wig');
-    setTimeout(function () { box.classList.remove('wig'); }, 330);
-  }, 4200);
-})();
-</script>
-<script src="assets/card-views.js"></script>
+  <footer>
+    <p>Muhammad Luqman Hakim bin Syahrulnizam</p>
+    <a class="text-link" href="#top">Back to top</a>
+  </footer>
 </body>
 </html>
