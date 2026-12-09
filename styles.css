@@ -13,7 +13,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;overflow-x:clip;background:var(--black);color:var(--ivory);font-family:var(--sans);font-size:1.125rem;line-height:1.45}
+body{margin:0;overflow-x:clip;background-color:var(--black);background-image:radial-gradient(ellipse at 50% 30%,transparent 40%,rgba(0,0,0,.45)),url("assets/rugged-grid.svg");background-size:auto,192px 192px;color:var(--ivory);font-family:var(--sans);font-size:1.125rem;line-height:1.45}
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 a{color:inherit}
