@@ -1,189 +1,1202 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0d">
-  <meta name="description" content="Muhammad Luqman Hakim bin Syahrulnizam: AI engineer grounded in statistics. Open to graduate AI Engineer roles in Kuala Lumpur from March 2027.">
-  <meta property="og:title" content="Muhammad Luqman Hakim — AI Engineer">
-  <meta property="og:description" content="AI engineer, grounded in statistics. Kuala Lumpur, from March 2027.">
-  <title>Muhammad Luqman Hakim — AI Engineer, grounded in statistics</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0d'/%3E%3Ctext x='16' y='49' font-family='Georgia' font-size='46' font-weight='700' fill='%23ef5545'%3EL%3C/text%3E%3C/svg%3E">
-  <script>try{var s=localStorage.getItem("luqman-reduced-motion");if(s==="true"||(s===null&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("is-reduced");else if(s==="false")document.documentElement.classList.add("motion-on")}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=20261209-1">
-  <script src="script.js?v=20261204-5" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Luqman Hakim — AI Engineer, grounded in statistics</title>
+<meta name="description" content="Muhammad Luqman Hakim bin Syahrulnizam: AI engineer grounded in statistics. Open to graduate AI Engineer roles in Kuala Lumpur from March 2027.">
+<meta name="theme-color" content="#f3f4ed">
+<meta property="og:title" content="Muhammad Luqman Hakim — AI Engineer">
+<meta property="og:description" content="AI engineer, grounded in statistics. Kuala Lumpur, from March 2027.">
+<meta property="og:image" content="https://downey112.github.io/assets/litrev-app.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23155846'/%3E%3Ctext x='18' y='47' font-family='Georgia' font-size='42' fill='%23f3f4ed'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  /* Theme and typography */
+  :root {
+    color-scheme: light;
+    --g-main: #f3f4ed;
+    --g-alt: #fafaf5;
+    --g-dark: #deebe4;
+    --pool-ground: #a6cdca;
+    --ink: #152722;
+    --quiet: #38544b;
+    --accent: #155846;
+    --rule: #c3cec5;
+    --slot: #e1ebe3;
+    --slot-face: #d7e4dc;
+    --action: #17483a;
+    --action-hover: #133f33;
+    --action-press: #0e3228;
+    --on-action: #fff;
+    --focus: #175b48;
+    --shadow: 0 1px 2px rgb(12 29 23 / .09), 0 5px 12px -7px rgb(12 29 23 / .19);
+    --shadow-lift: 0 3px 5px -2px rgb(12 29 23 / .13), 0 14px 24px -12px rgb(12 29 23 / .25);
+    --display: "Instrument Serif", Georgia, serif;
+    --text: "Instrument Sans", sans-serif;
+    --mono: "DM Mono", monospace;
+    --ease-ui: cubic-bezier(.2, .8, .2, 1);
+    --ease-entrance: cubic-bezier(.22, 1, .36, 1);
+    --ease-travel: cubic-bezier(.65, 0, .35, 1);
+    --dur-hover-in: 150ms;
+    --dur-hover-out: 120ms;
+    --dur-press: 90ms;
+    --dur-indicator: 240ms;
+    --dur-dialog: 200ms;
+    --dur-entrance: 650ms;
+    --dur-image-in: 600ms;
+    --dur-image-out: 400ms;
+    --gutter: clamp(16px, 4vw, 64px);
+    --radius: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --g-main: #111f1d;
+      --g-alt: #192c28;
+      --g-dark: #213a33;
+      --pool-ground: #102e35;
+      --ink: #f0f5ed;
+      --quiet: #b6cbc1;
+      --accent: #a4e0cc;
+      --rule: #3d564e;
+      --slot: #263d36;
+      --slot-face: #2d4941;
+      --action: #bae3d3;
+      --action-hover: #c4e7da;
+      --action-press: #d4eee4;
+      --on-action: #102820;
+      --focus: #a4e0cc;
+      --shadow: 0 1px 2px rgb(0 0 0 / .25), 0 5px 12px -7px rgb(0 0 0 / .42);
+      --shadow-lift: 0 3px 5px -2px rgb(0 0 0 / .34), 0 14px 24px -12px rgb(0 0 0 / .55);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--g-main); color: var(--ink); font: 1rem/1.55 var(--text); }
+  [hidden] { display: none !important; }
+  ::selection { color: var(--on-action); background: var(--action); }
+  .shell { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(3.25rem, 7.4vw, 6rem); line-height: .97; letter-spacing: -.032em; }
+  h2 { font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 1; letter-spacing: -.028em; }
+  h3 { font-size: clamp(1.85rem, 3vw, 2.6rem); line-height: 1.04; letter-spacing: -.02em; }
+  p { max-inline-size: 70ch; overflow-wrap: anywhere; }
+  .mono, .metric { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .mono { font-size: .8125rem; }
+  .quiet { color: var(--quiet); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+  /* Navigation and controls */
+  .nav, .nav-links, .footer, .footer-links, .actions {
+    display: flex; flex-wrap: wrap; align-items: center;
+  }
+  .nav { min-block-size: 68px; justify-content: space-between; gap: 0 20px; padding-block: 8px; }
+  .nav-links, .footer-links { gap: 4px 18px; }
+  .brand { font: 1.55rem/1 var(--display); color: var(--ink); }
+  .actions { gap: 10px; }
+  .link, .button, .brand {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-block-size: 44px; min-inline-size: 44px;
+  }
+  .brand, .button { text-decoration: none; }
+  .link { position: relative; width: fit-content; color: var(--accent); text-decoration: none; }
+  .link::before, .link::after {
+    content: ""; position: absolute; inset: auto 0 8px; height: 1px; background: currentColor; pointer-events: none;
+  }
+  .link::before { opacity: .45; }
+  .link::after {
+    height: 2px; transform: scaleX(0); transform-origin: left;
+    transition: transform var(--dur-hover-out) var(--ease-ui);
+  }
+  .link:focus-visible::after { transform: scaleX(1); transition-duration: var(--dur-hover-in); }
+  .button {
+    padding: 8px 17px; border: 1px solid var(--action); border-radius: 7px;
+    background: var(--action); color: var(--on-action); font-weight: 600;
+    transition: background-color var(--dur-hover-out) var(--ease-ui),
+      border-color var(--dur-hover-out) var(--ease-ui), translate var(--dur-hover-out) var(--ease-ui),
+      scale var(--dur-hover-out) var(--ease-ui);
+  }
+  .button.secondary { background: var(--g-alt); color: var(--ink); border-color: var(--quiet); }
+  .button:active {
+    background: var(--action-press); border-color: var(--action-press); color: var(--on-action);
+    translate: 0 1px; scale: .985; transition-duration: var(--dur-press);
+  }
+
+  /* Pool hero */
+  .hero {
+    position: relative; isolation: isolate; display: grid; align-items: end;
+    min-block-size: max(36rem, 100vh - 68px);
+    min-block-size: max(36rem, 100svh - 68px);
+    padding-block: 72px 76px; background: var(--pool-ground);
+  }
+  .pool-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: -1; }
+  .pool-labels { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .hero.is-over-float { cursor: pointer; }
+  .pool-label {
+    position: absolute; inset: 0 auto auto 0; display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; min-block-size: 44px; min-inline-size: 44px; padding: 0 13px;
+    border: 1px solid var(--rule); border-radius: 999px; background: var(--g-alt); color: var(--ink);
+    font: 500 14px/1 var(--text); text-decoration: none; white-space: nowrap;
+    box-shadow: var(--shadow); pointer-events: auto;
+  }
+  .pool-label svg { width: 14px; height: 14px; flex: none; }
+  .pool-label span { position: relative; }
+  .pool-label span::after {
+    content: ""; position: absolute; inset: auto 0 -4px; height: 1px; background: currentColor;
+    transform: scaleX(0); transform-origin: left;
+    transition: transform var(--dur-hover-out) var(--ease-ui);
+  }
+  .pool-label.is-highlighted span::after,
+  .pool-label:focus-visible span::after { transform: scaleX(1); }
+  .pool-label:focus-visible {
+    outline: 2px solid var(--focus); outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--g-alt), var(--shadow);
+  }
+  .hero-panel {
+    position: relative; z-index: 2; cursor: auto;
+    width: min(100%, 32rem); padding: clamp(20px, 3.2vw, 42px);
+    background: var(--g-alt); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .lead { margin-block-start: 14px; font-size: clamp(1.125rem, 2vw, 1.375rem); }
+  .hero-fact { margin-block: 8px 22px; }
+  .pause-toggle {
+    position: absolute; right: 6px; bottom: 6px; z-index: 2; display: grid; place-items: center;
+    width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  }
+  .pause-toggle:focus-visible { outline: 2px solid #fff; outline-offset: -2px; box-shadow: inset 0 0 0 4px #102820; }
+  .pause-disc { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #102820; color: #fff; }
+  .pause-disc::before { content: ""; width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+  .pause-toggle[aria-pressed="true"] .pause-disc::before {
+    width: 0; height: 0; margin-inline-start: 2px;
+    border: 0; border-block: 6px solid transparent; border-inline-start: 9px solid currentColor;
+  }
+
+  /* Editorial content */
+  .section { padding-block: clamp(64px, 10vw, 140px); }
+  .section h2 { margin-block-end: clamp(22px, 4vw, 44px); }
+  .section + .section { border-block-start: 1px solid var(--rule); }
+  .grid { display: grid; gap: clamp(14px, 2vw, 26px); }
+  .proof-grid { grid-template-columns: 1.2fr 1fr .85fr; }
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(24px, 4vw, 52px); }
+  .record-grid { grid-template-columns: 1.35fr 1fr; }
+  .depth { min-width: 0; perspective: 1000px; }
+  .card {
+    height: 100%; padding: clamp(17px, 2.5vw, 30px); background: var(--g-alt);
+    border-radius: var(--radius); box-shadow: var(--shadow); transform-origin: center bottom;
+    transition: translate var(--dur-hover-out) var(--ease-ui), box-shadow var(--dur-hover-out) var(--ease-ui);
+  }
+  .metric { display: block; font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1.05; color: var(--accent); overflow-wrap: anywhere; }
+  .proof-card .metric { font-size: clamp(2.25rem, 5vw, 4rem); }
+  .proof-card p, .project-card h3 + p, .record-card h3 + p { margin-block-start: 10px; }
+  .skills, .certs { margin-block-start: 32px; }
+  .skills h3, .certs h3 { margin-block-end: 12px; }
+  .skills ul, .certs ul { display: grid; gap: 0 20px; padding: 0; list-style: none; }
+  .skills ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .certs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .skills li, .certs li { padding-block: 12px; border-block-start: 1px solid var(--rule); overflow-wrap: anywhere; }
+  .picture-slot {
+    position: relative; display: grid; align-items: end; aspect-ratio: 16 / 10;
+    overflow: hidden; isolation: isolate; margin-block-end: 20px; padding: 15px;
+    background: var(--slot); color: var(--quiet); border-radius: 7px;
+  }
+  .picture-slot::before {
+    content: ""; position: absolute; inset: 0 0 -28px; z-index: -1; background: var(--slot-face);
+    border-block-end: 12px solid var(--slot);
+  }
+  .project-meta { margin-block: 10px 16px; }
+  .project-card .metric + p { margin-block: 6px 4px; }
+  .record-card p + p { margin-block-start: 10px; }
+  .rows { padding: 0; list-style: none; border-block-end: 1px solid var(--rule); }
+  .rows li {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 10rem) minmax(0, 5rem);
+    align-items: center; min-block-size: 60px; gap: 6px 16px; padding-block: 10px;
+    border-block-start: 1px solid var(--rule); overflow-wrap: anywhere;
+  }
+  .rows li span:last-child { text-align: end; }
+  .rows + .link { margin-block-start: 12px; }
+  .closing { background: var(--g-dark); }
+  .closing h2 { margin-block-end: 14px; }
+  .closing .actions { margin-block: 20px 8px; }
+  .footer { justify-content: space-between; gap: 8px 20px; min-block-size: 84px; padding-block: 10px; }
+
+  /* Depth and interaction */
+  @keyframes rise {
+    from { transform: translate3d(0, 18px, -30px) rotateX(10deg); opacity: .88; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes picture-exit { to { translate: 0 -26px; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+      .js-motion .depth > .card {
+        animation: rise 1s linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+      .js-motion .depth:focus-within > .card { animation: none; }
+      @media (min-width: 600px) {
+        .js-motion .picture-slot { view-timeline: --picture block; }
+        .js-motion .picture-slot::before {
+          animation: picture-exit 1s linear both;
+          animation-timeline: --picture;
+          animation-range: exit 0% exit 100%;
+        }
+      }
+    }
+    @supports not ((animation-timeline: view()) and (animation-range: entry 0% entry 100%)) {
+      .js-motion .depth.is-entering:not(:focus-within) > .card {
+        animation: rise var(--dur-entrance) var(--ease-entrance);
+      }
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover { translate: 0 -2px; box-shadow: var(--shadow-lift); transition-duration: var(--dur-hover-in); }
+    .link:hover::after { transform: scaleX(1); transition-duration: var(--dur-hover-in); }
+    .button:hover:not(:active) {
+      background: var(--action-hover); border-color: var(--action-hover); color: var(--on-action);
+      translate: 0 -1px; transition-duration: var(--dur-hover-in);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pause-toggle { display: none; }
+    .card:hover, .button:hover:not(:active), .button:active { translate: none; scale: none; }
+    .link::after, .pool-label span::after { transition: none; }
+  }
+  @media (max-width: 720px) {
+    .hero { min-block-size: max(35rem, 100vh - 68px); min-block-size: max(35rem, 100svh - 68px); }
+    .proof-grid, .work-grid, .record-grid, .skills ul, .certs ul { grid-template-columns: minmax(0, 1fr); }
+    .rows li { grid-template-columns: minmax(0, 1fr) auto; }
+    .rows .category { grid-row: 2; grid-column: 1 / -1; }
+    .rows li span:last-child { grid-column: 2; grid-row: 1; }
+  }
+  @media (max-width: 390px) {
+    .nav, .nav-links { column-gap: 10px; }
+  }
+
+  /* Real content additions */
+  .picture-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; z-index: 0; }
+  .project-card.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 clamp(18px, 3vw, 40px); align-items: start; }
+  .project-card.lead .picture-slot { grid-row: 1 / span 8; margin: 0; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-block-start: 10px; }
+  .viz { position: relative; z-index: 0; display: grid; gap: 6px; align-self: center; width: 100%; }
+  .viz-cells { grid-template-columns: repeat(var(--cols, 11), minmax(0, 1fr)); max-width: 92%; margin-inline: auto; }
+  .viz-cells i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--quiet) 18%, transparent); }
+  .viz-cells i.on { background: var(--accent); }
+  .viz-cells i.review { background: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .viz-cells i.miss { background: #b4532a; }
+  .viz-bars { gap: 12px; padding-inline: 6%; }
+  .viz-bars div { display: grid; grid-template-columns: 4.5rem 1fr 3rem; align-items: center; gap: 10px; font-size: .8rem; }
+  .viz-bars b { display: block; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--quiet) 30%, transparent); width: calc(var(--w) * 100%); }
+  .viz-bars .after b { background: var(--accent); }
+  .viz-key { position: relative; z-index: 0; font-size: .72rem; margin-block-start: 8px; text-align: center; }
+  @media (min-width: 1000px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .work-grid .project-card:not(.lead) .metric { font-size: clamp(1.5rem, 2.6vw, 2.3rem); } }
+  .rows li { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem) minmax(0, 5.5rem); }
+  .viz-key i { display: inline-block; width: .8em; height: .8em; border-radius: 2px; vertical-align: -1px; margin-inline: 8px 4px; background: color-mix(in srgb, var(--quiet) 18%, transparent); }
+  .viz-key i.on { background: var(--accent); }
+  .viz-key i.review { background: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .viz-key i.miss { background: #b4532a; }
+  .rows li a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .rows li a:hover { text-decoration-color: currentColor; }
+  @media (max-width: 720px) {
+    .project-card.lead { display: block; }
+    .project-card.lead .picture-slot { margin-block-end: 20px; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="rail" aria-hidden="true"><span id="progress-bar"></span></div>
+<header class="shell">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#top">Luqman Hakim</a>
+    <div class="nav-links">
+      <a class="link" href="#work">See the work</a>
+      <a class="link" href="#about">About</a>
+      <a class="link" href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
 
-  <header class="topbar" id="top">
-    <span class="topbar-place">Kuala Lumpur</span>
-    <nav aria-label="Profiles">
-      <a href="https://github.com/Downey112">GitHub</a>
-      <a href="https://linkedin.com/in/luqmansyahrulnizam">LinkedIn</a>
-      <button class="motion-toggle" type="button" aria-pressed="false" hidden>Reduce motion</button>
+<main>
+  <section class="hero" aria-labelledby="hero-heading">
+    <canvas class="pool-canvas" aria-hidden="true" hidden></canvas>
+    <nav class="pool-labels" aria-label="Pool navigation" hidden>
+      <a class="pool-label" href="#work"><span>See the work</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8 4l4 4-4 4"/></svg></a>
+      <a class="pool-label" href="#about"><span>About</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8 4l4 4-4 4"/></svg></a>
+      <a class="pool-label" href="#contact"><span>Contact</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8 4l4 4-4 4"/></svg></a>
     </nav>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero-stage" aria-hidden="true">
-        <div class="word">
-          <div class="word-line">
-            <span data-l="L" style="--i:0;--z:40">L</span><span data-l="U" style="--i:1;--z:110">U</span><span data-l="Q" style="--i:2;--z:200">Q</span>
-          </div>
-          <div class="word-line">
-            <span data-l="M" style="--i:3;--z:160">M</span><span data-l="A" style="--i:4;--z:80">A</span><span data-l="N" style="--i:5;--z:20">N</span>
-          </div>
+    <div class="shell">
+      <div class="hero-panel">
+        <h1 id="hero-heading">Muhammad Luqman Hakim</h1>
+        <p class="lead">AI engineer, grounded in statistics.</p>
+        <p class="hero-fact mono quiet">Open to graduate AI Engineer roles · Kuala Lumpur · from March 2027</p>
+        <div class="actions">
+          <a class="button" href="#work">See the work</a>
+          <a class="button secondary" href="mailto:luqmansyahrulnizam@gmail.com">Email</a>
         </div>
       </div>
-      <div class="hero-copy">
-        <h1 id="hero-title">
-          <span class="hero-name">Muhammad Luqman Hakim bin Syahrulnizam</span>
-          <span class="hero-role">AI engineer, grounded in <em>statistics.</em></span>
-        </h1>
-        <div class="hero-side">
-          <p>Open to graduate AI Engineer roles in Kuala Lumpur from March 2027.</p>
-          <div class="actions">
-            <a class="button button--red" href="#work">See the work</a>
-            <a class="button button--line" href="mailto:luqmansyahrulnizam@gmail.com">Email</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
+    <button class="pause-toggle" type="button" aria-label="Pause pool animation" aria-pressed="false" hidden>
+      <span class="pause-disc" aria-hidden="true"></span>
+    </button>
+  </section>
 
-    <section class="proof" aria-labelledby="proof-title" data-progress>
-      <h2 class="sr-only" id="proof-title">Proof</h2>
-      <ul class="proof-list">
-        <li><strong>34</strong><span>projects shipped</span></li>
-        <li><strong>8</strong><span>live deployments: apps, sites and APIs</span></li>
-        <li><strong>0.640</strong><span>adjusted R², final-year project, N = 100 (G*Power)</span></li>
+  <section class="section shell" aria-labelledby="proof-heading">
+    <h2 id="proof-heading">Proof, not adjectives.</h2>
+    <div class="grid proof-grid">
+      <div class="depth"><article class="card proof-card"><span class="metric">34</span><p class="quiet">projects shipped</p></article></div>
+      <div class="depth"><article class="card proof-card"><span class="metric">8</span><p class="quiet">live deployments: apps, sites and APIs</p></article></div>
+      <div class="depth"><article class="card proof-card"><span class="metric">0.640</span><p class="quiet">adjusted R², final-year project, N = 100 (G*Power)</p></article></div>
+    </div>
+    <section class="skills" aria-labelledby="skills-heading">
+      <h3 id="skills-heading">What I build</h3>
+      <ul>
+        <li>LLM agents</li>
+        <li>RAG systems</li>
+        <li>Econometric models</li>
+        <li>OpenDOSM pipelines</li>
+        <li>Live Python apps</li>
       </ul>
-      <p class="proof-line">LLM agents / RAG systems / Econometric models / OpenDOSM pipelines / Live Python apps</p>
     </section>
+  </section>
 
-    <section class="work" id="work" aria-labelledby="work-title">
-      <h2 class="work-title" id="work-title">Four systems. <em>Measured.</em></h2>
-
-      <div class="sequence" id="sequence">
-        <div class="seq-stage">
-          <div class="seq-steps" role="tablist" aria-label="Featured projects">
-            <button type="button" role="tab" id="tab-filings" aria-controls="panel-filings" aria-selected="true" aria-current="step">Filings</button>
-            <button type="button" role="tab" id="tab-budget" aria-controls="panel-budget" aria-selected="false" tabindex="-1">Budget</button>
-            <button type="button" role="tab" id="tab-chips" aria-controls="panel-chips" aria-selected="false" tabindex="-1">Chips</button>
-            <button type="button" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="false" tabindex="-1">Retail</button>
-          </div>
-
-          <div class="seq-panels" id="seq-panels">
-            <article class="project" id="panel-filings" role="tabpanel" aria-labelledby="tab-filings">
-              <div class="project-text">
-                <h3><a href="https://github.com/Downey112/bursa-filing-agent">Bursa Filing Agent</a></h3>
-                <p>Tested on 11 real filings. No wrong number was reported as correct.</p>
-              </div>
-              <div class="project-proof">
-                <p class="figure"><strong>8/11</strong><span>correct</span></p>
-                <div class="cells cells--filings" aria-hidden="true">
-                  <i class="on" style="--i:0"></i><i class="on" style="--i:1"></i><i class="on" style="--i:2"></i><i class="on" style="--i:3"></i><i class="on" style="--i:4"></i><i class="on" style="--i:5"></i><i class="on" style="--i:6"></i><i class="on" style="--i:7"></i><i class="review" style="--i:8"></i><i class="review" style="--i:9"></i><i class="red" style="--i:10"></i>
-                </div>
-                <p class="legend">2 sent for human review. 1 unreadable scan caught.</p>
-              </div>
-            </article>
-
-            <article class="project" id="panel-budget" role="tabpanel" aria-labelledby="tab-budget">
-              <div class="project-text">
-                <h3><a href="https://github.com/Downey112/belanjawan-bot">Belanjawan Bot</a></h3>
-                <p>Official budget papers, with page citations and abstention.</p>
-                <p class="note">Test questions partly reuse source wording.</p>
-              </div>
-              <div class="project-proof">
-                <p class="figure"><strong>0.971</strong><span>Recall@5</span></p>
-                <div class="bars" aria-hidden="true">
-                  <i style="--w:.79"></i><i class="red" style="--w:.97"></i>
-                </div>
-                <p class="legend">Better search found the right passage for about 97% of test questions, up from 79%.</p>
-              </div>
-            </article>
-
-            <article class="project" id="panel-chips" role="tabpanel" aria-labelledby="tab-chips">
-              <div class="project-text">
-                <h3><a href="https://github.com/Downey112/semicon-datasheet-rag">Semiconductor Datasheet RAG</a></h3>
-                <p>Table-aware retrieval across six public TI chip manuals.</p>
-              </div>
-              <div class="project-proof">
-                <p class="figure"><strong>0.667</strong><span>Recall@5</span></p>
-                <div class="cells cells--chips" aria-hidden="true">
-                  <i class="on" style="--i:0"></i><i class="on" style="--i:1"></i><i class="on" style="--i:2"></i><i class="on" style="--i:3"></i><i class="on" style="--i:4"></i><i class="on" style="--i:5"></i><i class="on" style="--i:6"></i><i class="on" style="--i:7"></i><i class="on" style="--i:8"></i><i class="on" style="--i:9"></i>
-                  <i class="on" style="--i:10"></i><i class="on" style="--i:11"></i><i class="on" style="--i:12"></i><i class="red" style="--i:13"></i><i class="red" style="--i:14"></i><i class="red" style="--i:15"></i><i class="red" style="--i:16"></i><i class="red" style="--i:17"></i><i class="red" style="--i:18"></i><i class="red" style="--i:19"></i>
-                  <i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i>
-                </div>
-                <p class="legend">Right answer in the top five for 20/30 questions, up from 13/30.</p>
-              </div>
-            </article>
-
-            <article class="project" id="panel-retail" role="tabpanel" aria-labelledby="tab-retail">
-              <div class="project-text">
-                <h3><a href="https://downey112.github.io/retail-demand-rt/dashboard/">Real-Time Retail Demand Forecasting</a></h3>
-                <p>12,196 product-store series. Kafka + Spark. Live dashboard.</p>
-              </div>
-              <div class="project-proof">
-                <p class="figure"><strong>99.1%</strong><span>simulated</span></p>
-                <div class="bars" aria-hidden="true">
-                  <i class="red" style="--w:.991"></i>
-                </div>
-                <p class="legend">Demand met from shelf under simulated stock rules.</p>
-              </div>
-            </article>
-          </div>
-        </div>
+  <section id="work" class="section shell" aria-labelledby="work-heading">
+    <h2 id="work-heading">Selected work</h2>
+    <div class="grid work-grid">
+      <div class="depth" style="grid-column: 1 / -1">
+        <article class="card project-card lead">
+          <div class="picture-slot mono"><img src="assets/litrev-app.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Literature Review RAG app: upload PDFs, continue from a saved matrix, connect Mendeley; sidebar explains the four steps"></div>
+          <h3>Literature Review RAG</h3>
+          <p>Upload up to 10 PDFs or import them from Mendeley. The app fills a review table with eight fields per paper, including the research gap each one leaves open, and exports it to Excel.</p>
+          <p class="project-meta mono quiet">Dec 2026 · Document RAG + extraction</p>
+          <span class="metric">8 fields per paper</span>
+          <p class="quiet">Its chat answers only from those papers and cites the source file. In a 10-file test it filled every field and skipped a duplicate and a non-paper.</p>
+          <div class="project-links"><a class="link" href="https://luqman-literature-review-rag.streamlit.app/" target="_blank" rel="noopener">Live app</a><a class="link" href="https://github.com/Downey112/literature-review-rag" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
       </div>
+      <div class="depth">
+        <article class="card project-card">
+          <div class="picture-slot mono" role="img" aria-label="11 filings: 8 correct, 2 sent for review, 1 unreadable scan caught">
+            <div class="viz viz-cells" style="--cols:11" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="review"></i><i class="review"></i><i class="miss"></i></div>
+            <p class="viz-key" aria-hidden="true"><i class="on"></i>correct <i class="review"></i>human review <i class="miss"></i>scan caught</p>
+          </div>
+          <h3>Bursa Filing Agent</h3>
+          <p>Extracts Bursa Malaysia balance sheets, checks them with an accounting-identity guardrail and computes ratios.</p>
+          <p class="project-meta mono quiet">Nov 2026 · Agent + guardrail</p>
+          <span class="metric">8/11 correct</span>
+          <p class="quiet">On 11 real filings: 2 sent for human review, 1 unreadable scan caught. No wrong number was reported as correct.</p>
+          <div class="project-links"><a class="link" href="https://github.com/Downey112/bursa-filing-agent" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+      </div>
+      <div class="depth">
+        <article class="card project-card">
+          <div class="picture-slot mono" role="img" aria-label="Recall at 5 rose from 0.79 to 0.971">
+            <div class="viz viz-bars" aria-hidden="true">
+              <div><span>Before</span><b style="--w:.79"></b><span>0.79</span></div>
+              <div class="after"><span>Hybrid</span><b style="--w:.971"></b><span>0.971</span></div>
+            </div>
+          </div>
+          <h3>Belanjawan Bot</h3>
+          <p>Answers about Malaysia's Budget 2026 and 2027 from the official Ministry of Finance documents, with page citations.</p>
+          <p class="project-meta mono quiet">Nov 2026 · Hybrid RAG + eval in CI</p>
+          <span class="metric">0.971 Recall@5</span>
+          <p class="quiet">Better search found the right passage for about 97% of test questions, up from 79%. The questions partly reuse the documents' wording, which helps.</p>
+          <div class="project-links"><a class="link" href="https://belanjawan-bot-ut48esxousutb5xbp8ehqz.streamlit.app/" target="_blank" rel="noopener">Live app</a><a class="link" href="https://github.com/Downey112/belanjawan-bot" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+      </div>
+      <div class="depth">
+        <article class="card project-card">
+          <div class="picture-slot mono" role="img" aria-label="30 questions: 20 answered in the top five, 7 newly found, up from 13">
+            <div class="viz viz-cells" style="--cols:10" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="viz-key" aria-hidden="true"><i class="on"></i>found before <i class="review"></i>found after <i></i>missed</p>
+          </div>
+          <h3>Semiconductor Datasheet RAG</h3>
+          <p>Table-aware retrieval across six public TI chip manuals, served as a live search API.</p>
+          <p class="project-meta mono quiet">Nov 2026 · Retrieval &amp; RAG API</p>
+          <span class="metric">0.667 Recall@5</span>
+          <p class="quiet">Keeping tables whole put the right answer in the top five for 20 of 30 questions, up from 13.</p>
+          <div class="project-links"><a class="link" href="https://semicon-datasheet-rag.onrender.com/docs" target="_blank" rel="noopener">Live API</a><a class="link" href="https://github.com/Downey112/semicon-datasheet-rag" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      <p class="work-more"><a class="button button--line" href="portfolio.html">Open all 34 projects</a></p>
-    </section>
+  <section class="section shell" aria-labelledby="more-heading">
+    <h2 id="more-heading">More work</h2>
+    <ol class="rows" role="list">
+      <li><span><a href="https://downey112.github.io/retail-demand-rt/dashboard/" target="_blank" rel="noopener">Real-Time Retail Demand Forecasting</a></span><span class="category mono quiet">Streaming ML · 12,196 series</span><span class="mono quiet">Oct 2026</span></li>
+      <li><span><a href="https://github.com/Downey112/malaysia-affordability-atlas" target="_blank" rel="noopener">Malaysia Affordability Atlas</a></span><span class="category mono quiet">Cost of living · 16 states</span><span class="mono quiet">Nov 2026</span></li>
+      <li><span><a href="https://github.com/Downey112/fresh-grad-salary-model" target="_blank" rel="noopener">Graduate Salary &amp; Wage Floor Model</a></span><span class="category mono quiet">Econometrics · 109,414 grads</span><span class="mono quiet">Oct 2026</span></li>
+      <li><span><a href="https://github.com/Downey112/pricecatcher-anomaly" target="_blank" rel="noopener">Which shop prices should inspectors check?</a></span><span class="category mono quiet">Anomaly detection · 16.6M prices</span><span class="mono quiet">Oct 2026</span></li>
+      <li><span><a href="https://github.com/Downey112/mpl-my-s18-ml-predictor" target="_blank" rel="noopener">Who wins MPL Malaysia Season 18?</a></span><span class="category mono quiet">Sports analytics · Monte Carlo</span><span class="mono quiet">Oct 2026</span></li>
+      <li><span><a href="https://budi-pulse.streamlit.app" target="_blank" rel="noopener">BudiPulse: fuel subsidy tracker</a></span><span class="category mono quiet">Live app · automated ETL</span><span class="mono quiet">Sep 2026</span></li>
+    </ol>
+    <a class="link" href="portfolio.html">Open all 34 projects</a>
+  </section>
 
-    <section class="record" aria-labelledby="record-title">
-      <h2 id="record-title">The record.</h2>
-      <div class="record-grid">
-        <article>
+  <section id="about" class="section shell" aria-labelledby="record-heading">
+    <h2 id="record-heading">Record</h2>
+    <div class="grid record-grid">
+      <div class="depth">
+        <article class="card record-card">
           <h3>Business Analyst Intern</h3>
-          <p class="when">Alto Soft Sdn Bhd · Oct 2026 – present</p>
+          <p class="mono quiet">Alto Soft Sdn Bhd · Oct 2026 – present</p>
           <p>Wrote the URS and 235 UAT cases for v2 of a public-sector attendance, booking and complaints system with 17 user roles.</p>
           <p>Found an HTTP 500 bug in UAT. Retests Jira fixes.</p>
         </article>
-        <article>
+      </div>
+      <div class="depth">
+        <article class="card record-card">
           <h3>B.Sc. (Hons.) Statistics</h3>
-          <p class="when">UiTM Kota Bharu · Oct 2023 – Feb 2027</p>
+          <p class="mono quiet">UiTM Kota Bharu · Oct 2023 – Feb 2027</p>
           <p>CGPA 3.11. Graduating February 2027.</p>
         </article>
-        <article>
-          <h3>Credentials</h3>
-          <ul>
-            <li>IBM Data Science Professional Certificate</li>
-            <li>Google Advanced Data Analytics Professional Certificate</li>
-            <li>SAS Statistical Business Analyst Professional Certificate</li>
-          </ul>
-          <a class="text-link" href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">View badges on Credly</a>
-        </article>
       </div>
+    </div>
+    <section class="certs" aria-labelledby="cert-heading">
+      <h3 id="cert-heading">Certificates</h3>
+      <ul>
+        <li>IBM Data Science Professional Certificate</li>
+        <li>Google Advanced Data Analytics Professional Certificate</li>
+        <li>SAS Statistical Business Analyst Professional Certificate</li>
+      </ul>
+      <a class="link" href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly" target="_blank" rel="noopener">View badges on Credly</a>
     </section>
+  </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title" data-progress>
-      <h2 id="contact-title"><span>Hire the</span> <span>evidence.</span></h2>
-      <p>Graduate AI Engineer. Kuala Lumpur. From March 2027.</p>
-      <a class="button button--ivory" href="mailto:luqmansyahrulnizam@gmail.com">Email Luqman</a>
-      <p class="email">luqmansyahrulnizam@gmail.com</p>
-      <nav class="contact-links" aria-label="Elsewhere">
-        <a href="https://downey112.github.io/">Portfolio</a>
-        <a href="https://github.com/Downey112">GitHub</a>
-        <a href="https://linkedin.com/in/luqmansyahrulnizam">LinkedIn</a>
-        <a href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">Credly</a>
-      </nav>
-    </section>
-  </main>
+  <section id="contact" class="section closing" aria-labelledby="closing-heading">
+    <div class="shell">
+      <h2 id="closing-heading">Hire the evidence.</h2>
+      <p class="mono quiet">Graduate AI Engineer. Kuala Lumpur. From March 2027.</p>
+      <div class="actions">
+        <a class="button" href="mailto:luqmansyahrulnizam@gmail.com">Email Luqman</a>
+        <a class="button secondary" href="portfolio.html">All 34 projects</a>
+      </div>
+      <p class="mono quiet">luqmansyahrulnizam@gmail.com</p>
+    </div>
+  </section>
+</main>
 
-  <footer>
-    <p>Muhammad Luqman Hakim bin Syahrulnizam</p>
-    <a class="text-link" href="#top">Back to top</a>
-  </footer>
+<footer class="footer shell">
+  <p class="mono quiet">© 2026 Muhammad Luqman Hakim bin Syahrulnizam</p>
+  <div class="footer-links">
+    <a class="link" href="https://github.com/Downey112">GitHub</a>
+    <a class="link" href="https://linkedin.com/in/luqmansyahrulnizam">LinkedIn</a>
+    <a class="link" href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">Credly</a>
+    <a class="link" href="about/">About</a>
+  </div>
+</footer>
+
+<script>
+  // Attach the card enhancement independently of Three.js and the CDN.
+  (() => {
+    const nativeDepth = window.CSS && CSS.supports("animation-timeline", "view()")
+      && CSS.supports("animation-range", "entry 0% entry 100%");
+    if (nativeDepth) {
+      document.documentElement.classList.add("js-motion");
+      return;
+    }
+    if (!("IntersectionObserver" in window)) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (!reduced.matches) entry.target.classList.add("is-entering");
+      }
+    }, { threshold: .15 });
+    document.querySelectorAll(".depth").forEach((element) => {
+      element.addEventListener("animationend", () => element.classList.remove("is-entering"));
+      observer.observe(element);
+    });
+    document.documentElement.classList.add("js-motion");
+  })();
+</script>
+
+<script type="module">
+  const hero = document.querySelector(".hero");
+  const canvas = document.querySelector(".pool-canvas");
+  const panel = document.querySelector(".hero-panel");
+  const labelLayer = document.querySelector(".pool-labels");
+  const pause = document.querySelector(".pause-toggle");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+
+  import("three").then(startPool).catch((error) => {
+    console.error(error);
+    canvas.hidden = true;
+    labelLayer.hidden = true;
+    pause.hidden = true;
+  });
+
+  function startPool(THREE) {
+    if (!("IntersectionObserver" in window) || !("ResizeObserver" in window)) return;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.transmissionResolutionScale = .5;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, .1, 65);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const environment = createEnvironment();
+    scene.environment = environment.texture;
+    const ambient = new THREE.HemisphereLight(0xf0fffa, 0x42675f, 2);
+    const key = new THREE.DirectionalLight(0xfff7e5, 2);
+    key.position.set(-4, 9, 3);
+    scene.add(ambient, key);
+
+    const poolWidth = 17;
+    const poolLength = 12;
+    const poolDepth = 1.65;
+    const tile = .34;
+    const rippleCount = 4;
+    const floatCount = 3;
+    const ripples = Array.from({ length: rippleCount }, () => new THREE.Vector4(0, 0, -10, 0));
+    const rippleUniform = { value: ripples };
+    const shadows = { value: Array.from({ length: floatCount }, () => new THREE.Vector3()) };
+    const time = { value: 0 };
+    const poolColor = { value: new THREE.Color() };
+    const grout = { value: new THREE.Color() };
+    const causticColor = { value: new THREE.Color() };
+    const waterTint = { value: new THREE.Color() };
+    const sheen = { value: new THREE.Color() };
+    const deckColor = { value: new THREE.Color() };
+    const daylight = { value: 1 };
+
+    const tileShader = `
+      uniform vec3 uPoolColor, uGrout, uCaustic;
+      uniform vec3 uFloatShadows[${floatCount}];
+
+      vec3 ceramic(vec2 meters) {
+        vec2 grid = meters / ${tile};
+        vec2 fraction = fract(grid);
+        vec2 edge = min(fraction, 1.0 - fraction);
+        vec2 aa = max(fwidth(grid) * .55, vec2(.001));
+        vec2 inside = smoothstep(vec2(.037) - aa, vec2(.037) + aa, edge);
+        vec2 cell = floor(grid);
+        float variation = .93 + .07 * fract(sin(dot(mod(cell, 47.0), vec2(17.13, 9.37))) * 91.71);
+        return mix(uGrout, uPoolColor * variation, inside.x * inside.y);
+      }
+
+      vec3 poolFloor(vec2 p) {
+        vec2 q = p * 2.5;
+        float a = sin(q.x + sin(q.y * 1.15 + uTime * .63) + uTime * .42);
+        float b = sin(q.y * 1.4 + sin(q.x * .76 - uTime * .48));
+        float c = sin(dot(q, vec2(.67, -.83)) - uTime * .34);
+        float field = abs(a + b + .45 * c);
+        float band = max(fwidth(field), .06);
+        float light = (1.0 - smoothstep(.035, .18 + band, field)) / (1.0 + 2.0 * band);
+        vec2 edge = vec2(${poolWidth.toFixed(1)}, ${poolLength.toFixed(1)}) * .5 - abs(p);
+        float wallShade = mix(.68, 1.0, smoothstep(0.0, .9, min(edge.x, edge.y)));
+        float objectShade = 1.0;
+        for (int i = 0; i < ${floatCount}; i++) {
+          vec3 shadow = uFloatShadows[i];
+          vec2 delta = (p - shadow.xy) / shadow.z;
+          objectShade *= 1.0 - .21 * (1.0 - smoothstep(0.0, 1.0, dot(delta, delta)));
+        }
+        return (ceramic(p) * .8 + uCaustic * light * .52) * wallShade * objectShade;
+      }
+    `;
+
+    const heightShader = `
+      uniform float uTime;
+      uniform vec4 uRipples[${rippleCount}];
+      float surfaceHeight(vec2 p) {
+        float h = .045 * sin(p.x * 1.7 + p.y * .75 + uTime * 1.1)
+                + .028 * sin(p.x * -.8 + p.y * 2.0 - uTime * .86);
+        for (int i = 0; i < ${rippleCount}; i++) {
+          vec4 r = uRipples[i];
+          float age = uTime - r.z;
+          if (r.w > 0.0 && age >= 0.0 && age < 3.2) {
+            float front = length(p - r.xy) - age * 2.2;
+            h += r.w * sin(9.0 * front) * exp(-abs(front) * 2.7)
+                 * (1.0 - smoothstep(0.0, 3.2, age));
+          }
+        }
+        return h;
+      }
+    `;
+
+    const worldVertex = `
+      varying vec2 vUv;
+      varying vec3 vWorld;
+      void main() {
+        vUv = uv;
+        vec4 world = modelMatrix * vec4(position, 1.0);
+        vWorld = world.xyz;
+        gl_Position = projectionMatrix * viewMatrix * world;
+      }
+    `;
+
+    function basinPanel(width, height, x, y, z, rotateX, rotateY, floor, shade) {
+      const material = new THREE.ShaderMaterial({
+        side: THREE.DoubleSide,
+        uniforms: {
+          uTime: time, uRipples: rippleUniform, uPoolColor: poolColor, uGrout: grout,
+          uCaustic: causticColor, uFloatShadows: shadows, uSheen: sheen,
+          uDaylight: daylight, uDepth: { value: poolDepth },
+          uSize: { value: new THREE.Vector2(width, height) }, uShade: { value: shade }
+        },
+        vertexShader: worldVertex,
+        fragmentShader: `
+          ${floor ? "uniform float uTime;" : heightShader}
+          ${tileShader}
+          uniform vec2 uSize;
+          uniform vec3 uSheen;
+          uniform float uShade, uDepth, uDaylight;
+          varying vec2 vUv;
+          varying vec3 vWorld;
+          void main() {
+            ${floor ? "vec3 color = poolFloor(vWorld.xz);" : `
+              float foot = mix(.65, 1.0, smoothstep(0.0, .65, vWorld.y + uDepth));
+              float distanceToWater = abs(vWorld.y - surfaceHeight(vWorld.xz) - .025);
+              float aa = max(.008, fwidth(vWorld.y));
+              float waterline = 1.0 - smoothstep(.025, .075 + aa, distanceToWater);
+              vec3 color = ceramic(vUv * uSize) * uShade * foot;
+              color += uSheen * waterline * mix(.16, .29, uDaylight);
+            `}
+            gl_FragColor = vec4(color, 1.0);
+            #include <colorspace_fragment>
+          }
+        `
+      });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
+      mesh.position.set(x, y, z);
+      mesh.rotation.set(rotateX, rotateY, 0);
+      scene.add(mesh);
+    }
+
+    basinPanel(poolWidth, poolLength, 0, -poolDepth, 0, -Math.PI / 2, 0, true, 1);
+    const wallHeight = poolDepth + .32;
+    const wallY = .32 - wallHeight / 2;
+    basinPanel(poolWidth, wallHeight, 0, wallY, -poolLength / 2, 0, 0, false, .71);
+    basinPanel(poolWidth, wallHeight, 0, wallY, poolLength / 2, 0, Math.PI, false, .76);
+    basinPanel(poolLength, wallHeight, -poolWidth / 2, wallY, 0, 0, Math.PI / 2, false, .66);
+    basinPanel(poolLength, wallHeight, poolWidth / 2, wallY, 0, 0, -Math.PI / 2, false, .64);
+
+    const deckMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        uDeck: deckColor,
+        uBounds: { value: new THREE.Vector2(poolWidth / 2, poolLength / 2) }
+      },
+      vertexShader: worldVertex,
+      fragmentShader: `
+        uniform vec3 uDeck;
+        uniform vec2 uBounds;
+        varying vec3 vWorld;
+        void main() {
+          vec2 p = vWorld.xz;
+          vec2 grid = p / vec2(1.35, .9);
+          grid.x += .5 * mod(floor(grid.y), 2.0);
+          vec2 fraction = fract(grid);
+          vec2 edge = min(fraction, 1.0 - fraction);
+          vec2 aa = max(fwidth(p / vec2(1.35, .9)), vec2(.002));
+          vec2 face = smoothstep(vec2(.012), vec2(.012) + aa, edge);
+          vec2 cell = floor(grid);
+          float tone = fract(sin(dot(cell, vec2(23.7, 57.1))) * 73.31);
+          float grain = sin(dot(p, vec2(33.0, 21.0))) * sin(dot(p, vec2(-19.0, 27.0)));
+          grain *= 1.0 - smoothstep(.015, .06, max(fwidth(p.x), fwidth(p.y)));
+          if (all(lessThan(abs(p), uBounds))) discard;
+          vec3 color = uDeck * mix(.83, .95 + tone * .085 + grain * .019, face.x * face.y);
+          gl_FragColor = vec4(color, 1.0);
+          #include <colorspace_fragment>
+        }
+      `
+    });
+    const deck = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), deckMaterial);
+    deck.rotation.x = -Math.PI / 2;
+    deck.position.y = .19;
+    scene.add(deck);
+
+    const rim = new THREE.MeshStandardMaterial({ roughness: .82 });
+    const rimBand = new THREE.MeshStandardMaterial({ roughness: .9 });
+    function coping(width, length, x, z) {
+      const base = new THREE.Mesh(new THREE.BoxGeometry(width, .18, length), rimBand);
+      base.position.set(x, .24, z);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(width - .035, .06, length - .035), rim);
+      cap.position.set(x, .36, z);
+      scene.add(base, cap);
+    }
+    coping(poolWidth + 1.44, .76, 0, -poolLength / 2 - .34);
+    coping(poolWidth + 1.44, .76, 0, poolLength / 2 + .34);
+    coping(.76, poolLength - .08, -poolWidth / 2 - .34, 0);
+    coping(.76, poolLength - .08, poolWidth / 2 + .34, 0);
+
+    const surface = new THREE.PlaneGeometry(poolWidth, poolLength, 170, 120);
+    surface.rotateX(-Math.PI / 2);
+    const water = new THREE.Mesh(surface, new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uTime: time, uRipples: rippleUniform, uPoolColor: poolColor, uGrout: grout,
+        uCaustic: causticColor, uFloatShadows: shadows, uWaterTint: waterTint, uSheen: sheen,
+        uDaylight: daylight, uBounds: { value: new THREE.Vector2(poolWidth / 2, poolLength / 2) },
+        uPoolDepth: { value: poolDepth }
+      },
+      vertexShader: `
+        ${heightShader}
+        varying vec3 vWorld;
+        void main() {
+          vec3 p = position;
+          p.y = surfaceHeight(p.xz);
+          vec4 world = modelMatrix * vec4(p, 1.0);
+          vWorld = world.xyz;
+          gl_Position = projectionMatrix * viewMatrix * world;
+        }
+      `,
+      fragmentShader: `
+        ${heightShader}
+        ${tileShader}
+        uniform vec3 uWaterTint, uSheen;
+        uniform vec2 uBounds;
+        uniform float uPoolDepth, uDaylight;
+        varying vec3 vWorld;
+        void main() {
+          vec3 view = normalize(cameraPosition - vWorld);
+          const float e = .03;
+          vec3 normal = normalize(vec3(
+            surfaceHeight(vWorld.xz - vec2(e, 0.0)) - surfaceHeight(vWorld.xz + vec2(e, 0.0)),
+            2.0 * e,
+            surfaceHeight(vWorld.xz - vec2(0.0, e)) - surfaceHeight(vWorld.xz + vec2(0.0, e))));
+          vec3 through = refract(-view, normal, .752);
+          vec2 bottom = vWorld.xz + through.xz * ((vWorld.y + uPoolDepth) / max(.3, -through.y));
+          vec2 margin = uBounds - abs(bottom);
+          float inBasin = smoothstep(.06, .65, min(margin.x, margin.y));
+          vec3 bed = poolFloor(clamp(bottom, -uBounds, uBounds));
+          float fresnel = .025 + .75 * pow(1.0 - clamp(dot(normal, view), 0.0, 1.0), 4.0);
+          vec3 softbox = normalize(vec3(-.47, .88, -.28));
+          float specular = pow(max(0.0, dot(reflect(-softbox, normal), view)), 36.0);
+          vec3 color = mix(bed, uWaterTint, .28 + fresnel * .4);
+          color = mix(uWaterTint, color, inBasin)
+                + uSheen * (specular * mix(.41, .51, uDaylight) + fresnel * .25);
+          gl_FragColor = vec4(color, mix(.28, .91, inBasin));
+          #include <colorspace_fragment>
+        }
+      `
+    }));
+    scene.add(water);
+
+    function floatObject(geometry, options, hash, lift, pitch, roll, labelHeight, shadowRadius) {
+      const material = new THREE.MeshPhysicalMaterial({
+        metalness: 0, transmission: .84, roughness: .18, thickness: .55,
+        clearcoat: .8, clearcoatRoughness: .15, ior: 1.46, ...options
+      });
+      const mesh = new THREE.Mesh(geometry, material);
+      scene.add(mesh);
+      return {
+        mesh, hash, lift, pitch, roll, labelHeight, shadowRadius,
+        label: labelLayer.querySelector(`a[href="${hash}"]`),
+        x: 0, z: 0, emphasis: 0, highlighted: false, labelWidth: 0, labelBoxHeight: 0
+      };
+    }
+
+    const floats = [
+      floatObject(new THREE.TorusGeometry(.82, .19, 20, 64),
+        { color: 0xecfffa, roughness: .07 }, "#work", .12, -1.4, .12, .75, 1.2),
+      floatObject(new THREE.CapsuleGeometry(.29, .9, 10, 24),
+        { color: 0xddf2e7, roughness: .34, transmission: .75 }, "#about", .18, 0, 1.15, .75, .83),
+      floatObject(new THREE.BoxGeometry(.67, .67, .67),
+        { color: 0xb9e8e2, roughness: .16 }, "#contact", .23, .17, -.24, .68, .68)
+    ];
+    const clickableMeshes = floats.map((item) => item.mesh);
+    const rayHits = [];
+
+    let frame = 0;
+    let previous = null;
+    let elapsed = 0;
+    let visible = false;
+    let paused = false;
+    let failed = false;
+    let ready = false;
+    let sizeDirty = true;
+    let cameraDirty = true;
+    let width = 1;
+    let height = 1;
+    let heroTop = 0;
+    let panelTop = 0;
+    let panelRight = 0;
+    let rippleIndex = 0;
+    let lastRipple = -Infinity;
+    let meshHover = null;
+    let labelHover = null;
+    let labelFocus = null;
+
+    const ray = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const hit = new THREE.Vector3();
+    const waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const placementPlane = waterPlane.clone();
+    const target = new THREE.Vector3();
+    const projected = new THREE.Vector3();
+
+    function createEnvironment() {
+      const studio = new THREE.Scene();
+      studio.background = new THREE.Color(0x557471);
+      function panel(w, h, color, intensity, x, y, z) {
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide }));
+        mesh.position.set(x, y, z);
+        mesh.lookAt(0, 0, 0);
+        studio.add(mesh);
+      }
+      panel(7, 3, 0xffffff, 2.1, -3, 5, -3);
+      panel(2, 6, 0xc5eee3, 1.35, 5, 1, 3);
+      const map = pmrem.fromScene(studio, .05);
+      studio.children.forEach((mesh) => { mesh.geometry.dispose(); mesh.material.dispose(); });
+      pmrem.dispose();
+      return map;
+    }
+
+    function applyTheme() {
+      const night = dark.matches;
+      scene.background = new THREE.Color(night ? 0x102e35 : 0xa6cdca);
+      scene.environmentIntensity = night ? .57 : 1;
+      ambient.intensity = night ? .9 : 2;
+      key.intensity = night ? .8 : 2;
+      key.color.setHex(night ? 0x9ad9fc : 0xfff7e5);
+      daylight.value = night ? 0 : 1;
+      rim.color.setHex(night ? 0x324e50 : 0xd6e6df);
+      rimBand.color.setHex(night ? 0x243f43 : 0xb4c9c2);
+      deckColor.value.setHex(night ? 0x243d40 : 0xc3d0c7);
+      poolColor.value.setHex(night ? 0x50747a : 0xc3e1dc);
+      grout.value.setHex(night ? 0x243f45 : 0x93b5b0);
+      causticColor.value.setHex(night ? 0x7dbfd0 : 0xf6fff3);
+      waterTint.value.setHex(night ? 0x1d515d : 0x75b8b2);
+      sheen.value.setHex(night ? 0xabd9f1 : 0xf5fffa);
+    }
+
+    function measureLabels() {
+      for (const item of floats) {
+        item.labelWidth = item.label.offsetWidth;
+        item.labelBoxHeight = item.label.offsetHeight;
+      }
+    }
+
+    function measure() {
+      const rect = hero.getBoundingClientRect();
+      const panelRect = panel.getBoundingClientRect();
+      heroTop = rect.top + scrollY;
+      panelTop = panelRect.top - rect.top;
+      panelRight = panelRect.right - rect.left;
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      if (ready) measureLabels();
+      sizeDirty = false;
+      cameraDirty = true;
+    }
+
+    function placeFloats(phone) {
+      const useUpperWater = phone || width - panelRight < 300;
+      const rightStart = Math.max(panelRight + 86, width * .56);
+      const rightSpan = Math.max(0, width - 100 - rightStart);
+      const upperHeight = Math.min(panelTop, height * .55);
+      const slots = useUpperWater
+        ? [[width * .25, upperHeight * .43], [width * .74, upperHeight * .43], [width * .53, upperHeight * .78]]
+        : [[rightStart, height * .38], [rightStart + rightSpan * .57, height * .49],
+           [rightStart + rightSpan * .92, height * .66]];
+
+      floats.forEach((item, index) => {
+        const [x, y] = slots[index];
+        pointer.set(2 * x / width - 1, 1 - 2 * y / height);
+        ray.setFromCamera(pointer, camera);
+        placementPlane.constant = -item.lift;
+        if (!ray.ray.intersectPlane(placementPlane, hit)) return;
+        item.x = THREE.MathUtils.clamp(hit.x, 1.1 - poolWidth / 2, poolWidth / 2 - 1.1);
+        item.z = THREE.MathUtils.clamp(hit.z, 1.1 - poolLength / 2, poolLength / 2 - 1.1);
+      });
+    }
+
+    function poseCamera() {
+      const exit = reduced.matches ? 0 : THREE.MathUtils.clamp((scrollY - heroTop) / height, 0, 1);
+      const phone = width <= 720;
+      const distance = width / height > 1.8 ? 13.5 : 11.5;
+      camera.position.set(phone ? 2.6 : 4.1, distance + exit * .38, distance - exit * .64);
+      target.set(phone ? .55 : -.65, -.48 - exit * .16, phone ? .35 : -.45);
+      camera.lookAt(target);
+      camera.updateMatrixWorld();
+      placeFloats(phone);
+      cameraDirty = false;
+    }
+
+    function sampleWater(x, z) {
+      let lift = .045 * Math.sin(x * 1.7 + z * .75 + elapsed * 1.1)
+        + .028 * Math.sin(x * -.8 + z * 2 - elapsed * .86);
+      let pushX = 0;
+      let pushZ = 0;
+      for (const ripple of ripples) {
+        const age = elapsed - ripple.z;
+        if (!ripple.w || age < 0 || age >= 3.2) continue;
+        const dx = x - ripple.x;
+        const dz = z - ripple.y;
+        const distance = Math.hypot(dx, dz);
+        const front = distance - age * 2.2;
+        const envelope = ripple.w * Math.exp(-Math.abs(front) * 2.7)
+          * (1 - THREE.MathUtils.smoothstep(age, 0, 3.2));
+        lift += Math.sin(9 * front) * envelope;
+        const push = 1.3 * Math.cos(9 * front) * envelope / Math.max(.15, distance);
+        pushX += dx * push;
+        pushZ += dz * push;
+      }
+      return { lift, pushX, pushZ };
+    }
+
+    function positionLabels() {
+      const inset = 8;
+      const desktopWater = width > 720 && width - panelRight >= 300;
+      for (const item of floats) {
+        projected.copy(item.mesh.position);
+        projected.y += item.labelHeight * item.mesh.scale.y;
+        projected.project(camera);
+        const left = desktopWater ? panelRight + inset : inset;
+        const bottom = desktopWater ? height - inset : Math.min(height - inset, panelTop - inset);
+        const x = THREE.MathUtils.clamp((projected.x + 1) * width / 2 - item.labelWidth / 2,
+          left, Math.max(left, width - item.labelWidth - inset));
+        const y = THREE.MathUtils.clamp((1 - projected.y) * height / 2 - item.labelBoxHeight - 3,
+          inset, Math.max(inset, bottom - item.labelBoxHeight));
+        item.label.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+      }
+    }
+
+    function draw(step) {
+      if (sizeDirty) measure();
+      if (cameraDirty) poseCamera();
+      time.value = elapsed;
+      const motion = !reduced.matches;
+      const approach = motion && !paused ? 1 - Math.exp(-14 * step) : 1;
+
+      floats.forEach((item, index) => {
+        const { mesh, x, z, lift, pitch, roll } = item;
+        const phase = elapsed * (.68 + index * .09) + index * 1.4;
+        const waterline = sampleWater(x, z);
+        item.emphasis = THREE.MathUtils.lerp(item.emphasis, Number(item.highlighted), approach);
+        const driftX = motion && !paused ? waterline.pushX : 0;
+        const driftZ = motion && !paused ? waterline.pushZ : 0;
+        mesh.position.set(x + driftX, lift + waterline.lift + .055 * Math.sin(phase) + .18 * item.emphasis, z + driftZ);
+        mesh.rotation.set(pitch + .058 * Math.sin(phase), .35 * index + elapsed * .19, roll + .06 * Math.cos(phase));
+        mesh.scale.setScalar(1 + .08 * item.emphasis);
+        shadows.value[index].set(mesh.position.x, mesh.position.z, item.shadowRadius * mesh.scale.x);
+      });
+
+      renderer.render(scene, camera);
+      if (failed) return;
+      if (!ready) {
+        ready = true;
+        canvas.hidden = false;
+        labelLayer.hidden = false;
+        measureLabels();
+        syncControl();
+      }
+      positionLabels();
+    }
+
+    function syncControl() {
+      pause.hidden = failed || !ready || reduced.matches;
+      pause.setAttribute("aria-pressed", String(paused));
+      pause.setAttribute("aria-label", paused ? "Play pool animation" : "Pause pool animation");
+    }
+
+    function running() {
+      return visible && !document.hidden && !paused && !reduced.matches && !failed;
+    }
+
+    function stop() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      previous = null;
+    }
+
+    function fail() {
+      failed = true;
+      stop();
+      hero.classList.remove("is-over-float");
+      canvas.hidden = true;
+      labelLayer.hidden = true;
+      syncControl();
+    }
+
+    function renderSafely(step = 0) {
+      try { draw(step); } catch (error) { console.error(error); fail(); }
+    }
+
+    function tick(now) {
+      frame = 0;
+      if (!running()) return;
+      const step = previous === null ? 0 : Math.min((now - previous) / 1000, .05);
+      elapsed += step;
+      previous = now;
+      renderSafely(step);
+      if (running() && !frame) frame = requestAnimationFrame(tick);
+    }
+
+    function reconcile(refreshStill = false) {
+      if (running()) {
+        if (!frame) frame = requestAnimationFrame(tick);
+        return;
+      }
+      stop();
+      if (refreshStill && visible && !failed && !document.hidden) renderSafely();
+    }
+
+    function syncHighlights() {
+      hero.classList.toggle("is-over-float", Boolean(meshHover));
+      let changed = false;
+      for (const item of floats) {
+        const highlighted = item === meshHover || item === labelHover || item === labelFocus;
+        if (item.highlighted === highlighted) continue;
+        item.highlighted = highlighted;
+        item.label.classList.toggle("is-highlighted", highlighted);
+        changed = true;
+      }
+      if (changed) reconcile(true);
+    }
+
+    function aimRay(event) {
+      const rect = hero.getBoundingClientRect();
+      pointer.set(2 * (event.clientX - rect.left) / rect.width - 1, 1 - 2 * (event.clientY - rect.top) / rect.height);
+      ray.setFromCamera(pointer, camera);
+    }
+
+    function pickFloat() {
+      rayHits.length = 0;
+      ray.intersectObjects(clickableMeshes, false, rayHits);
+      return rayHits.length ? floats.find((item) => item.mesh === rayHits[0].object) : null;
+    }
+
+    function addRipple(x, z, strength) {
+      if (!ready || failed || (!running() && strength < .1)) return;
+      if (strength < .1 && elapsed - lastRipple < .19) return;
+      if (Math.abs(x) >= poolWidth / 2 || Math.abs(z) >= poolLength / 2) return;
+      const ripple = ripples[rippleIndex];
+      if (!running()) {
+        // Show a single still of the ripple without restarting the animation.
+        const previousRipple = ripple.clone();
+        ripple.set(x, z, elapsed, strength);
+        reconcile(true);
+        ripple.copy(previousRipple);
+        return;
+      }
+      ripple.set(x, z, elapsed, strength);
+      rippleIndex = (rippleIndex + 1) % rippleCount;
+      lastRipple = elapsed;
+    }
+
+    function rippleAtPointer(strength) {
+      if (ray.ray.intersectPlane(waterPlane, hit)) addRipple(hit.x, hit.z, strength);
+    }
+
+    function navigate(item) {
+      const section = document.getElementById(item.hash.slice(1));
+      if (!section) return;
+      addRipple(item.mesh.position.x, item.mesh.position.z, .15);
+      if (location.hash !== item.hash) history.pushState(history.state, "", item.hash);
+      const heading = document.getElementById(section.getAttribute("aria-labelledby"));
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+      section.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" });
+    }
+
+    renderer.debug.onShaderError = fail;
+    canvas.addEventListener("webglcontextlost", fail);
+    pause.addEventListener("click", () => {
+      paused = !paused;
+      syncControl();
+      reconcile();
+    });
+
+    for (const item of floats) {
+      item.label.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch") return;
+        meshHover = null;
+        labelHover = item;
+        syncHighlights();
+      });
+      item.label.addEventListener("pointerleave", () => {
+        if (labelHover === item) labelHover = null;
+        syncHighlights();
+      });
+      item.label.addEventListener("focus", () => {
+        labelFocus = item;
+        syncHighlights();
+      });
+      item.label.addEventListener("blur", () => {
+        if (labelFocus === item) labelFocus = null;
+        syncHighlights();
+      });
+      item.label.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        navigate(item);
+      });
+    }
+
+    hero.addEventListener("pointermove", (event) => {
+      if (!ready || failed || event.pointerType === "touch") return;
+      if (event.target.closest(".hero-panel, .pause-toggle, .pool-label")) {
+        meshHover = null;
+      } else {
+        aimRay(event);
+        meshHover = pickFloat();
+        if (!meshHover) rippleAtPointer(.065);
+      }
+      syncHighlights();
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      meshHover = null;
+      labelHover = null;
+      syncHighlights();
+    });
+    hero.addEventListener("click", (event) => {
+      if (!ready || failed || event.defaultPrevented || event.button !== 0
+        || event.target.closest(".hero-panel, .pause-toggle, .pool-label")) return;
+      aimRay(event);
+      const item = pickFloat();
+      if (item) navigate(item);
+      else rippleAtPointer(.15);
+    });
+
+    addEventListener("scroll", () => { cameraDirty = true; }, { passive: true });
+    const resize = () => { sizeDirty = true; reconcile(true); };
+    addEventListener("resize", resize, { passive: true });
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(hero);
+    resizeObserver.observe(panel);
+    document.fonts?.ready.then(resize);
+    document.addEventListener("visibilitychange", () => reconcile(true));
+    dark.addEventListener("change", () => { applyTheme(); reconcile(true); });
+    reduced.addEventListener("change", () => {
+      if (reduced.matches) {
+        elapsed = 0;
+        lastRipple = -Infinity;
+        ripples.forEach((ripple) => { ripple.w = 0; });
+      }
+      cameraDirty = true;
+      syncControl();
+      reconcile(true);
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio > 0;
+      reconcile(true);
+    }).observe(hero);
+    applyTheme();
+  }
+</script>
 </body>
 </html>
