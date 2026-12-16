@@ -2,22 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0d">
+  <meta name="theme-color" content="#a6cdca" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#102e35" media="(prefers-color-scheme: dark)">
   <meta name="description" content="All 34 public projects by Muhammad Luqman Hakim bin Syahrulnizam — AI engineering, statistics, data systems and live applications.">
   <title>All Work — Muhammad Luqman Hakim</title>
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('luqman-reduced-motion')==='true'||(localStorage.getItem('luqman-reduced-motion')===null&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('is-reduced')}catch(e){}</script>
-  <link rel="stylesheet" href="portfolio.css?v=2"><script src="portfolio.js?v=1" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css?v=3">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script><script src="portfolio.js?v=1" defer></script>
 </head>
 <body>
+<div class="hero pool-layer" aria-hidden="true">
+  <canvas class="pool-canvas" hidden></canvas>
+  <div class="hero-panel"></div>
+  <nav class="pool-labels" hidden><a class="pool-label" href="#work" tabindex="-1"><span></span></a><a class="pool-label" href="#about" tabindex="-1"><span></span></a><a class="pool-label" href="#contact" tabindex="-1"><span></span></a></nav>
+</div>
+<button class="pause-toggle" type="button" aria-label="Pause pool animation" aria-pressed="false" hidden><span class="pause-disc" aria-hidden="true"></span></button>
 <a class="skip-link" href="#project-list">Skip to projects</a><div class="progress" aria-hidden="true"><span></span></div>
-<header class="site-head"><a class="wordmark" href="index.html">LUQMAN</a><nav aria-label="Portfolio"><a href="index.html">Overview</a><a href="#project-list" aria-current="page">All work</a><a href="mailto:luqmansyahrulnizam@gmail.com">Contact</a><button id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button></nav></header>
+<header class="site-head"><a class="wordmark" href="index.html">Luqman Hakim</a><nav aria-label="Portfolio"><a href="index.html">Overview</a><a href="#project-list" aria-current="page">All work</a><a href="mailto:luqmansyahrulnizam@gmail.com">Contact</a><button id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button></nav></header>
 <main>
-<section class="portfolio-hero" aria-labelledby="all-work-title">
-  <p class="eyebrow">Complete project archive / 2024–2026</p>
-  <h1 id="all-work-title"><span>ALL</span><span>WORK.</span></h1>
-  <div class="hero-note"><strong>34 public projects</strong><p>AI agents, statistical models, data pipelines, policy analysis and production applications.</p></div>
-</section>
-<section class="project-index" aria-label="Filter projects">
+<section class="project-index" aria-labelledby="all-work-title">
+  <h1 class="index-title" id="all-work-title">All <span>34</span> projects</h1>
   <div class="filters" role="group" aria-label="Project category"><button class="is-active" data-filter="all" aria-pressed="true">All <span>34</span></button><button data-filter="ai" aria-pressed="false">AI & agents</button><button data-filter="econometrics" aria-pressed="false">Analytics</button><button data-filter="pipelines" aria-pressed="false">Data systems</button><button data-filter="apps" aria-pressed="false">Live apps</button></div>
   <label class="search"><span>Search projects</span><input id="project-search" type="search" placeholder="Try RAG, Power BI, forecasting…" autocomplete="off"></label>
   <p class="result-count" aria-live="polite"><span id="visible-count">34</span> projects shown</p>
@@ -485,7 +490,6 @@
         <div class="project-links"><a href="https://the-residual-lilac.vercel.app" target="_blank" rel="noopener">Live</a><i class="arrow" aria-hidden="true"></i><a href="https://github.com/Downey112/the-residual" target="_blank" rel="noopener">GitHub</a><i class="arrow" aria-hidden="true"></i></div>
       </div>
     </article></section>
-<section class="archive-contact"><p>Looking for the short version?</p><h2>Start with the four systems that best show the work.</h2><div><a class="button" href="index.html#work">View selected work</a><a class="text-link" href="mailto:luqmansyahrulnizam@gmail.com">Email Luqman</a><i class="arrow" aria-hidden="true"></i></div></section>
 </main>
-<footer><span>Muhammad Luqman Hakim bin Syahrulnizam</span><nav aria-label="External links"><a href="https://github.com/Downey112">GitHub</a><a href="https://linkedin.com/in/luqmansyahrulnizam">LinkedIn</a><a href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">Credly</a></nav></footer>
+<script type="module" src="assets/pool.js?v=1"></script>
 </body></html>
