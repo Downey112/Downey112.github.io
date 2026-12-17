@@ -241,7 +241,7 @@
   .viz-bars .after b { background: var(--accent); }
   .viz-key { position: relative; z-index: 0; font-size: .8125rem; margin-block-start: 8px; text-align: center; }
   @media (min-width: 1000px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .work-grid .project-card:not(.lead) .metric { font-size: clamp(1.5rem, 2.6vw, 2.3rem); } }
-  .rows li { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem) minmax(0, 5.5rem); }
+  @media (min-width: 721px) { .rows li { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem) minmax(0, 5.5rem); } }
   .viz-key i { display: inline-block; width: .8em; height: .8em; border-radius: 2px; vertical-align: -1px; margin-inline: 8px 4px; background: color-mix(in srgb, var(--quiet) 18%, transparent); }
   .viz-key i.on { background: var(--accent); }
   .viz-key i.review { background: color-mix(in srgb, var(--accent) 40%, transparent); }
