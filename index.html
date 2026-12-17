@@ -1,42 +1,38 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Luqman Hakim — AI Engineer, grounded in statistics</title>
 <meta name="description" content="Muhammad Luqman Hakim bin Syahrulnizam: AI engineer grounded in statistics. Open to graduate AI Engineer roles in Kuala Lumpur from March 2027.">
-<meta name="theme-color" content="#f3f4ed">
+<meta name="theme-color" content="#050507">
 <meta property="og:title" content="Muhammad Luqman Hakim — AI Engineer">
 <meta property="og:description" content="AI engineer, grounded in statistics. Kuala Lumpur, from March 2027.">
 <meta property="og:image" content="https://downey112.github.io/assets/litrev-app.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23155846'/%3E%3Ctext x='18' y='47' font-family='Georgia' font-size='42' fill='%23f3f4ed'%3EL%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230064c8'/%3E%3Ctext x='18' y='47' font-family='Georgia' font-size='42' fill='%23f5f5f7'%3EL%3C/text%3E%3C/svg%3E">
 <style>
   /* Theme and typography */
   :root {
     color-scheme: light;
-    --g-main: #f3f4ed;
-    --g-alt: #fafaf5;
-    --g-dark: #deebe4;
-    --pool-ground: #a6cdca;
-    --ink: #152722;
-    --quiet: #38544b;
-    --accent: #155846;
-    --rule: #c3cec5;
-    --slot: #e1ebe3;
-    --slot-face: #d7e4dc;
-    --action: #17483a;
-    --action-hover: #133f33;
-    --action-press: #0e3228;
+    --g-main: #f5f5f7;
+    --g-alt: #ffffff;
+    --g-dark: #e8e8ed;
+    --ink: #1d1d1f;
+    --quiet: #515157;
+    --accent: #0064c8;
+    --rule: #d2d2d7;
+    --slot: #e8e8ed;
+    --slot-face: #eeeef2;
+    --action: #0064c8;
+    --action-hover: #0056ad;
+    --action-press: #004389;
     --on-action: #fff;
-    --focus: #175b48;
+    --focus: #0071e3;
     --shadow: 0 1px 2px rgb(12 29 23 / .09), 0 5px 12px -7px rgb(12 29 23 / .19);
     --shadow-lift: 0 3px 5px -2px rgb(12 29 23 / .13), 0 14px 24px -12px rgb(12 29 23 / .25);
-    --display: "Instrument Serif", Georgia, serif;
-    --text: "Instrument Sans", sans-serif;
-    --mono: "DM Mono", monospace;
+    --display: var(--text);
+    --text: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --mono: var(--text);
     --ease-ui: cubic-bezier(.2, .8, .2, 1);
     --ease-entrance: cubic-bezier(.22, 1, .36, 1);
     --ease-travel: cubic-bezier(.65, 0, .35, 1);
@@ -49,27 +45,26 @@
     --dur-image-in: 600ms;
     --dur-image-out: 400ms;
     --gutter: clamp(16px, 4vw, 64px);
-    --radius: 14px;
+    --radius: 24px;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --g-main: #111f1d;
-      --g-alt: #192c28;
-      --g-dark: #213a33;
-      --pool-ground: #102e35;
-      --ink: #f0f5ed;
-      --quiet: #b6cbc1;
-      --accent: #a4e0cc;
-      --rule: #3d564e;
-      --slot: #263d36;
-      --slot-face: #2d4941;
-      --action: #bae3d3;
-      --action-hover: #c4e7da;
-      --action-press: #d4eee4;
-      --on-action: #102820;
-      --focus: #a4e0cc;
+      --g-main: #000000;
+      --g-alt: #171719;
+      --g-dark: #111113;
+      --ink: #f5f5f7;
+      --quiet: #bcbcc2;
+      --accent: #74baff;
+      --rule: #434347;
+      --slot: #242428;
+      --slot-face: #29292d;
+      --action: #88c5ff;
+      --action-hover: #a6d4ff;
+      --action-press: #dceeff;
+      --on-action: #050507;
+      --focus: #74baff;
       --shadow: 0 1px 2px rgb(0 0 0 / .25), 0 5px 12px -7px rgb(0 0 0 / .42);
       --shadow-lift: 0 3px 5px -2px rgb(0 0 0 / .34), 0 14px 24px -12px rgb(0 0 0 / .55);
     }
@@ -81,7 +76,7 @@
   ::selection { color: var(--on-action); background: var(--action); }
   .shell { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
   h1, h2, h3, p, ul, ol { margin: 0; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; overflow-wrap: anywhere; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 650; text-wrap: balance; overflow-wrap: anywhere; }
   h1 { font-size: clamp(3.25rem, 7.4vw, 6rem); line-height: .97; letter-spacing: -.032em; }
   h2 { font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 1; letter-spacing: -.028em; }
   h3 { font-size: clamp(1.85rem, 3vw, 2.6rem); line-height: 1.04; letter-spacing: -.02em; }
@@ -127,61 +122,13 @@
     translate: 0 1px; scale: .985; transition-duration: var(--dur-press);
   }
 
-  /* Pool hero */
-  .hero {
-    position: relative; isolation: isolate; display: grid; align-items: end;
-    min-block-size: max(36rem, 100vh - 68px);
-    min-block-size: max(36rem, 100svh - 68px);
-    padding-block: 72px 76px; background: var(--pool-ground);
-  }
-  .pool-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: -1; }
-  .pool-labels { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .hero.is-over-float { cursor: pointer; }
-  .pool-label {
-    position: absolute; inset: 0 auto auto 0; display: inline-flex; align-items: center; justify-content: center;
-    gap: 8px; min-block-size: 44px; min-inline-size: 44px; padding: 0 13px;
-    border: 1px solid var(--rule); border-radius: 999px; background: var(--g-alt); color: var(--ink);
-    font: 500 14px/1 var(--text); text-decoration: none; white-space: nowrap;
-    box-shadow: var(--shadow); pointer-events: auto;
-  }
-  .pool-label svg { width: 14px; height: 14px; flex: none; }
-  .pool-label span { position: relative; }
-  .pool-label span::after {
-    content: ""; position: absolute; inset: auto 0 -4px; height: 1px; background: currentColor;
-    transform: scaleX(0); transform-origin: left;
-    transition: transform var(--dur-hover-out) var(--ease-ui);
-  }
-  .pool-label.is-highlighted span::after,
-  .pool-label:focus-visible span::after { transform: scaleX(1); }
-  .pool-label:focus-visible {
-    outline: 2px solid var(--focus); outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--g-alt), var(--shadow);
-  }
-  .hero-panel {
-    position: relative; z-index: 2; cursor: auto;
-    width: min(100%, 32rem); padding: clamp(20px, 3.2vw, 42px);
-    background: var(--g-alt); border-radius: var(--radius); box-shadow: var(--shadow);
-  }
-  .lead { margin-block-start: 14px; font-size: clamp(1.125rem, 2vw, 1.375rem); }
-  .hero-fact { margin-block: 8px 22px; }
-  .pause-toggle {
-    position: absolute; right: 6px; bottom: 6px; z-index: 2; display: grid; place-items: center;
-    width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer;
-  }
-  .pause-toggle:focus-visible { outline: 2px solid #fff; outline-offset: -2px; box-shadow: inset 0 0 0 4px #102820; }
-  .pause-disc { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #102820; color: #fff; }
-  .pause-disc::before { content: ""; width: 10px; height: 12px; border-inline: 3px solid currentColor; }
-  .pause-toggle[aria-pressed="true"] .pause-disc::before {
-    width: 0; height: 0; margin-inline-start: 2px;
-    border: 0; border-block: 6px solid transparent; border-inline-start: 9px solid currentColor;
-  }
-
   /* Editorial content */
   .section { padding-block: clamp(64px, 10vw, 140px); }
   .section h2 { margin-block-end: clamp(22px, 4vw, 44px); }
   .section + .section { border-block-start: 1px solid var(--rule); }
   .grid { display: grid; gap: clamp(14px, 2vw, 26px); }
   .proof-grid { grid-template-columns: 1.2fr 1fr .85fr; }
+  .work-grid > :first-child { grid-column: 1 / -1; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(24px, 4vw, 52px); }
   .record-grid { grid-template-columns: 1.35fr 1fr; }
   .depth { min-width: 0; perspective: 1000px; }
@@ -264,12 +211,10 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .pause-toggle { display: none; }
     .card:hover, .button:hover:not(:active), .button:active { translate: none; scale: none; }
-    .link::after, .pool-label span::after { transition: none; }
+    .link::after { transition: none; }
   }
   @media (max-width: 720px) {
-    .hero { min-block-size: max(35rem, 100vh - 68px); min-block-size: max(35rem, 100svh - 68px); }
     .proof-grid, .work-grid, .record-grid, .skills ul, .certs ul { grid-template-columns: minmax(0, 1fr); }
     .rows li { grid-template-columns: minmax(0, 1fr) auto; }
     .rows .category { grid-row: 2; grid-column: 1 / -1; }
@@ -294,7 +239,7 @@
   .viz-bars div { display: grid; grid-template-columns: 4.5rem 1fr 3rem; align-items: center; gap: 10px; font-size: .8rem; }
   .viz-bars b { display: block; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--quiet) 30%, transparent); width: calc(var(--w) * 100%); }
   .viz-bars .after b { background: var(--accent); }
-  .viz-key { position: relative; z-index: 0; font-size: .72rem; margin-block-start: 8px; text-align: center; }
+  .viz-key { position: relative; z-index: 0; font-size: .8125rem; margin-block-start: 8px; text-align: center; }
   @media (min-width: 1000px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .work-grid .project-card:not(.lead) .metric { font-size: clamp(1.5rem, 2.6vw, 2.3rem); } }
   .rows li { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem) minmax(0, 5.5rem); }
   .viz-key i { display: inline-block; width: .8em; height: .8em; border-radius: 2px; vertical-align: -1px; margin-inline: 8px 4px; background: color-mix(in srgb, var(--quiet) 18%, transparent); }
@@ -307,14 +252,58 @@
     .project-card.lead { display: block; }
     .project-card.lead .picture-slot { margin-block-end: 20px; }
   }
-</style>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  /* The wave is a pre-rendered optical surface, composited only on entry and scroll. */
+  html { scroll-padding-top: 72px; }
+  header.shell, .hero { background: #050507; color: #f5f5f7; --focus: #89caff; }
+  header.shell { position: sticky; top: 0; z-index: 10; width: 100%; }
+  .nav { width: min(90%, 68rem); margin: auto; }
+  .brand { font-size: 1.2rem; font-weight: 650; letter-spacing: -.03em; color: inherit; }
+  .nav-links { font-size: .875rem; gap: 24px; }
+  .nav-links .link { color: inherit; }
+  .nav-links .link::before { display: none; }
+  .hero {
+    display: grid; grid-template-rows: auto 1fr; text-align: center; overflow: hidden;
+    min-height: calc(100svh - 68px); padding-top: clamp(36px, 7svh, 100px);
   }
-}
-</script>
+  .hero::after {
+    content: ""; grid-row: 2; min-height: clamp(280px, 32vw, 580px);
+    background: url("assets/wave.webp") center / 100% 100% no-repeat;
+    margin: 32px -5% 0;
+  }
+  .hero h1 { font-size: clamp(2.65rem, 6.3vw, 6.75rem); line-height: 1.06; letter-spacing: -.04em; }
+  .hero .lead { font-size: clamp(1.25rem, 2.25vw, 2.25rem); letter-spacing: -.025em; margin: 14px auto 0; }
+  .hero-fact { font-size: 1rem; color: #bcbcc2; margin: 8px auto 24px; text-wrap: balance; }
+  .hero .actions { position: relative; z-index: 1; justify-content: center; gap: 20px; }
+  .button { border-radius: 40px; padding-inline: 22px; }
+  .hero .button { --action: #0067cf; --on-action: white; --action-hover: #005cbe; --action-press: #004c9f; font-weight: 500; }
+  .hero .secondary { background: transparent; border-color: transparent; color: #75baff; padding-inline: 4px; }
+  .hero .secondary::after { content: "›"; margin-left: 6px; }
+  .hero .button.secondary:hover:not(:active) { background: transparent; text-decoration: underline; }
+  .metric { font-weight: 650; letter-spacing: -.03em; }
+  .card { box-shadow: none; }
+  .closing .secondary { --ink: #74baff; --g-alt: transparent; }
+  .hero .button:hover, .closing .button:hover { --action-hover: #0056ad; }
+  .closing { --g-dark: #050507; --ink: white; --quiet: #bcbcc2; --accent: #75baff; color: white; --action: #0067cf; --on-action: white; }
+  @media (max-width: 720px) {
+    .hero::after { margin-inline: -42%; min-height: 290px; }
+    .hero h1 { font-size: clamp(2.25rem, 11.7vw, 4rem); }
+    .hero-fact { font-size: .94rem; max-width: 32ch; }
+    .nav-links { gap: 12px; font-size: .8rem; }
+    .brand { font-size: 1rem; }
+  }
+  @media (max-width: 365px) { .nav { width: 96%; gap: 4px; } .nav-links { gap: 5px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes unfold { from { transform: scale(1.16) translateY(6%); } }
+    .hero::after { animation: unfold 2.6s var(--ease-entrance) both; }
+    @supports (animation-timeline: scroll()) {
+      @keyframes recede { to { scale: 1.14; translate: 0 8%; } }
+      @keyframes compact { to { transform: translateY(-8px); } }
+      .hero::after { animation: unfold 2.6s var(--ease-entrance) both, recede linear both;
+        animation-timeline: auto, scroll(root); animation-range: normal, 0 85vh; }
+      header.shell { animation: compact linear both; animation-timeline: scroll(root); animation-range: 0 160px; }
+    }
+  }
+</style>
 </head>
 <body>
 <header class="shell">
@@ -330,12 +319,6 @@
 
 <main>
   <section class="hero" aria-labelledby="hero-heading">
-    <canvas class="pool-canvas" aria-hidden="true" hidden></canvas>
-    <nav class="pool-labels" aria-label="Pool navigation" hidden>
-      <a class="pool-label" href="#work"><span>See the work</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8 4l4 4-4 4"/></svg></a>
-      <a class="pool-label" href="#about"><span>About</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8 4l4 4-4 4"/></svg></a>
-      <a class="pool-label" href="#contact"><span>Contact</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8 4l4 4-4 4"/></svg></a>
-    </nav>
     <div class="shell">
       <div class="hero-panel">
         <h1 id="hero-heading">Muhammad Luqman Hakim</h1>
@@ -347,9 +330,6 @@
         </div>
       </div>
     </div>
-    <button class="pause-toggle" type="button" aria-label="Pause pool animation" aria-pressed="false" hidden>
-      <span class="pause-disc" aria-hidden="true"></span>
-    </button>
   </section>
 
   <section class="section shell" aria-labelledby="proof-heading">
@@ -374,7 +354,7 @@
   <section id="work" class="section shell" aria-labelledby="work-heading">
     <h2 id="work-heading">Selected work</h2>
     <div class="grid work-grid">
-      <div class="depth" style="grid-column: 1 / -1">
+      <div class="depth">
         <article class="card project-card lead">
           <div class="picture-slot mono"><img src="assets/litrev-app.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Literature Review RAG app: upload PDFs, continue from a saved matrix, connect Mendeley; sidebar explains the four steps"></div>
           <h3>Literature Review RAG</h3>
@@ -434,7 +414,7 @@
 
   <section class="section shell" aria-labelledby="more-heading">
     <h2 id="more-heading">More work</h2>
-    <ol class="rows" role="list">
+    <ol class="rows">
       <li><span><a href="https://downey112.github.io/retail-demand-rt/dashboard/" target="_blank" rel="noopener">Real-Time Retail Demand Forecasting</a></span><span class="category mono quiet">Streaming ML · 12,196 series</span><span class="mono quiet">Oct 2026</span></li>
       <li><span><a href="https://github.com/Downey112/malaysia-affordability-atlas" target="_blank" rel="noopener">Malaysia Affordability Atlas</a></span><span class="category mono quiet">Cost of living · 16 states</span><span class="mono quiet">Nov 2026</span></li>
       <li><span><a href="https://github.com/Downey112/fresh-grad-salary-model" target="_blank" rel="noopener">Graduate Salary &amp; Wage Floor Model</a></span><span class="category mono quiet">Econometrics · 109,414 grads</span><span class="mono quiet">Oct 2026</span></li>
@@ -522,681 +502,6 @@
     });
     document.documentElement.classList.add("js-motion");
   })();
-</script>
-
-<script type="module">
-  const hero = document.querySelector(".hero");
-  const canvas = document.querySelector(".pool-canvas");
-  const panel = document.querySelector(".hero-panel");
-  const labelLayer = document.querySelector(".pool-labels");
-  const pause = document.querySelector(".pause-toggle");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const dark = matchMedia("(prefers-color-scheme: dark)");
-
-  import("three").then(startPool).catch((error) => {
-    console.error(error);
-    canvas.hidden = true;
-    labelLayer.hidden = true;
-    pause.hidden = true;
-  });
-
-  function startPool(THREE) {
-    if (!("IntersectionObserver" in window) || !("ResizeObserver" in window)) return;
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.transmissionResolutionScale = .5;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, .1, 65);
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const environment = createEnvironment();
-    scene.environment = environment.texture;
-    const ambient = new THREE.HemisphereLight(0xf0fffa, 0x42675f, 2);
-    const key = new THREE.DirectionalLight(0xfff7e5, 2);
-    key.position.set(-4, 9, 3);
-    scene.add(ambient, key);
-
-    const poolWidth = 17;
-    const poolLength = 12;
-    const poolDepth = 1.65;
-    const tile = .34;
-    const rippleCount = 4;
-    const floatCount = 3;
-    const ripples = Array.from({ length: rippleCount }, () => new THREE.Vector4(0, 0, -10, 0));
-    const rippleUniform = { value: ripples };
-    const shadows = { value: Array.from({ length: floatCount }, () => new THREE.Vector3()) };
-    const time = { value: 0 };
-    const poolColor = { value: new THREE.Color() };
-    const grout = { value: new THREE.Color() };
-    const causticColor = { value: new THREE.Color() };
-    const waterTint = { value: new THREE.Color() };
-    const sheen = { value: new THREE.Color() };
-    const deckColor = { value: new THREE.Color() };
-    const daylight = { value: 1 };
-
-    const tileShader = `
-      uniform vec3 uPoolColor, uGrout, uCaustic;
-      uniform vec3 uFloatShadows[${floatCount}];
-
-      vec3 ceramic(vec2 meters) {
-        vec2 grid = meters / ${tile};
-        vec2 fraction = fract(grid);
-        vec2 edge = min(fraction, 1.0 - fraction);
-        vec2 aa = max(fwidth(grid) * .55, vec2(.001));
-        vec2 inside = smoothstep(vec2(.037) - aa, vec2(.037) + aa, edge);
-        vec2 cell = floor(grid);
-        float variation = .93 + .07 * fract(sin(dot(mod(cell, 47.0), vec2(17.13, 9.37))) * 91.71);
-        return mix(uGrout, uPoolColor * variation, inside.x * inside.y);
-      }
-
-      vec3 poolFloor(vec2 p) {
-        vec2 q = p * 2.5;
-        float a = sin(q.x + sin(q.y * 1.15 + uTime * .63) + uTime * .42);
-        float b = sin(q.y * 1.4 + sin(q.x * .76 - uTime * .48));
-        float c = sin(dot(q, vec2(.67, -.83)) - uTime * .34);
-        float field = abs(a + b + .45 * c);
-        float band = max(fwidth(field), .06);
-        float light = (1.0 - smoothstep(.035, .18 + band, field)) / (1.0 + 2.0 * band);
-        vec2 edge = vec2(${poolWidth.toFixed(1)}, ${poolLength.toFixed(1)}) * .5 - abs(p);
-        float wallShade = mix(.68, 1.0, smoothstep(0.0, .9, min(edge.x, edge.y)));
-        float objectShade = 1.0;
-        for (int i = 0; i < ${floatCount}; i++) {
-          vec3 shadow = uFloatShadows[i];
-          vec2 delta = (p - shadow.xy) / shadow.z;
-          objectShade *= 1.0 - .21 * (1.0 - smoothstep(0.0, 1.0, dot(delta, delta)));
-        }
-        return (ceramic(p) * .8 + uCaustic * light * .52) * wallShade * objectShade;
-      }
-    `;
-
-    const heightShader = `
-      uniform float uTime;
-      uniform vec4 uRipples[${rippleCount}];
-      float surfaceHeight(vec2 p) {
-        float h = .045 * sin(p.x * 1.7 + p.y * .75 + uTime * 1.1)
-                + .028 * sin(p.x * -.8 + p.y * 2.0 - uTime * .86);
-        for (int i = 0; i < ${rippleCount}; i++) {
-          vec4 r = uRipples[i];
-          float age = uTime - r.z;
-          if (r.w > 0.0 && age >= 0.0 && age < 3.2) {
-            float front = length(p - r.xy) - age * 2.2;
-            h += r.w * sin(9.0 * front) * exp(-abs(front) * 2.7)
-                 * (1.0 - smoothstep(0.0, 3.2, age));
-          }
-        }
-        return h;
-      }
-    `;
-
-    const worldVertex = `
-      varying vec2 vUv;
-      varying vec3 vWorld;
-      void main() {
-        vUv = uv;
-        vec4 world = modelMatrix * vec4(position, 1.0);
-        vWorld = world.xyz;
-        gl_Position = projectionMatrix * viewMatrix * world;
-      }
-    `;
-
-    function basinPanel(width, height, x, y, z, rotateX, rotateY, floor, shade) {
-      const material = new THREE.ShaderMaterial({
-        side: THREE.DoubleSide,
-        uniforms: {
-          uTime: time, uRipples: rippleUniform, uPoolColor: poolColor, uGrout: grout,
-          uCaustic: causticColor, uFloatShadows: shadows, uSheen: sheen,
-          uDaylight: daylight, uDepth: { value: poolDepth },
-          uSize: { value: new THREE.Vector2(width, height) }, uShade: { value: shade }
-        },
-        vertexShader: worldVertex,
-        fragmentShader: `
-          ${floor ? "uniform float uTime;" : heightShader}
-          ${tileShader}
-          uniform vec2 uSize;
-          uniform vec3 uSheen;
-          uniform float uShade, uDepth, uDaylight;
-          varying vec2 vUv;
-          varying vec3 vWorld;
-          void main() {
-            ${floor ? "vec3 color = poolFloor(vWorld.xz);" : `
-              float foot = mix(.65, 1.0, smoothstep(0.0, .65, vWorld.y + uDepth));
-              float distanceToWater = abs(vWorld.y - surfaceHeight(vWorld.xz) - .025);
-              float aa = max(.008, fwidth(vWorld.y));
-              float waterline = 1.0 - smoothstep(.025, .075 + aa, distanceToWater);
-              vec3 color = ceramic(vUv * uSize) * uShade * foot;
-              color += uSheen * waterline * mix(.16, .29, uDaylight);
-            `}
-            gl_FragColor = vec4(color, 1.0);
-            #include <colorspace_fragment>
-          }
-        `
-      });
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
-      mesh.position.set(x, y, z);
-      mesh.rotation.set(rotateX, rotateY, 0);
-      scene.add(mesh);
-    }
-
-    basinPanel(poolWidth, poolLength, 0, -poolDepth, 0, -Math.PI / 2, 0, true, 1);
-    const wallHeight = poolDepth + .32;
-    const wallY = .32 - wallHeight / 2;
-    basinPanel(poolWidth, wallHeight, 0, wallY, -poolLength / 2, 0, 0, false, .71);
-    basinPanel(poolWidth, wallHeight, 0, wallY, poolLength / 2, 0, Math.PI, false, .76);
-    basinPanel(poolLength, wallHeight, -poolWidth / 2, wallY, 0, 0, Math.PI / 2, false, .66);
-    basinPanel(poolLength, wallHeight, poolWidth / 2, wallY, 0, 0, -Math.PI / 2, false, .64);
-
-    const deckMaterial = new THREE.ShaderMaterial({
-      uniforms: {
-        uDeck: deckColor,
-        uBounds: { value: new THREE.Vector2(poolWidth / 2, poolLength / 2) }
-      },
-      vertexShader: worldVertex,
-      fragmentShader: `
-        uniform vec3 uDeck;
-        uniform vec2 uBounds;
-        varying vec3 vWorld;
-        void main() {
-          vec2 p = vWorld.xz;
-          vec2 grid = p / vec2(1.35, .9);
-          grid.x += .5 * mod(floor(grid.y), 2.0);
-          vec2 fraction = fract(grid);
-          vec2 edge = min(fraction, 1.0 - fraction);
-          vec2 aa = max(fwidth(p / vec2(1.35, .9)), vec2(.002));
-          vec2 face = smoothstep(vec2(.012), vec2(.012) + aa, edge);
-          vec2 cell = floor(grid);
-          float tone = fract(sin(dot(cell, vec2(23.7, 57.1))) * 73.31);
-          float grain = sin(dot(p, vec2(33.0, 21.0))) * sin(dot(p, vec2(-19.0, 27.0)));
-          grain *= 1.0 - smoothstep(.015, .06, max(fwidth(p.x), fwidth(p.y)));
-          if (all(lessThan(abs(p), uBounds))) discard;
-          vec3 color = uDeck * mix(.83, .95 + tone * .085 + grain * .019, face.x * face.y);
-          gl_FragColor = vec4(color, 1.0);
-          #include <colorspace_fragment>
-        }
-      `
-    });
-    const deck = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), deckMaterial);
-    deck.rotation.x = -Math.PI / 2;
-    deck.position.y = .19;
-    scene.add(deck);
-
-    const rim = new THREE.MeshStandardMaterial({ roughness: .82 });
-    const rimBand = new THREE.MeshStandardMaterial({ roughness: .9 });
-    function coping(width, length, x, z) {
-      const base = new THREE.Mesh(new THREE.BoxGeometry(width, .18, length), rimBand);
-      base.position.set(x, .24, z);
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(width - .035, .06, length - .035), rim);
-      cap.position.set(x, .36, z);
-      scene.add(base, cap);
-    }
-    coping(poolWidth + 1.44, .76, 0, -poolLength / 2 - .34);
-    coping(poolWidth + 1.44, .76, 0, poolLength / 2 + .34);
-    coping(.76, poolLength - .08, -poolWidth / 2 - .34, 0);
-    coping(.76, poolLength - .08, poolWidth / 2 + .34, 0);
-
-    const surface = new THREE.PlaneGeometry(poolWidth, poolLength, 170, 120);
-    surface.rotateX(-Math.PI / 2);
-    const water = new THREE.Mesh(surface, new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      uniforms: {
-        uTime: time, uRipples: rippleUniform, uPoolColor: poolColor, uGrout: grout,
-        uCaustic: causticColor, uFloatShadows: shadows, uWaterTint: waterTint, uSheen: sheen,
-        uDaylight: daylight, uBounds: { value: new THREE.Vector2(poolWidth / 2, poolLength / 2) },
-        uPoolDepth: { value: poolDepth }
-      },
-      vertexShader: `
-        ${heightShader}
-        varying vec3 vWorld;
-        void main() {
-          vec3 p = position;
-          p.y = surfaceHeight(p.xz);
-          vec4 world = modelMatrix * vec4(p, 1.0);
-          vWorld = world.xyz;
-          gl_Position = projectionMatrix * viewMatrix * world;
-        }
-      `,
-      fragmentShader: `
-        ${heightShader}
-        ${tileShader}
-        uniform vec3 uWaterTint, uSheen;
-        uniform vec2 uBounds;
-        uniform float uPoolDepth, uDaylight;
-        varying vec3 vWorld;
-        void main() {
-          vec3 view = normalize(cameraPosition - vWorld);
-          const float e = .03;
-          vec3 normal = normalize(vec3(
-            surfaceHeight(vWorld.xz - vec2(e, 0.0)) - surfaceHeight(vWorld.xz + vec2(e, 0.0)),
-            2.0 * e,
-            surfaceHeight(vWorld.xz - vec2(0.0, e)) - surfaceHeight(vWorld.xz + vec2(0.0, e))));
-          vec3 through = refract(-view, normal, .752);
-          vec2 bottom = vWorld.xz + through.xz * ((vWorld.y + uPoolDepth) / max(.3, -through.y));
-          vec2 margin = uBounds - abs(bottom);
-          float inBasin = smoothstep(.06, .65, min(margin.x, margin.y));
-          vec3 bed = poolFloor(clamp(bottom, -uBounds, uBounds));
-          float fresnel = .025 + .75 * pow(1.0 - clamp(dot(normal, view), 0.0, 1.0), 4.0);
-          vec3 softbox = normalize(vec3(-.47, .88, -.28));
-          float specular = pow(max(0.0, dot(reflect(-softbox, normal), view)), 36.0);
-          vec3 color = mix(bed, uWaterTint, .28 + fresnel * .4);
-          color = mix(uWaterTint, color, inBasin)
-                + uSheen * (specular * mix(.41, .51, uDaylight) + fresnel * .25);
-          gl_FragColor = vec4(color, mix(.28, .91, inBasin));
-          #include <colorspace_fragment>
-        }
-      `
-    }));
-    scene.add(water);
-
-    function floatObject(geometry, options, hash, lift, pitch, roll, labelHeight, shadowRadius) {
-      const material = new THREE.MeshPhysicalMaterial({
-        metalness: 0, transmission: .84, roughness: .18, thickness: .55,
-        clearcoat: .8, clearcoatRoughness: .15, ior: 1.46, ...options
-      });
-      const mesh = new THREE.Mesh(geometry, material);
-      scene.add(mesh);
-      return {
-        mesh, hash, lift, pitch, roll, labelHeight, shadowRadius,
-        label: labelLayer.querySelector(`a[href="${hash}"]`),
-        x: 0, z: 0, emphasis: 0, highlighted: false, labelWidth: 0, labelBoxHeight: 0
-      };
-    }
-
-    const floats = [
-      floatObject(new THREE.TorusGeometry(.82, .19, 20, 64),
-        { color: 0xecfffa, roughness: .07 }, "#work", .12, -1.4, .12, .75, 1.2),
-      floatObject(new THREE.CapsuleGeometry(.29, .9, 10, 24),
-        { color: 0xddf2e7, roughness: .34, transmission: .75 }, "#about", .18, 0, 1.15, .75, .83),
-      floatObject(new THREE.BoxGeometry(.67, .67, .67),
-        { color: 0xb9e8e2, roughness: .16 }, "#contact", .23, .17, -.24, .68, .68)
-    ];
-    const clickableMeshes = floats.map((item) => item.mesh);
-    const rayHits = [];
-
-    let frame = 0;
-    let previous = null;
-    let elapsed = 0;
-    let visible = false;
-    let paused = false;
-    let failed = false;
-    let ready = false;
-    let sizeDirty = true;
-    let cameraDirty = true;
-    let width = 1;
-    let height = 1;
-    let heroTop = 0;
-    let panelTop = 0;
-    let panelRight = 0;
-    let rippleIndex = 0;
-    let lastRipple = -Infinity;
-    let meshHover = null;
-    let labelHover = null;
-    let labelFocus = null;
-
-    const ray = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-    const hit = new THREE.Vector3();
-    const waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-    const placementPlane = waterPlane.clone();
-    const target = new THREE.Vector3();
-    const projected = new THREE.Vector3();
-
-    function createEnvironment() {
-      const studio = new THREE.Scene();
-      studio.background = new THREE.Color(0x557471);
-      function panel(w, h, color, intensity, x, y, z) {
-        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
-          new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide }));
-        mesh.position.set(x, y, z);
-        mesh.lookAt(0, 0, 0);
-        studio.add(mesh);
-      }
-      panel(7, 3, 0xffffff, 2.1, -3, 5, -3);
-      panel(2, 6, 0xc5eee3, 1.35, 5, 1, 3);
-      const map = pmrem.fromScene(studio, .05);
-      studio.children.forEach((mesh) => { mesh.geometry.dispose(); mesh.material.dispose(); });
-      pmrem.dispose();
-      return map;
-    }
-
-    function applyTheme() {
-      const night = dark.matches;
-      scene.background = new THREE.Color(night ? 0x102e35 : 0xa6cdca);
-      scene.environmentIntensity = night ? .57 : 1;
-      ambient.intensity = night ? .9 : 2;
-      key.intensity = night ? .8 : 2;
-      key.color.setHex(night ? 0x9ad9fc : 0xfff7e5);
-      daylight.value = night ? 0 : 1;
-      rim.color.setHex(night ? 0x324e50 : 0xd6e6df);
-      rimBand.color.setHex(night ? 0x243f43 : 0xb4c9c2);
-      deckColor.value.setHex(night ? 0x243d40 : 0xc3d0c7);
-      poolColor.value.setHex(night ? 0x50747a : 0xc3e1dc);
-      grout.value.setHex(night ? 0x243f45 : 0x93b5b0);
-      causticColor.value.setHex(night ? 0x7dbfd0 : 0xf6fff3);
-      waterTint.value.setHex(night ? 0x1d515d : 0x75b8b2);
-      sheen.value.setHex(night ? 0xabd9f1 : 0xf5fffa);
-    }
-
-    function measureLabels() {
-      for (const item of floats) {
-        item.labelWidth = item.label.offsetWidth;
-        item.labelBoxHeight = item.label.offsetHeight;
-      }
-    }
-
-    function measure() {
-      const rect = hero.getBoundingClientRect();
-      const panelRect = panel.getBoundingClientRect();
-      heroTop = rect.top + scrollY;
-      panelTop = panelRect.top - rect.top;
-      panelRight = panelRect.right - rect.left;
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
-      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      if (ready) measureLabels();
-      sizeDirty = false;
-      cameraDirty = true;
-    }
-
-    function placeFloats(phone) {
-      const useUpperWater = phone || width - panelRight < 300;
-      const rightStart = Math.max(panelRight + 86, width * .56);
-      const rightSpan = Math.max(0, width - 100 - rightStart);
-      const upperHeight = Math.min(panelTop, height * .55);
-      const slots = useUpperWater
-        ? [[width * .25, upperHeight * .43], [width * .74, upperHeight * .43], [width * .53, upperHeight * .78]]
-        : [[rightStart, height * .38], [rightStart + rightSpan * .57, height * .49],
-           [rightStart + rightSpan * .92, height * .66]];
-
-      floats.forEach((item, index) => {
-        const [x, y] = slots[index];
-        pointer.set(2 * x / width - 1, 1 - 2 * y / height);
-        ray.setFromCamera(pointer, camera);
-        placementPlane.constant = -item.lift;
-        if (!ray.ray.intersectPlane(placementPlane, hit)) return;
-        item.x = THREE.MathUtils.clamp(hit.x, 1.1 - poolWidth / 2, poolWidth / 2 - 1.1);
-        item.z = THREE.MathUtils.clamp(hit.z, 1.1 - poolLength / 2, poolLength / 2 - 1.1);
-      });
-    }
-
-    function poseCamera() {
-      const exit = reduced.matches ? 0 : THREE.MathUtils.clamp((scrollY - heroTop) / height, 0, 1);
-      const phone = width <= 720;
-      const distance = width / height > 1.8 ? 13.5 : 11.5;
-      camera.position.set(phone ? 2.6 : 4.1, distance + exit * .38, distance - exit * .64);
-      target.set(phone ? .55 : -.65, -.48 - exit * .16, phone ? .35 : -.45);
-      camera.lookAt(target);
-      camera.updateMatrixWorld();
-      placeFloats(phone);
-      cameraDirty = false;
-    }
-
-    function sampleWater(x, z) {
-      let lift = .045 * Math.sin(x * 1.7 + z * .75 + elapsed * 1.1)
-        + .028 * Math.sin(x * -.8 + z * 2 - elapsed * .86);
-      let pushX = 0;
-      let pushZ = 0;
-      for (const ripple of ripples) {
-        const age = elapsed - ripple.z;
-        if (!ripple.w || age < 0 || age >= 3.2) continue;
-        const dx = x - ripple.x;
-        const dz = z - ripple.y;
-        const distance = Math.hypot(dx, dz);
-        const front = distance - age * 2.2;
-        const envelope = ripple.w * Math.exp(-Math.abs(front) * 2.7)
-          * (1 - THREE.MathUtils.smoothstep(age, 0, 3.2));
-        lift += Math.sin(9 * front) * envelope;
-        const push = 1.3 * Math.cos(9 * front) * envelope / Math.max(.15, distance);
-        pushX += dx * push;
-        pushZ += dz * push;
-      }
-      return { lift, pushX, pushZ };
-    }
-
-    function positionLabels() {
-      const inset = 8;
-      const desktopWater = width > 720 && width - panelRight >= 300;
-      for (const item of floats) {
-        projected.copy(item.mesh.position);
-        projected.y += item.labelHeight * item.mesh.scale.y;
-        projected.project(camera);
-        const left = desktopWater ? panelRight + inset : inset;
-        const bottom = desktopWater ? height - inset : Math.min(height - inset, panelTop - inset);
-        const x = THREE.MathUtils.clamp((projected.x + 1) * width / 2 - item.labelWidth / 2,
-          left, Math.max(left, width - item.labelWidth - inset));
-        const y = THREE.MathUtils.clamp((1 - projected.y) * height / 2 - item.labelBoxHeight - 3,
-          inset, Math.max(inset, bottom - item.labelBoxHeight));
-        item.label.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-      }
-    }
-
-    function draw(step) {
-      if (sizeDirty) measure();
-      if (cameraDirty) poseCamera();
-      time.value = elapsed;
-      const motion = !reduced.matches;
-      const approach = motion && !paused ? 1 - Math.exp(-14 * step) : 1;
-
-      floats.forEach((item, index) => {
-        const { mesh, x, z, lift, pitch, roll } = item;
-        const phase = elapsed * (.68 + index * .09) + index * 1.4;
-        const waterline = sampleWater(x, z);
-        item.emphasis = THREE.MathUtils.lerp(item.emphasis, Number(item.highlighted), approach);
-        const driftX = motion && !paused ? waterline.pushX : 0;
-        const driftZ = motion && !paused ? waterline.pushZ : 0;
-        mesh.position.set(x + driftX, lift + waterline.lift + .055 * Math.sin(phase) + .18 * item.emphasis, z + driftZ);
-        mesh.rotation.set(pitch + .058 * Math.sin(phase), .35 * index + elapsed * .19, roll + .06 * Math.cos(phase));
-        mesh.scale.setScalar(1 + .08 * item.emphasis);
-        shadows.value[index].set(mesh.position.x, mesh.position.z, item.shadowRadius * mesh.scale.x);
-      });
-
-      renderer.render(scene, camera);
-      if (failed) return;
-      if (!ready) {
-        ready = true;
-        canvas.hidden = false;
-        labelLayer.hidden = false;
-        measureLabels();
-        syncControl();
-      }
-      positionLabels();
-    }
-
-    function syncControl() {
-      pause.hidden = failed || !ready || reduced.matches;
-      pause.setAttribute("aria-pressed", String(paused));
-      pause.setAttribute("aria-label", paused ? "Play pool animation" : "Pause pool animation");
-    }
-
-    function running() {
-      return visible && !document.hidden && !paused && !reduced.matches && !failed;
-    }
-
-    function stop() {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      previous = null;
-    }
-
-    function fail() {
-      failed = true;
-      stop();
-      hero.classList.remove("is-over-float");
-      canvas.hidden = true;
-      labelLayer.hidden = true;
-      syncControl();
-    }
-
-    function renderSafely(step = 0) {
-      try { draw(step); } catch (error) { console.error(error); fail(); }
-    }
-
-    function tick(now) {
-      frame = 0;
-      if (!running()) return;
-      const step = previous === null ? 0 : Math.min((now - previous) / 1000, .05);
-      elapsed += step;
-      previous = now;
-      renderSafely(step);
-      if (running() && !frame) frame = requestAnimationFrame(tick);
-    }
-
-    function reconcile(refreshStill = false) {
-      if (running()) {
-        if (!frame) frame = requestAnimationFrame(tick);
-        return;
-      }
-      stop();
-      if (refreshStill && visible && !failed && !document.hidden) renderSafely();
-    }
-
-    function syncHighlights() {
-      hero.classList.toggle("is-over-float", Boolean(meshHover));
-      let changed = false;
-      for (const item of floats) {
-        const highlighted = item === meshHover || item === labelHover || item === labelFocus;
-        if (item.highlighted === highlighted) continue;
-        item.highlighted = highlighted;
-        item.label.classList.toggle("is-highlighted", highlighted);
-        changed = true;
-      }
-      if (changed) reconcile(true);
-    }
-
-    function aimRay(event) {
-      const rect = hero.getBoundingClientRect();
-      pointer.set(2 * (event.clientX - rect.left) / rect.width - 1, 1 - 2 * (event.clientY - rect.top) / rect.height);
-      ray.setFromCamera(pointer, camera);
-    }
-
-    function pickFloat() {
-      rayHits.length = 0;
-      ray.intersectObjects(clickableMeshes, false, rayHits);
-      return rayHits.length ? floats.find((item) => item.mesh === rayHits[0].object) : null;
-    }
-
-    function addRipple(x, z, strength) {
-      if (!ready || failed || (!running() && strength < .1)) return;
-      if (strength < .1 && elapsed - lastRipple < .19) return;
-      if (Math.abs(x) >= poolWidth / 2 || Math.abs(z) >= poolLength / 2) return;
-      const ripple = ripples[rippleIndex];
-      if (!running()) {
-        // Show a single still of the ripple without restarting the animation.
-        const previousRipple = ripple.clone();
-        ripple.set(x, z, elapsed, strength);
-        reconcile(true);
-        ripple.copy(previousRipple);
-        return;
-      }
-      ripple.set(x, z, elapsed, strength);
-      rippleIndex = (rippleIndex + 1) % rippleCount;
-      lastRipple = elapsed;
-    }
-
-    function rippleAtPointer(strength) {
-      if (ray.ray.intersectPlane(waterPlane, hit)) addRipple(hit.x, hit.z, strength);
-    }
-
-    function navigate(item) {
-      const section = document.getElementById(item.hash.slice(1));
-      if (!section) return;
-      addRipple(item.mesh.position.x, item.mesh.position.z, .15);
-      if (location.hash !== item.hash) history.pushState(history.state, "", item.hash);
-      const heading = document.getElementById(section.getAttribute("aria-labelledby"));
-      if (heading) {
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-      }
-      section.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" });
-    }
-
-    renderer.debug.onShaderError = fail;
-    canvas.addEventListener("webglcontextlost", fail);
-    pause.addEventListener("click", () => {
-      paused = !paused;
-      syncControl();
-      reconcile();
-    });
-
-    for (const item of floats) {
-      item.label.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "touch") return;
-        meshHover = null;
-        labelHover = item;
-        syncHighlights();
-      });
-      item.label.addEventListener("pointerleave", () => {
-        if (labelHover === item) labelHover = null;
-        syncHighlights();
-      });
-      item.label.addEventListener("focus", () => {
-        labelFocus = item;
-        syncHighlights();
-      });
-      item.label.addEventListener("blur", () => {
-        if (labelFocus === item) labelFocus = null;
-        syncHighlights();
-      });
-      item.label.addEventListener("click", (event) => {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        navigate(item);
-      });
-    }
-
-    hero.addEventListener("pointermove", (event) => {
-      if (!ready || failed || event.pointerType === "touch") return;
-      if (event.target.closest(".hero-panel, .pause-toggle, .pool-label")) {
-        meshHover = null;
-      } else {
-        aimRay(event);
-        meshHover = pickFloat();
-        if (!meshHover) rippleAtPointer(.065);
-      }
-      syncHighlights();
-    }, { passive: true });
-    hero.addEventListener("pointerleave", () => {
-      meshHover = null;
-      labelHover = null;
-      syncHighlights();
-    });
-    hero.addEventListener("click", (event) => {
-      if (!ready || failed || event.defaultPrevented || event.button !== 0
-        || event.target.closest(".hero-panel, .pause-toggle, .pool-label")) return;
-      aimRay(event);
-      const item = pickFloat();
-      if (item) navigate(item);
-      else rippleAtPointer(.15);
-    });
-
-    addEventListener("scroll", () => { cameraDirty = true; }, { passive: true });
-    const resize = () => { sizeDirty = true; reconcile(true); };
-    addEventListener("resize", resize, { passive: true });
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(hero);
-    resizeObserver.observe(panel);
-    document.fonts?.ready.then(resize);
-    document.addEventListener("visibilitychange", () => reconcile(true));
-    dark.addEventListener("change", () => { applyTheme(); reconcile(true); });
-    reduced.addEventListener("change", () => {
-      if (reduced.matches) {
-        elapsed = 0;
-        lastRipple = -Infinity;
-        ripples.forEach((ripple) => { ripple.w = 0; });
-      }
-      cameraDirty = true;
-      syncControl();
-      reconcile(true);
-    });
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio > 0;
-      reconcile(true);
-    }).observe(hero);
-    applyTheme();
-  }
 </script>
 </body>
 </html>

@@ -1,29 +1,22 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#a6cdca" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#102e35" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#050507" media="(prefers-color-scheme: dark)">
   <meta name="description" content="All 34 public projects by Muhammad Luqman Hakim bin Syahrulnizam — AI engineering, statistics, data systems and live applications.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230064c8'/%3E%3Ctext x='18' y='47' font-family='Georgia' font-size='42' fill='%23f5f5f7'%3EL%3C/text%3E%3C/svg%3E">
   <title>All Work — Muhammad Luqman Hakim</title>
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('luqman-reduced-motion')==='true'||(localStorage.getItem('luqman-reduced-motion')===null&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('is-reduced')}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="portfolio.css?v=3">
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script><script src="portfolio.js?v=1" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=4">
+  <script src="portfolio.js?v=1" defer></script>
 </head>
 <body>
-<div class="hero pool-layer" aria-hidden="true">
-  <canvas class="pool-canvas" hidden></canvas>
-  <div class="hero-panel"></div>
-  <nav class="pool-labels" hidden><a class="pool-label" href="#work" tabindex="-1"><span></span></a><a class="pool-label" href="#about" tabindex="-1"><span></span></a><a class="pool-label" href="#contact" tabindex="-1"><span></span></a></nav>
-</div>
-<button class="pause-toggle" type="button" aria-label="Pause pool animation" aria-pressed="false" hidden><span class="pause-disc" aria-hidden="true"></span></button>
 <a class="skip-link" href="#project-list">Skip to projects</a><div class="progress" aria-hidden="true"><span></span></div>
 <header class="site-head"><a class="wordmark" href="index.html">Luqman Hakim</a><nav aria-label="Portfolio"><a href="index.html">Overview</a><a href="#project-list" aria-current="page">All work</a><a href="mailto:luqmansyahrulnizam@gmail.com">Contact</a><button id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button></nav></header>
 <main>
 <section class="project-index" aria-labelledby="all-work-title">
   <h1 class="index-title" id="all-work-title">All <span>34</span> projects</h1>
-  <div class="filters" role="group" aria-label="Project category"><button class="is-active" data-filter="all" aria-pressed="true">All <span>34</span></button><button data-filter="ai" aria-pressed="false">AI & agents</button><button data-filter="econometrics" aria-pressed="false">Analytics</button><button data-filter="pipelines" aria-pressed="false">Data systems</button><button data-filter="apps" aria-pressed="false">Live apps</button></div>
+  <div class="filters" role="group" aria-label="Project category"><button type="button" class="is-active" data-filter="all" aria-pressed="true">All <span>34</span></button><button type="button" data-filter="ai" aria-pressed="false">AI &amp; agents</button><button type="button" data-filter="econometrics" aria-pressed="false">Analytics</button><button type="button" data-filter="pipelines" aria-pressed="false">Data systems</button><button type="button" data-filter="apps" aria-pressed="false">Live apps</button></div>
   <label class="search"><span>Search projects</span><input id="project-search" type="search" placeholder="Try RAG, Power BI, forecasting…" autocomplete="off"></label>
   <p class="result-count" aria-live="polite"><span id="visible-count">34</span> projects shown</p>
 </section>
@@ -313,7 +306,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>SpaceX Falcon 9 Landing Prediction</h2>
         <p class="project-summary">Predicts whether a SpaceX Falcon 9 booster will land, using 90 past launches. The models were right on 83.3% of test launches.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>Python</li><li>SQL</li><li>Folium</li><li>Plotly Dash</li><li>scikit-learn</li></ul>
       </div>
       <div class="project-side">
@@ -326,7 +319,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>Program Risk MY</h2>
         <p class="project-summary">Ranks fields of study by how risky they are for Malaysian graduates, using national survey data from 2020 to 2025, and forecasts ahead.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>Python</li><li>Streamlit</li><li>Forecasting</li></ul>
       </div>
       <div class="project-side">
@@ -339,7 +332,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>PriceCatcher Retail Pricing</h2>
         <p class="project-summary">Looks at how grocery prices differ between shops and types of store, using more than 20 million government price records.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>DuckDB</li><li>Fixed-effects OLS</li><li>Power BI (34 measures)</li></ul>
       </div>
       <div class="project-side">
@@ -352,7 +345,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>EV Conformal</h2>
         <p class="project-summary">Stress-tests a published way of putting uncertainty ranges on electric-vehicle charging forecasts.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>Python</li><li>Conformal Prediction</li><li>Hierarchical Forecasting</li></ul>
       </div>
       <div class="project-side">
@@ -365,7 +358,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>Audit Fraud Detection</h2>
         <p class="project-summary">Looks for suspicious patterns in more than a million transactions, where fraud is rare.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>SMOTE</li><li>Logistic Regression</li><li>Neural Networks</li></ul>
       </div>
       <div class="project-side">
@@ -378,7 +371,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>ESG Multi-Agent Auditor</h2>
         <p class="project-summary">A design where several AI helpers work together to audit companies&#x27; reported greenhouse gas emissions.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>Multi-Agent AI</li><li>Gemini Enterprise Agent Platform</li></ul>
       </div>
       <div class="project-side">
@@ -391,7 +384,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>Belanjawan 2027 Wage Cost Model</h2>
         <p class="project-summary">A spreadsheet showing what the new wage levels mean for employer costs and workers&#x27; take-home pay.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>Excel</li><li>Payroll Modelling</li></ul>
       </div>
       <div class="project-side">
@@ -404,7 +397,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>Malaysia Inclusive Economy Blueprint</h2>
         <p class="project-summary">An interactive site for trying out fairer tax and spending ideas, step-by-step living wages, and safety nets for low-cost public housing residents.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>Interactive SPA</li><li>Data Visualisation</li></ul>
       </div>
       <div class="project-side">
@@ -417,7 +410,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>Perasaan Malaysia</h2>
         <p class="project-summary">Every day it automatically saves Malaysia&#x27;s official 7-day weather forecast into an online spreadsheet.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>GitHub Actions</li><li>data.gov.my API</li><li>Google Sheets</li></ul>
       </div>
       <div class="project-side">
@@ -430,7 +423,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>Antigravity GitHub Ecosystem</h2>
         <p class="project-summary">An automated helper that keeps my code projects healthy: checking outdated software, sorting issues and reviewing my portfolio.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>GitHub Actions</li><li>Automation</li></ul>
       </div>
       <div class="project-side">
@@ -443,7 +436,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>free-worker</h2>
         <p class="project-summary">Sends each task to a free AI service that still has usage left, and switches automatically when one runs out.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>Python</li><li>MCP</li><li>Claude Code</li></ul>
       </div>
       <div class="project-side">
@@ -456,7 +449,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>threads-mcp</h2>
         <p class="project-summary">Lets my AI assistant search and read Threads (Meta&#x27;s social app) for topic research, with results saved as a spreadsheet.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>Python</li><li>MCP</li><li>Threads API</li></ul>
       </div>
       <div class="project-side">
@@ -469,7 +462,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>GAIA Agent (Hugging Face Agents Course)</h2>
         <p class="project-summary">An AI assistant that searches the web, reads files and understands images, audio and videos to answer questions. Scored 85% (17 of 20) on a test.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>smolagents</li><li>Gemini API</li><li>GAIA 85%</li></ul>
       </div>
       <div class="project-side">
@@ -482,7 +475,7 @@
         <p class="project-meta">PUBLIC PROJECT</p>
         <h2>The Residual</h2>
         <p class="project-summary">A blog digging into Malaysian open data to find what the headlines leave out.</p>
-        
+
         <ul class="project-tech" aria-label="Technologies"><li>Vercel</li><li>Data Writing</li></ul>
       </div>
       <div class="project-side">
@@ -491,5 +484,5 @@
       </div>
     </article></section>
 </main>
-<script type="module" src="assets/pool.js?v=1"></script>
+
 </body></html>

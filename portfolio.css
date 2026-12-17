@@ -1,26 +1,24 @@
-/* All projects: the whole page is the pool. Cards float over a fixed 3D pool (assets/pool.js). */
 :root {
   color-scheme: light;
-  --g-main: #f3f4ed;
-  --g-alt: #fafaf5;
-  --g-dark: #deebe4;
-  --pool-ground: #a6cdca;
-  --ink: #152722;
-  --quiet: #38544b;
-  --accent: #155846;
-  --rule: #c3cec5;
-  --slot: #e1ebe3;
-  --slot-face: #d7e4dc;
-  --action: #17483a;
-  --action-hover: #133f33;
-  --action-press: #0e3228;
+  --g-main: #f5f5f7;
+  --g-alt: #ffffff;
+  --g-dark: #e8e8ed;
+  --ink: #1d1d1f;
+  --quiet: #515157;
+  --accent: #0064c8;
+  --rule: #d2d2d7;
+  --slot: #e8e8ed;
+  --slot-face: #eeeef2;
+  --action: #0064c8;
+  --action-hover: #0056ad;
+  --action-press: #004389;
   --on-action: #fff;
-  --focus: #175b48;
+  --focus: #0071e3;
   --shadow: 0 1px 2px rgb(12 29 23 / .09), 0 5px 12px -7px rgb(12 29 23 / .19);
   --shadow-lift: 0 3px 5px -2px rgb(12 29 23 / .13), 0 14px 24px -12px rgb(12 29 23 / .25);
-  --display: "Instrument Serif", Georgia, serif;
-  --text: "Instrument Sans", sans-serif;
-  --mono: "DM Mono", monospace;
+  --display: var(--text);
+  --text: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: var(--text);
   --ease-ui: cubic-bezier(.2, .8, .2, 1);
   --ease-entrance: cubic-bezier(.22, 1, .36, 1);
   --dur-hover-in: 150ms;
@@ -28,28 +26,27 @@
   --dur-entrance: 650ms;
   --gutter: clamp(16px, 4vw, 64px);
   --content-width: 64rem;
-  --radius: 14px;
+  --radius: 24px;
   --glass: color-mix(in srgb, var(--g-alt) 86%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --g-main: #111f1d;
-    --g-alt: #192c28;
-    --g-dark: #213a33;
-    --pool-ground: #102e35;
-    --ink: #f0f5ed;
-    --quiet: #b6cbc1;
-    --accent: #a4e0cc;
-    --rule: #3d564e;
-    --slot: #263d36;
-    --slot-face: #2d4941;
-    --action: #bae3d3;
-    --action-hover: #c4e7da;
-    --action-press: #d4eee4;
-    --on-action: #102820;
-    --focus: #a4e0cc;
+    --g-main: #000000;
+    --g-alt: #171719;
+    --g-dark: #111113;
+    --ink: #f5f5f7;
+    --quiet: #bcbcc2;
+    --accent: #74baff;
+    --rule: #434347;
+    --slot: #242428;
+    --slot-face: #29292d;
+    --action: #88c5ff;
+    --action-hover: #a6d4ff;
+    --action-press: #dceeff;
+    --on-action: #050507;
+    --focus: #74baff;
     --shadow: 0 1px 2px rgb(0 0 0 / .25), 0 5px 12px -7px rgb(0 0 0 / .42);
     --shadow-lift: 0 3px 5px -2px rgb(0 0 0 / .34), 0 14px 24px -12px rgb(0 0 0 / .55);
   }
@@ -60,7 +57,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   overflow-x: clip;
-  background: var(--pool-ground);
+  background: var(--g-main);
   color: var(--ink);
   font: 1rem/1.55 var(--text);
 }
@@ -70,57 +67,10 @@ a { color: inherit; }
 button, input { font: inherit; }
 button { color: inherit; }
 h1, h2, p, ul { margin: 0; }
-h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; overflow-wrap: anywhere; }
+h1, h2 { font-family: var(--display); font-weight: 650; text-wrap: balance; overflow-wrap: anywhere; }
 p { max-inline-size: 70ch; overflow-wrap: anywhere; }
 ul { padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-
-/* The pool: fixed behind everything. Without WebGL/JS the tiled water gradient shows instead. */
-.hero.pool-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: var(--pool-ground);
-  background-image:
-    radial-gradient(ellipse at 76% 28%, rgb(255 255 255 / .24), transparent 48%),
-    radial-gradient(ellipse at 18% 84%, rgb(255 255 255 / .14), transparent 42%),
-    linear-gradient(90deg, rgb(255 255 255 / .12) 1px, transparent 1px),
-    linear-gradient(rgb(255 255 255 / .12) 1px, transparent 1px);
-  background-size: auto, auto, 40px 40px, 40px 40px;
-}
-.pool-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.pool-layer .hero-panel { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
-.pool-labels { display: none !important; }
-.pause-toggle {
-  position: fixed;
-  z-index: 70;
-  right: 16px;
-  bottom: 16px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--action);
-  color: var(--on-action);
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  pointer-events: auto;
-}
-.pause-disc { position: relative; width: 12px; height: 12px; }
-.pause-disc::before, .pause-disc::after {
-  content: ""; position: absolute; top: 0; width: 4px; height: 12px; border-radius: 1px; background: currentColor;
-}
-.pause-disc::before { left: 1px; }
-.pause-disc::after { right: 1px; }
-.pause-toggle[aria-pressed="true"] .pause-disc::before {
-  left: 2px; width: 0; height: 0; border-radius: 0; background: none;
-  border-block: 6px solid transparent; border-inline-start: 10px solid currentColor;
-}
-.pause-toggle[aria-pressed="true"] .pause-disc::after { display: none; }
 
 .skip-link, .progress, .site-head, main { position: relative; z-index: 1; }
 
@@ -191,7 +141,7 @@ ul { padding: 0; list-style: none; }
 }
 #motion-toggle:hover { border-color: var(--accent); }
 
-/* Filter bar floats on the water too */
+/* Archive controls */
 .project-index {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(14rem, .5fr);
@@ -228,9 +178,9 @@ ul { padding: 0; list-style: none; }
   background: var(--action);
   color: var(--on-action);
 }
-.filters button span { margin-inline-start: 4px; font: .75em var(--mono); font-variant-numeric: tabular-nums; }
+.filters button span { margin-inline-start: 4px; font: .8125rem var(--mono); font-variant-numeric: tabular-nums; }
 .search { display: grid; gap: 5px; }
-.search > span { color: var(--quiet); font: .72rem/1.4 var(--mono); text-transform: uppercase; }
+.search > span { color: var(--quiet); font: .8125rem/1.4 var(--mono); text-transform: uppercase; }
 .search input {
   width: 100%;
   min-height: 44px;
@@ -273,7 +223,7 @@ ul { padding: 0; list-style: none; }
   font-variant-numeric: tabular-nums;
 }
 .project-main { min-width: 0; }
-.project-meta { color: var(--quiet); font: .72rem/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.project-meta { color: var(--quiet); font: .8125rem/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
 .project-main h2 {
   max-width: 24ch;
   margin-block: 10px 12px;
@@ -290,7 +240,7 @@ ul { padding: 0; list-style: none; }
   border-radius: 999px;
   background: var(--slot);
   color: var(--ink);
-  font: .7rem/1.4 var(--mono);
+  font: .8125rem/1.4 var(--mono);
   overflow-wrap: anywhere;
 }
 .project-side { display: grid; align-content: start; justify-items: start; gap: 8px; min-width: 0; padding-top: 2px; }
@@ -352,7 +302,7 @@ html.is-reduced .project-row { opacity: 1 !important; transform: none !important
 }
 @media (max-width: 720px) {
   .project-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: clamp(18px, 5vw, 28px); }
-  .project-number { padding-top: 0; font-size: .72rem; }
+  .project-number { padding-top: 0; font-size: .8125rem; }
   .project-main h2 { font-size: clamp(1.9rem, 8.5vw, 3rem); }
   .project-side { grid-column: 1; margin-block-start: 6px; }
   .project-tech li:nth-child(n + 5) { display: none; }
@@ -365,7 +315,24 @@ html.is-reduced .project-row { opacity: 1 !important; transform: none !important
   .filters button { flex: 1 1 7rem; }
 }
 @media print {
-  .pool-layer, .site-head, .progress, .project-index, .pause-toggle, .skip-link { display: none !important; }
+  .site-head, .progress, .project-index, .skip-link { display: none !important; }
   body { background: #fff; color: #000; }
   .project-row { break-inside: avoid; box-shadow: none; backdrop-filter: none; opacity: 1 !important; transform: none !important; }
+}
+.site-head { padding-inline: max(var(--gutter), (100% - 68rem)/2); box-shadow: none; }
+.site-head nav { font-size: .875rem; }
+.site-head nav a { color: var(--ink); }
+.wordmark { font-size: 1.2rem; font-weight: 650; letter-spacing: -.03em; }
+.project-index, .project-row { backdrop-filter: none; box-shadow: none; }
+.project-index { padding: 0; background: transparent; gap: 22px; }
+.index-title { margin-bottom: 16px; line-height: 1.08; }
+.project-row { background: var(--g-alt); }
+.project-main h2 { line-height: 1.1; }
+.project-main p { line-height: 1.55; }
+#project-list { scroll-margin-top: 120px; }
+@media (max-width: 720px) {
+  .site-head { flex-wrap: wrap; gap: 0 12px; }
+  .site-head nav { gap: 0 10px; font-size: .8rem; }
+  .project-index { gap: 12px; }
+  .filters button { flex: none; font-size: .875rem; }
 }
