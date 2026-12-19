@@ -265,7 +265,7 @@
     display: grid; grid-template-rows: auto 1fr; text-align: center; overflow: hidden;
     min-height: calc(100svh - 68px); padding-top: clamp(36px, 7svh, 100px);
   }
-  .hero::after {
+  .wave::after {
     content: ""; grid-row: 2; min-height: clamp(280px, 32vw, 580px);
     background: url("assets/wave.webp") center / 100% 100% no-repeat;
     margin: 32px -5% 0;
@@ -285,7 +285,7 @@
   .hero .button:hover, .closing .button:hover { --action-hover: #0056ad; }
   .closing { --g-dark: #050507; --ink: white; --quiet: #bcbcc2; --accent: #75baff; color: white; --action: #0067cf; --on-action: white; }
   @media (max-width: 720px) {
-    .hero::after { margin-inline: -42%; min-height: 290px; }
+    .wave::after { margin-inline: -42%; min-height: 290px; }
     .hero h1 { font-size: clamp(2.25rem, 11.7vw, 4rem); }
     .hero-fact { font-size: .94rem; max-width: 32ch; }
     .nav-links { gap: 12px; font-size: .8rem; }
@@ -294,15 +294,58 @@
   @media (max-width: 365px) { .nav { width: 96%; gap: 4px; } .nav-links { gap: 5px; } }
   @media (prefers-reduced-motion: no-preference) {
     @keyframes unfold { from { transform: scale(1.16) translateY(6%); } }
-    .hero::after { animation: unfold 2.6s var(--ease-entrance) both; }
+    .wave::after { animation: unfold 2.6s var(--ease-entrance) both; }
     @supports (animation-timeline: scroll()) {
       @keyframes recede { to { scale: 1.14; translate: 0 8%; } }
       @keyframes compact { to { transform: translateY(-8px); } }
-      .hero::after { animation: unfold 2.6s var(--ease-entrance) both, recede linear both;
+      .wave::after { animation: unfold 2.6s var(--ease-entrance) both, recede linear both;
         animation-timeline: auto, scroll(root); animation-range: normal, 0 85vh; }
       header.shell { animation: compact linear both; animation-timeline: scroll(root); animation-range: 0 160px; }
     }
   }
+
+  /* The wave owns pointer travel; its surface keeps the scroll and entry transforms. */
+  .wave { display: grid; grid-row: 2; pointer-events: none; }
+  .wave::after { grid-row: 1; }
+  .hero { padding-inline: 12px; padding-bottom: 12px; }
+  .closing { padding: clamp(64px, 10vw, 140px) 16px; }
+  .work-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin-bottom: 28px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 4px; }
+  .filters button {
+    min-height: 44px; min-width: 44px; padding: 8px 15px; border-radius: 32px;
+    font: 550 .94rem/1.25 var(--text); cursor: pointer;
+    border: 1px solid var(--rule); color: var(--ink); background: var(--g-alt);
+  }
+  .filters button[aria-pressed=true] { background: var(--ink); color: var(--g-main); }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .work-tools output { font-size: .94rem; color: var(--quiet); }
+  #work.filtered { padding-bottom: 0; }
+  #work.filtered + .section { border: 0; padding-top: 0; }
+  .wave, .work-tools { min-width: 0; }
+  @media (max-width: 460px) {
+    .filters button { padding-inline: 10px; font-size: .875rem; }
+    .work-tools { gap: 10px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .filters button { transition: transform 160ms var(--ease-ui); }
+    .filters button:active { transform: scale(.96); }
+    .project-card { transition: translate 180ms var(--ease-ui), box-shadow 180ms var(--ease-ui); }
+    .project-card:focus-within { translate: 0 -3px; box-shadow: var(--shadow-lift); }
+    @media (hover:hover) and (pointer:fine) {
+      .project-card:hover { translate: 0 -3px; box-shadow: var(--shadow-lift); }
+    }
+    @supports (animation-timeline: scroll()) {
+      @keyframes read-page { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      body::before {
+        content: ''; position: fixed; z-index: 20; inset: 0 0 auto; height: 2px;
+        pointer-events: none; background: #75baff; transform-origin: left;
+        animation: read-page linear both; animation-timeline: scroll(root);
+      }
+    }
+  }
+  @media (pointer:coarse), (prefers-reduced-motion: reduce) { .wave::after { animation: none; } }
+  .viz-bars b { transform-origin: left; }
 </style>
 </head>
 <body>
@@ -330,6 +373,7 @@
         </div>
       </div>
     </div>
+    <div class="wave" aria-hidden="true"></div>
   </section>
 
   <section class="section shell" aria-labelledby="proof-heading">
@@ -353,8 +397,17 @@
 
   <section id="work" class="section shell" aria-labelledby="work-heading">
     <h2 id="work-heading">Selected work</h2>
+    <div class="work-tools" hidden>
+      <div class="filters" role="group" aria-label="Filter selected and more work">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="ai" aria-pressed="false">RAG &amp; agents</button>
+        <button type="button" data-filter="ml" aria-pressed="false">ML</button>
+        <button type="button" data-filter="data" aria-pressed="false">Data</button>
+      </div>
+      <output aria-live="polite" aria-atomic="true"></output>
+    </div>
     <div class="grid work-grid">
-      <div class="depth">
+      <div class="depth" data-topic="ai">
         <article class="card project-card lead">
           <div class="picture-slot mono"><img src="assets/litrev-app.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Literature Review RAG app: upload PDFs, continue from a saved matrix, connect Mendeley; sidebar explains the four steps"></div>
           <h3>Literature Review RAG</h3>
@@ -365,7 +418,7 @@
           <div class="project-links"><a class="link" href="https://luqman-literature-review-rag.streamlit.app/" target="_blank" rel="noopener">Live app</a><a class="link" href="https://github.com/Downey112/literature-review-rag" target="_blank" rel="noopener">GitHub</a></div>
         </article>
       </div>
-      <div class="depth">
+      <div class="depth" data-topic="ai">
         <article class="card project-card">
           <div class="picture-slot mono" role="img" aria-label="11 filings: 8 correct, 2 sent for review, 1 unreadable scan caught">
             <div class="viz viz-cells" style="--cols:11" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="review"></i><i class="review"></i><i class="miss"></i></div>
@@ -379,7 +432,7 @@
           <div class="project-links"><a class="link" href="https://github.com/Downey112/bursa-filing-agent" target="_blank" rel="noopener">GitHub</a></div>
         </article>
       </div>
-      <div class="depth">
+      <div class="depth" data-topic="ai">
         <article class="card project-card">
           <div class="picture-slot mono" role="img" aria-label="Recall at 5 rose from 0.79 to 0.971">
             <div class="viz viz-bars" aria-hidden="true">
@@ -395,7 +448,7 @@
           <div class="project-links"><a class="link" href="https://belanjawan-bot-ut48esxousutb5xbp8ehqz.streamlit.app/" target="_blank" rel="noopener">Live app</a><a class="link" href="https://github.com/Downey112/belanjawan-bot" target="_blank" rel="noopener">GitHub</a></div>
         </article>
       </div>
-      <div class="depth">
+      <div class="depth" data-topic="ai">
         <article class="card project-card">
           <div class="picture-slot mono" role="img" aria-label="30 questions: 20 answered in the top five, 7 newly found, up from 13">
             <div class="viz viz-cells" style="--cols:10" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -415,12 +468,12 @@
   <section class="section shell" aria-labelledby="more-heading">
     <h2 id="more-heading">More work</h2>
     <ol class="rows">
-      <li><span><a href="https://downey112.github.io/retail-demand-rt/dashboard/" target="_blank" rel="noopener">Real-Time Retail Demand Forecasting</a></span><span class="category mono quiet">Streaming ML · 12,196 series</span><span class="mono quiet">Oct 2026</span></li>
-      <li><span><a href="https://github.com/Downey112/malaysia-affordability-atlas" target="_blank" rel="noopener">Malaysia Affordability Atlas</a></span><span class="category mono quiet">Cost of living · 16 states</span><span class="mono quiet">Nov 2026</span></li>
-      <li><span><a href="https://github.com/Downey112/fresh-grad-salary-model" target="_blank" rel="noopener">Graduate Salary &amp; Wage Floor Model</a></span><span class="category mono quiet">Econometrics · 109,414 grads</span><span class="mono quiet">Oct 2026</span></li>
-      <li><span><a href="https://github.com/Downey112/pricecatcher-anomaly" target="_blank" rel="noopener">Which shop prices should inspectors check?</a></span><span class="category mono quiet">Anomaly detection · 16.6M prices</span><span class="mono quiet">Oct 2026</span></li>
-      <li><span><a href="https://github.com/Downey112/mpl-my-s18-ml-predictor" target="_blank" rel="noopener">Who wins MPL Malaysia Season 18?</a></span><span class="category mono quiet">Sports analytics · Monte Carlo</span><span class="mono quiet">Oct 2026</span></li>
-      <li><span><a href="https://budi-pulse.streamlit.app" target="_blank" rel="noopener">BudiPulse: fuel subsidy tracker</a></span><span class="category mono quiet">Live app · automated ETL</span><span class="mono quiet">Sep 2026</span></li>
+      <li data-topic="ml"><span><a href="https://downey112.github.io/retail-demand-rt/dashboard/" target="_blank" rel="noopener">Real-Time Retail Demand Forecasting</a></span><span class="category mono quiet">Streaming ML · 12,196 series</span><span class="mono quiet">Oct 2026</span></li>
+      <li data-topic="data"><span><a href="https://github.com/Downey112/malaysia-affordability-atlas" target="_blank" rel="noopener">Malaysia Affordability Atlas</a></span><span class="category mono quiet">Cost of living · 16 states</span><span class="mono quiet">Nov 2026</span></li>
+      <li data-topic="data"><span><a href="https://github.com/Downey112/fresh-grad-salary-model" target="_blank" rel="noopener">Graduate Salary &amp; Wage Floor Model</a></span><span class="category mono quiet">Econometrics · 109,414 grads</span><span class="mono quiet">Oct 2026</span></li>
+      <li data-topic="ml"><span><a href="https://github.com/Downey112/pricecatcher-anomaly" target="_blank" rel="noopener">Which shop prices should inspectors check?</a></span><span class="category mono quiet">Anomaly detection · 16.6M prices</span><span class="mono quiet">Oct 2026</span></li>
+      <li data-topic="ml"><span><a href="https://github.com/Downey112/mpl-my-s18-ml-predictor" target="_blank" rel="noopener">Who wins MPL Malaysia Season 18?</a></span><span class="category mono quiet">Sports analytics · Monte Carlo</span><span class="mono quiet">Oct 2026</span></li>
+      <li data-topic="data"><span><a href="https://budi-pulse.streamlit.app" target="_blank" rel="noopener">BudiPulse: fuel subsidy tracker</a></span><span class="category mono quiet">Live app · automated ETL</span><span class="mono quiet">Sep 2026</span></li>
     </ol>
     <a class="link" href="portfolio.html">Open all 34 projects</a>
   </section>
@@ -479,7 +532,7 @@
 </footer>
 
 <script>
-  // Attach the card enhancement independently of Three.js and the CDN.
+  // Use native card entry timelines where supported.
   (() => {
     const nativeDepth = window.CSS && CSS.supports("animation-timeline", "view()")
       && CSS.supports("animation-range", "entry 0% entry 100%");
@@ -501,6 +554,121 @@
       observer.observe(element);
     });
     document.documentElement.classList.add("js-motion");
+  })();
+  // Filtering leaves the archive link and original reading order intact.
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const work = document.querySelector('#work');
+    const tools = work.querySelector('.work-tools');
+    const grid = work.querySelector('.work-grid');
+    const more = document.querySelector('#more-heading');
+    const rows = more.nextElementSibling;
+    const items = [...grid.children, ...rows.children];
+    const buttons = tools.querySelectorAll('button');
+    const running = new Set();
+    function animate(el, frames, options) {
+      if (reduce.matches || !el.animate) return;
+      const effect = el.animate(frames, options);
+      running.add(effect);
+      effect.onfinish = effect.oncancel = () => running.delete(effect);
+    }
+    function filter(key) {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+      let count = 0;
+      for (const item of items) {
+        item.hidden = key !== 'all' && item.dataset.topic !== key;
+        if (item.hidden) continue;
+        if (key !== 'all' || !tools.hidden) {
+          animate(item, [{opacity:.45, transform:'translateY(10px)'}, {opacity:1, transform:'none'}],
+            { duration:320, delay:Math.min(count, 4)*45, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards' });
+        }
+        count++;
+      }
+      grid.hidden = !grid.querySelector(':scope > :not([hidden])');
+      rows.hidden = !rows.querySelector('li:not([hidden])');
+      more.hidden = key !== 'all';
+      work.classList.toggle('filtered', key !== 'all');
+      tools.querySelector('output').textContent = `${count} projects`;
+    }
+    buttons.forEach(b => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      running.forEach(effect => effect.cancel());
+      filter(b.dataset.filter);
+    }));
+    filter('all');
+    tools.hidden = false;
+
+    const hero = document.querySelector('.hero');
+    const wave = hero.querySelector('.wave');
+    const fine = matchMedia('(pointer:fine) and (hover:hover)');
+    let x = 0, y = 0, dx = 0, dy = 0, frame = 0;
+    function follow() {
+      x += (dx - x) * .14;
+      y += (dy - y) * .14;
+      const done = Math.abs(dx-x) + Math.abs(dy-y) < .1;
+      if (done) { x = dx; y = dy; }
+      wave.style.transform = `translate3d(${x}px,${y}px,0)`;
+      frame = done ? 0 : requestAnimationFrame(follow);
+    }
+    function move(a,b) {
+      if (!fine.matches || reduce.matches) return;
+      dx = a; dy = b;
+      if (!frame) frame = requestAnimationFrame(follow);
+    }
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse') move(20 * (e.clientX / innerWidth - .5), 12 * (e.clientY / innerHeight - .5));
+    });
+    hero.addEventListener('pointerleave', () => move(0,0));
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = x = y = dx = dy = 0;
+      wave.style.transform = '';
+      running.forEach(effect => effect.cancel());
+    }
+    reduce.addEventListener('change', reset);
+    fine.addEventListener('change', reset);
+    if (!window.IntersectionObserver) return;
+
+    function countUp(el) {
+      const value = el.textContent.trim();
+      const digits = (value.split('.')[1] || '').length;
+      const visual = document.createElement('span');
+      visual.setAttribute('aria-hidden','true');
+      const real = document.createElement('span');
+      real.textContent = value;
+      real.style.cssText = 'position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden';
+      el.replaceChildren(real, visual);
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.max(0, Math.min(1, (now-start)/900));
+        if (reduce.matches || t === 1) { el.textContent = value; return; }
+        visual.textContent = (Number(value)*(1-(1-t)**3)).toFixed(digits);
+        requestAnimationFrame(tick);
+      }
+      tick(start);
+    }
+    function replay(chart) {
+      if (chart.getAnimations({subtree:true}).length) return;
+      chart.querySelectorAll('i,b').forEach((mark, i) => {
+        const bar = mark.tagName === 'B';
+        animate(mark, [{opacity:.15, transform:bar?'scaleX(0)':'translateY(7px)'}, {opacity:1, transform:'none'}],
+          {duration:bar?620:290, delay:i*(bar?180:42), fill:'backwards', easing:'cubic-bezier(.22,1,.36,1)'});
+      });
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (!reduce.matches) target.matches('.metric') ? countUp(target) : replay(target);
+      }
+    }, {threshold:.35});
+    document.querySelectorAll('.proof-card .metric,.viz').forEach(el => {
+      observer.observe(el);
+      if (!el.matches('.viz')) return;
+      const card = el.closest('.project-card');
+      card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') replay(el); });
+      card.addEventListener('focusin', e => { if (!card.contains(e.relatedTarget)) replay(el); });
+    });
   })();
 </script>
 </body>
