@@ -172,34 +172,20 @@
   .footer { justify-content: space-between; gap: 8px 20px; min-block-size: 84px; padding-block: 10px; }
 
   /* Depth and interaction */
-  @keyframes rise {
-    from { transform: translate3d(0, 18px, -30px) rotateX(10deg); opacity: .88; }
-    to { transform: none; opacity: 1; }
-  }
   @keyframes picture-exit { to { translate: 0 -26px; } }
 
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
-      .js-motion .depth > .card {
-        animation: rise 1s linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 100%;
-      }
-      .js-motion .depth:focus-within > .card { animation: none; }
       @media (min-width: 600px) {
-        .js-motion .picture-slot { view-timeline: --picture block; }
-        .js-motion .picture-slot::before {
+        .picture-slot { view-timeline: --picture block; }
+        .picture-slot::before {
           animation: picture-exit 1s linear both;
           animation-timeline: --picture;
           animation-range: exit 0% exit 100%;
         }
       }
     }
-    @supports not ((animation-timeline: view()) and (animation-range: entry 0% entry 100%)) {
-      .js-motion .depth.is-entering:not(:focus-within) > .card {
-        animation: rise var(--dur-entrance) var(--ease-entrance);
-      }
-    }
+
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -252,7 +238,7 @@
     .project-card.lead { display: block; }
     .project-card.lead .picture-slot { margin-block-end: 20px; }
   }
-  /* The wave is a pre-rendered optical surface, composited only on entry and scroll. */
+  /* The wave uses the local optical artwork. */
   html { scroll-padding-top: 72px; }
   header.shell, .hero { background: #050507; color: #f5f5f7; --focus: #89caff; }
   header.shell { position: sticky; top: 0; z-index: 10; width: 100%; }
@@ -304,7 +290,7 @@
     }
   }
 
-  /* The wave owns pointer travel; its surface keeps the scroll and entry transforms. */
+  /* The wave owns ambient motion; its surface keeps the scroll and entry transforms. */
   .wave { display: grid; grid-row: 2; pointer-events: none; }
   .wave::after { grid-row: 1; }
   .hero { padding-inline: 12px; padding-bottom: 12px; }
@@ -346,6 +332,118 @@
   }
   @media (pointer:coarse), (prefers-reduced-motion: reduce) { .wave::after { animation: none; } }
   .viz-bars b { transform-origin: left; }
+
+  /* Smoked glass: one floating rail, a bevelled lens and an optical ribbon. */
+  html { scroll-padding-top: 92px; }
+  header.shell { background: transparent; height: 0; top: 16px; }
+  .nav, .hero-panel, .wave-toggle {
+    background: #101521;
+    border: 1px solid #d6e5ff4a;
+    border-top-color: #eefaffad;
+    box-shadow: inset 0 1px 1px #fff2, inset 0 -2px 2px #8ab7ff24, 0 16px 50px #0003;
+  }
+  .nav { width: min(92%, 62rem); min-block-size: 56px; padding: 5px 24px; border-radius: 40px; }
+  .nav-links .link { color: #f6f9ff; }
+  .nav-links .link[aria-current]::after { transform: scaleX(1); background: #91dbff; }
+  .nav-links .link[aria-current] { color: #bdeaff; }
+  @media (prefers-color-scheme:light) { .section.shell { --accent:#004e9c; --quiet:#414454; } }
+  .hero {
+    position: relative; isolation: isolate; display: block; min-height: 100svh;
+    padding: clamp(116px,16vh,175px) 0 clamp(180px,29svh,410px);
+    background: linear-gradient(145deg,#0e192e,#070915 42%,#221a35 80%,#050714);
+  }
+  .hero .shell { width: min(92%, 72rem); }
+  .hero-panel {
+    position: relative; padding: clamp(34px,5.6vh,76px) 18px; border-radius: clamp(28px,4vw,54px);
+    border-left-color: #96edff77; border-bottom-color: #bfadff73;
+    box-shadow: inset 1px 2px 3px #ffffff33, inset -2px -2px 4px #addaff29, 0 26px 64px #0004;
+  }
+  .hero h1 { font-size: clamp(3rem,5.9vw,5.7rem); }
+  .hero-fact { color: #e2e9f6; }
+  .hero .secondary { color: #c6e9ff; }
+  .hero .button:not(.secondary) { border-color: #98ccff99; box-shadow: inset 0 2px 4px #fff3; }
+  .wave { position: absolute; inset: 22% -10% -7%; z-index: -1; display: block; }
+  .wave::after, .wave::before {
+    content: ''; position: absolute; inset: 0; margin: 0; min-height: 0;
+    background: url('assets/wave.webp') center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    mask-image: linear-gradient(transparent, black 16%, black 91%, transparent);
+  }
+  .wave::before {
+    opacity: .6; transform: scale(-1.12,1.16) translateY(-11%);
+    clip-path: polygon(0 0,29% 0,41% 100%,42% 100%,30% 0,72% 0,62% 100%,63% 100%,73% 0,100% 0,100% 100%,0 100%);
+  }
+  .wave-toggle {
+    position: absolute; right: 4%; bottom: 24px; border-radius: 50%; width: 46px; height: 46px;
+    display: grid; place-items: center; cursor: pointer; color: white;
+  }
+  .wave-toggle::before { content:''; width: 12px; height: 14px; border-inline: 4px solid; }
+  .paused .wave-toggle::before { width: 0; border: 8px solid transparent; border-left: 12px solid; margin-right:-11px; }
+  .work-tools, .card {
+    border: 1px solid #8295bb55; border-top-color: #fff9;
+    box-shadow: inset 0 1px 1px #fff4, 0 12px 36px -24px #142b6355;
+    background: var(--g-alt);
+  }
+  .work-tools { width: fit-content; padding: 6px 20px 6px 6px; border-radius: 32px; }
+  .work-tools .filters button:not([aria-pressed=true]) { background: transparent; border-color: transparent; }
+  .work-tools .filters button:hover { border-color: var(--accent); }
+  .work-tools .filters button[aria-pressed=true] { box-shadow: inset 0 1px 3px #91c9ff88; }
+  .card:is(:hover,:focus-within), .hero-panel:is(:hover,:focus-within) { border-color: #78c6ef; border-top-color: #dffaff; }
+  main { overflow: clip; }
+  main > .section.shell { position: relative; isolation:isolate; }
+  main > .section.shell::before {
+    content:''; position: absolute; z-index:-1; pointer-events:none; inset: 2% -28% 0;
+    background: linear-gradient(117deg,transparent 15%,#52c8fc26 34%,#b4a0ff38 52%,#55e9da1a 70%,transparent 86%);
+    mask-image: linear-gradient(transparent,#000 25%,#000 75%,transparent);
+  }
+  @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+    .nav, .hero-panel, .work-tools { -webkit-backdrop-filter:blur(18px) saturate(135%); backdrop-filter:blur(18px) saturate(135%); }
+    .nav { background:linear-gradient(112deg,#202c42ed,#0b101fd9 50%,#212037e8); }
+    .hero-panel { background:linear-gradient(120deg,#364456b8,#090f20c4 50%,#20243bc7); }
+    .card,.work-tools { background:linear-gradient(118deg,#ffffffd9,#ffffff9e); }
+    @media (prefers-color-scheme:dark) {
+      .card,.work-tools { background:linear-gradient(132deg,#252b3bce,#0b0f1dbf); border-top-color:#d8ebff60; }
+    }
+  }
+  @media (max-width:720px) {
+    .hero { padding-top:112px; padding-bottom: max(210px,27svh); }
+    .hero h1 { font-size:clamp(2rem,10vw,3.8rem); }
+    .hero-panel { padding:36px 12px; }
+    .wave { inset: 34% -55% -4%; }
+    .nav { width:96%; padding-inline:12px; gap:4px; }
+    .work-tools { padding: 6px; gap: 4px; border-radius: 26px; justify-content:center; }
+    .work-tools output { margin: 0 12px 5px; }
+  }
+  @media (max-width:380px) {
+    .brand { font-size:.875rem; }
+    .nav-links { font-size:.75rem; gap:6px; }
+    .nav { padding-inline:8px; }
+    .filters { justify-content:center; }
+    .filters button { padding-inline:6px; font-size:.8125rem; }
+  }
+  @keyframes arrive { from {opacity:.25; transform: translateY(16px);} }
+  @keyframes tide { from {transform:translate3d(-5%,-4%,0) scale(1.06);} to {transform:translate3d(5%,5%,0) scale(1.18);} }
+  @keyframes refract { to {transform:scale(-1.26,1.03) translate3d(7%,6%,0);} }
+  @keyframes light-field { from {transform:translate3d(-12%,0,0);} to {transform:translate3d(12%,0,0);} }
+  @media (prefers-reduced-motion:no-preference) {
+    .hero-panel > *, .nav { animation:arrive 850ms var(--ease-entrance) backwards; }
+    .hero-panel .lead { animation-delay:75ms; }
+    .hero-panel .hero-fact { animation-delay:150ms; }
+    .hero-panel .actions { animation-delay:225ms; }
+    .nav { animation-delay:300ms; }
+    .moving .wave { animation:tide 12s ease-in-out infinite alternate; }
+    .moving .wave::before { animation:refract 15s ease-in-out infinite alternate; }
+    .hero:is(.paused,.away) .wave, .hero:is(.paused,.away) .wave::before, .hero:is(.paused,.away) .wave::after { animation-play-state:paused; }
+    .reveal-once:not(:focus-within) { animation: arrive 680ms var(--ease-entrance) var(--wait,0ms) backwards; }
+    .card:focus-within { translate:0 -3px; box-shadow:var(--shadow-lift); }
+    @supports (animation-timeline:view()) {
+      main > .section.shell::before { animation:light-field linear both; animation-timeline:view(); }
+    }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+    .wave-toggle { display:none; }
+  }
 </style>
 </head>
 <body>
@@ -374,6 +472,7 @@
       </div>
     </div>
     <div class="wave" aria-hidden="true"></div>
+    <button hidden type="button" class="wave-toggle" aria-label="Pause wave"></button>
   </section>
 
   <section class="section shell" aria-labelledby="proof-heading">
@@ -532,29 +631,6 @@
 </footer>
 
 <script>
-  // Use native card entry timelines where supported.
-  (() => {
-    const nativeDepth = window.CSS && CSS.supports("animation-timeline", "view()")
-      && CSS.supports("animation-range", "entry 0% entry 100%");
-    if (nativeDepth) {
-      document.documentElement.classList.add("js-motion");
-      return;
-    }
-    if (!("IntersectionObserver" in window)) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        if (!reduced.matches) entry.target.classList.add("is-entering");
-      }
-    }, { threshold: .15 });
-    document.querySelectorAll(".depth").forEach((element) => {
-      element.addEventListener("animationend", () => element.classList.remove("is-entering"));
-      observer.observe(element);
-    });
-    document.documentElement.classList.add("js-motion");
-  })();
   // Filtering leaves the archive link and original reading order intact.
   (() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -599,36 +675,51 @@
     tools.hidden = false;
 
     const hero = document.querySelector('.hero');
-    const wave = hero.querySelector('.wave');
-    const fine = matchMedia('(pointer:fine) and (hover:hover)');
-    let x = 0, y = 0, dx = 0, dy = 0, frame = 0;
-    function follow() {
-      x += (dx - x) * .14;
-      y += (dy - y) * .14;
-      const done = Math.abs(dx-x) + Math.abs(dy-y) < .1;
-      if (done) { x = dx; y = dy; }
-      wave.style.transform = `translate3d(${x}px,${y}px,0)`;
-      frame = done ? 0 : requestAnimationFrame(follow);
+    // Track the reader across the floating glass rail, even after filtering.
+    const destinations = [...document.querySelectorAll('.nav-links a')]
+      .map(link => ({link, target:document.querySelector(link.hash)}));
+    let queued = false;
+    function highlight() {
+      queued = false;
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = destinations.filter(({target}) => target.getBoundingClientRect().top < innerHeight * .38 || bottom).pop();
+      for (const entry of destinations) {
+        if (entry === current) entry.link.setAttribute('aria-current', 'location');
+        else entry.link.removeAttribute('aria-current');
+      }
     }
-    function move(a,b) {
-      if (!fine.matches || reduce.matches) return;
-      dx = a; dy = b;
-      if (!frame) frame = requestAnimationFrame(follow);
+    function queueHighlight() {
+      if (!queued) requestAnimationFrame(highlight);
+      queued = true;
     }
-    hero.addEventListener('pointermove', e => {
-      if (e.pointerType === 'mouse') move(20 * (e.clientX / innerWidth - .5), 12 * (e.clientY / innerHeight - .5));
+    window.addEventListener('scroll', queueHighlight, {passive:true});
+    window.addEventListener('resize', queueHighlight);
+    tools.addEventListener('click', queueHighlight);
+    highlight();
+    const toggle = hero.querySelector('.wave-toggle');
+    toggle.hidden = false;
+    hero.classList.add('moving');
+    toggle.addEventListener('click', () => {
+      const paused = hero.classList.toggle('paused');
+      toggle.setAttribute('aria-label', paused ? 'Play wave' : 'Pause wave');
     });
-    hero.addEventListener('pointerleave', () => move(0,0));
-    function reset() {
-      cancelAnimationFrame(frame);
-      frame = x = y = dx = dy = 0;
-      wave.style.transform = '';
-      running.forEach(effect => effect.cancel());
-    }
-    reduce.addEventListener('change', reset);
-    fine.addEventListener('change', reset);
+    reduce.addEventListener('change', () => running.forEach(effect => effect.cancel()));
     if (!window.IntersectionObserver) return;
-
+    new IntersectionObserver(([entry]) => hero.classList.toggle('away', !entry.isIntersecting)).observe(hero);
+    const entrance = new IntersectionObserver(entries => {
+      let index = 0;
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        entrance.unobserve(target);
+        if (reduce.matches) continue;
+        target.style.setProperty('--wait', `${Math.min(index++,5)*70}ms`);
+        target.classList.add('reveal-once');
+        target.addEventListener('animationend', event => {
+          if (event.target === target) target.classList.remove('reveal-once');
+        });
+      }
+    }, {rootMargin:'0px 0px -5% 0px'});
+    document.querySelectorAll('.section h2,.depth,.skills li,.rows li,.work-tools,.certs li,.closing .actions').forEach(el => entrance.observe(el));
     function countUp(el) {
       const value = el.textContent.trim();
       const digits = (value.split('.')[1] || '').length;
