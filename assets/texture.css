@@ -1,0 +1,140 @@
+/* Materials layer. Shared by index.html and portfolio.html; loads after the page styles.
+   Texture files in assets/tex are generated, not photographs. */
+:root { --contour: #1d4f86; --contour-o: .25; --grain-o: .15; --edge: #ffffffd9; }
+@media (prefers-color-scheme: dark) {
+  :root { --contour: #86b6e6; --contour-o: .27; --grain-o: .16; --edge: #d8ebff3d; }
+}
+
+/* Ground: density contours, then grain. Both sit under every element. */
+html::before, html::after { content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none; }
+html::before {
+  inset-block-end: -30vh; background: var(--contour); opacity: var(--contour-o);
+  -webkit-mask: url("tex/contours.svg") center / cover no-repeat; mask: url("tex/contours.svg") center / cover no-repeat;
+}
+html::after { background: url("tex/grain.webp"); opacity: var(--grain-o); }
+main > .section.shell::before { opacity: .7; }
+
+/* Glass cards get a grained face and a lit top edge. */
+.card, .project-row { position: relative; }
+.card { background: linear-gradient(118deg, #ffffffeb, #ffffffc7); }
+.project-row { border: 1px solid #8295bb40; border-top-color: var(--edge); }
+@media (prefers-color-scheme: dark) { .card { background: linear-gradient(132deg, #1f2533eb, #0b0f1de0); } }
+.card > *, .project-row > * { position: relative; z-index: 1; }
+.card::before, .project-row::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: url("tex/grain.webp"); opacity: calc(var(--grain-o) * .7);
+}
+
+/* Proof tallies: every mark is a real count. */
+.tally { height: 26px; margin-block-start: 20px; color: var(--accent); }
+.tally.count {
+  background: linear-gradient(90deg, currentColor var(--fill, 42%), transparent 0) 0 0 / calc(100% / var(--n)) 100%;
+}
+.tally.share {
+  background:
+    repeating-linear-gradient(115deg, currentColor 0 2px, transparent 2px 6px) 0 0 / calc(var(--share) * 100%) 100% no-repeat,
+    linear-gradient(currentColor, currentColor) calc(var(--share) * 100%) 0 / 2px 100% no-repeat;
+  border-block-end: 1px solid var(--rule);
+}
+
+/* Project materials. --px / --py run -1..1 with the pointer and rest at 0. */
+.mat { --px: 0; --py: 0; border-radius: 10px; }
+.mat::before, .mat::after { content: ""; position: absolute; pointer-events: none; transition: transform 300ms var(--ease-ui); }
+.mat .viz-key { justify-self: center; padding: 3px 10px; border-radius: 6px; background: var(--slot-face); color: var(--ink); margin: 0; }
+
+.mat .viz { width: 86%; margin-inline: auto; padding: 12px; border-radius: 8px; background: var(--slot-face); }
+.mat .viz-cells i { background: #aab2bf; }
+.mat .viz-cells i.on { background: var(--accent); }
+.mat .viz-cells i.review { background: color-mix(in srgb, var(--accent) 48%, var(--slot-face)); }
+.mat .viz-cells i.miss { background: #b4532a; }
+
+/* Banknote engraving: two rosettes slide over each other and make moire. */
+.mat-note { --plate-a: #0d6a58; --plate-b: #27539b; background: #d5e8df; --slot-face: #eef6f2; }
+.mat-note::before, .mat-note::after {
+  inset: auto; left: 50%; top: 50%; width: 118%; aspect-ratio: 1; margin: -59% 0 0 -59%; z-index: -1; border: 0;
+  background: var(--plate-a); opacity: .5;
+  -webkit-mask: url("tex/guilloche.webp") center / contain no-repeat; mask: url("tex/guilloche.webp") center / contain no-repeat;
+  transform: translate(calc(var(--px) * 7px), calc(var(--py) * 7px));
+}
+.mat-note::after { background: var(--plate-b); opacity: .34; transform: translate(calc(var(--px) * -7px), calc(var(--py) * -7px)) rotate(5deg); }
+
+/* Newsprint: an ink screen and an offset second plate. */
+.mat-print { --plate-a: #c08a14; --plate-b: #1f6493; background: #f1ead9; --slot-face: #f8f3e6; }
+.mat-print::before, .mat-print::after {
+  inset: -8%; z-index: -1; border: 0; background: var(--plate-a); opacity: .85;
+  -webkit-mask: url("tex/halftone.webp") center / cover no-repeat; mask: url("tex/halftone.webp") center / cover no-repeat;
+  transform: translate(calc(var(--px) * 6px), calc(var(--py) * 6px));
+}
+.mat-print::after { background: var(--plate-b); opacity: .6; mix-blend-mode: var(--ink-mix, multiply); transform: translate(calc(5px + var(--px) * -6px), calc(3px + var(--py) * -6px)); }
+
+@media (prefers-color-scheme: dark) {
+  .mat-note { --plate-a: #7fdcc3; --plate-b: #8db8ff; --slot-face: #0f2622; background: #0b1d1a; }
+  .mat-print { --plate-a: #d9a53a; --plate-b: #4d9fd6; --slot-face: #1b1a1c; --ink-mix: screen; background: #131318; }
+}
+
+/* Silicon wafer: thin-film colour under scribe lines. */
+.mat-wafer { background: #0a0d16; --slot-face: #0a0d16; --accent: #a9e0ff; --ink: #eef4ff; --quiet: #ccd6e8; }
+.mat-wafer::before, .mat-wafer::after {
+  inset: auto; left: 50%; top: 50%; width: 112%; aspect-ratio: 1; margin: -56% 0 0 -56%; z-index: -1; border: 0; border-radius: 50%;
+}
+.mat-wafer::before {
+  background: conic-gradient(from 20deg, #17324f, #2b6f74 9%, #6a7a3f 15%, #7b4a52 21%, #4a3a7c 29%, #1b2f55 40%, #17324f 50%, #2b6f74 59%, #6a7a3f 65%, #7b4a52 71%, #4a3a7c 79%, #1b2f55 90%, #17324f);
+  transform: rotate(calc(var(--px) * 38deg + var(--py) * 16deg));
+}
+.mat-wafer::after {
+  background:
+    linear-gradient(#05070dcc 1.5px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(90deg, #05070dcc 1.5px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(#ffffff14 1px, transparent 0) 0 6px / 22px 11px;
+  box-shadow: inset 0 0 0 3px #cfe3ff30;
+}
+.mat-wafer .viz-cells i:not([class]) { background: #56617a; }
+.mat-wafer .viz-key i:not([class]) { background: #56617a; }
+.mat-wafer .review { background: #4d86b4 !important; }
+
+/* Paper stack behind the literature review screenshot. */
+.mat-paper { overflow: visible; background: none; }
+.mat-paper img { border-radius: 6px; box-shadow: 0 1px 2px #0003, 0 10px 24px -14px #0008; }
+.mat-paper::before, .mat-paper::after {
+  inset: 0; z-index: -1; border: 0; border-radius: 4px; background: #efe9da url("tex/paper.webp");
+  box-shadow: 0 0 0 1px #3a30181f, 0 8px 18px -12px #0009; transform-origin: 20% 100%;
+}
+.mat-paper::before { transform: rotate(-1.5deg) translate(-4px, 5px); }
+.mat-paper::after { transform: rotate(1.2deg) translate(4px, 7px); }
+
+/* Rows: a hatched band slides under the hovered line. */
+.rows li { position: relative; isolation: isolate; }
+.rows li::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 -14px; opacity: .16; transform: scaleX(0); transform-origin: left;
+  background: repeating-linear-gradient(115deg, var(--accent) 0 1px, transparent 1px 6px);
+  transition: transform 260ms var(--ease-ui);
+}
+
+/* Shader glass. .gl is added only once the first frame has drawn. */
+.glass-gl { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; opacity: 0; pointer-events: none; }
+.gl > .glass-gl { opacity: 1; }
+.hero.gl .wave { display: none; }
+.hero.gl .hero-panel { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.closing {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(90deg, #050507f2 30%, #05050799), url("wave.webp") center / cover, #050507;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rows li:hover::before { transform: none; }
+  .project-card:hover .mat-paper::before { transform: rotate(-3deg) translate(-9px, 7px); }
+  .project-card:hover .mat-paper::after { transform: rotate(2.4deg) translate(9px, 9px); }
+}
+.rows li:focus-within::before { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes ground-drift { to { transform: translate3d(0, -28vh, 0); } }
+    html::before { animation: ground-drift linear both; animation-timeline: scroll(root); }
+    @keyframes plate-turn { from { rotate: -7deg; } to { rotate: 7deg; } }
+    .mat-note::before, .mat-wafer::before { animation: plate-turn linear both; animation-timeline: view(); }
+  }
+}
+html.is-reduced::before { animation: none; }
+@media (forced-colors: active), print {
+  html::before, html::after, .card::before, .project-row::before { display: none; }
+}

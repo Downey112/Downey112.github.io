@@ -445,6 +445,7 @@
     .wave-toggle { display:none; }
   }
 </style>
+<link rel="stylesheet" href="assets/texture.css?v=1">
 </head>
 <body>
 <header class="shell">
@@ -478,9 +479,9 @@
   <section class="section shell" aria-labelledby="proof-heading">
     <h2 id="proof-heading">Proof, not adjectives.</h2>
     <div class="grid proof-grid">
-      <div class="depth"><article class="card proof-card"><span class="metric">34</span><p class="quiet">projects shipped</p></article></div>
-      <div class="depth"><article class="card proof-card"><span class="metric">8</span><p class="quiet">live deployments: apps, sites and APIs</p></article></div>
-      <div class="depth"><article class="card proof-card"><span class="metric">0.640</span><p class="quiet">adjusted R², final-year project, N = 100 (G*Power)</p></article></div>
+      <div class="depth"><article class="card proof-card"><span class="metric">34</span><p class="quiet">projects shipped</p><div class="tally count" style="--n:34" aria-hidden="true"></div></article></div>
+      <div class="depth"><article class="card proof-card"><span class="metric">8</span><p class="quiet">live deployments: apps, sites and APIs</p><div class="tally count" style="--n:8;--fill:86%" aria-hidden="true"></div></article></div>
+      <div class="depth"><article class="card proof-card"><span class="metric">0.640</span><p class="quiet">adjusted R², final-year project, N = 100 (G*Power)</p><div class="tally share" style="--share:.64" aria-hidden="true"></div></article></div>
     </div>
     <section class="skills" aria-labelledby="skills-heading">
       <h3 id="skills-heading">What I build</h3>
@@ -508,7 +509,7 @@
     <div class="grid work-grid">
       <div class="depth" data-topic="ai">
         <article class="card project-card lead">
-          <div class="picture-slot mono"><img src="assets/litrev-app.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Literature Review RAG app: upload PDFs, continue from a saved matrix, connect Mendeley; sidebar explains the four steps"></div>
+          <div class="picture-slot mono mat mat-paper"><img src="assets/litrev-app.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Literature Review RAG app: upload PDFs, continue from a saved matrix, connect Mendeley; sidebar explains the four steps"></div>
           <h3>Literature Review RAG</h3>
           <p>Upload up to 10 PDFs or import them from Mendeley. The app fills a review table with eight fields per paper, including the research gap each one leaves open, and exports it to Excel.</p>
           <p class="project-meta mono quiet">Dec 2026 · Document RAG + extraction</p>
@@ -519,7 +520,7 @@
       </div>
       <div class="depth" data-topic="ai">
         <article class="card project-card">
-          <div class="picture-slot mono" role="img" aria-label="11 filings: 8 correct, 2 sent for review, 1 unreadable scan caught">
+          <div class="picture-slot mono mat mat-note" role="img" aria-label="11 filings: 8 correct, 2 sent for review, 1 unreadable scan caught">
             <div class="viz viz-cells" style="--cols:11" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="review"></i><i class="review"></i><i class="miss"></i></div>
             <p class="viz-key" aria-hidden="true"><i class="on"></i>correct <i class="review"></i>human review <i class="miss"></i>scan caught</p>
           </div>
@@ -533,7 +534,7 @@
       </div>
       <div class="depth" data-topic="ai">
         <article class="card project-card">
-          <div class="picture-slot mono" role="img" aria-label="Recall at 5 rose from 0.79 to 0.971">
+          <div class="picture-slot mono mat mat-print" role="img" aria-label="Recall at 5 rose from 0.79 to 0.971">
             <div class="viz viz-bars" aria-hidden="true">
               <div><span>Before</span><b style="--w:.79"></b><span>0.79</span></div>
               <div class="after"><span>Hybrid</span><b style="--w:.971"></b><span>0.971</span></div>
@@ -549,7 +550,7 @@
       </div>
       <div class="depth" data-topic="ai">
         <article class="card project-card">
-          <div class="picture-slot mono" role="img" aria-label="30 questions: 20 answered in the top five, 7 newly found, up from 13">
+          <div class="picture-slot mono mat mat-wafer" role="img" aria-label="30 questions: 20 answered in the top five, 7 newly found, up from 13">
             <div class="viz viz-cells" style="--cols:10" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <p class="viz-key" aria-hidden="true"><i class="on"></i>found before <i class="review"></i>found after <i></i>missed</p>
           </div>
@@ -762,5 +763,6 @@
     });
   })();
 </script>
+<script src="assets/texture.js?v=1"></script>
 </body>
 </html>
