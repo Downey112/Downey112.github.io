@@ -130,7 +130,8 @@
   .proof-grid { grid-template-columns: 1.2fr 1fr .85fr; }
   .work-grid > :first-child { grid-column: 1 / -1; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(24px, 4vw, 52px); }
-  .record-grid { grid-template-columns: 1.35fr 1fr; }
+  .record-grid { grid-template-columns: 1.2fr 1fr; }
+  .record-wide { grid-column: 1 / -1; }
   .depth { min-width: 0; perspective: 1000px; }
   .card {
     height: 100%; padding: clamp(17px, 2.5vw, 30px); background: var(--g-alt);
@@ -158,6 +159,11 @@
   .project-meta { margin-block: 10px 16px; }
   .project-card .metric + p { margin-block: 6px 4px; }
   .record-card p + p { margin-block-start: 10px; }
+  .record-points { display: grid; gap: 16px clamp(20px, 3vw, 44px); margin: 22px 0 0; }
+  .record-points > div { padding-block-start: 12px; border-block-start: 1px solid var(--rule); }
+  .record-points dt { font-weight: 650; }
+  .record-points dd { margin: 4px 0 0; max-inline-size: 62ch; overflow-wrap: anywhere; }
+  @media (min-width: 721px) { .record-wide .record-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .rows { padding: 0; list-style: none; border-block-end: 1px solid var(--rule); }
   .rows li {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 10rem) minmax(0, 5rem);
@@ -581,19 +587,42 @@
   <section id="about" class="section shell" aria-labelledby="record-heading">
     <h2 id="record-heading">Record</h2>
     <div class="grid record-grid">
-      <div class="depth">
+      <div class="depth record-wide">
         <article class="card record-card">
           <h3>Business Analyst Intern</h3>
           <p class="mono quiet">Alto Soft Sdn Bhd · Oct 2026 – present</p>
-          <p>Wrote the URS and 235 UAT cases for v2 of a public-sector attendance, booking and complaints system with 17 user roles.</p>
-          <p>Found an HTTP 500 bug in UAT. Retests Jira fixes.</p>
+          <p>I lead user acceptance testing (UAT) and final acceptance testing (FAT) for v2 of a public-sector system. It covers attendance, booking, complaints and reports for 17 user roles.</p>
+          <dl class="record-points">
+            <div><dt>Leading UAT</dt><dd>Wrote 235 test cases across the four modules, plus a 60-case script for the v2 improvements. Led the 14 December 2026 session, where four client testers worked through the printed script.</dd></div>
+            <div><dt>Leading FAT</dt><dd>Turned the change requests that followed UAT into a 6-case FAT script, each case tied to a backlog ticket. Checked the changes on the development site and updated the user manuals to match.</dd></div>
+            <div><dt>Requirements</dt><dd>Wrote the v2 user requirements specification (URS). Each requirement traces back to the contract’s compliance schedule or the meeting minutes.</dd></div>
+            <div><dt>Defects</dt><dd>Found that every attendance-reason submission was failing with an HTTP 500 error. Later retested 22 tickets in one day and confirmed 19 fixes.</dd></div>
+          </dl>
         </article>
       </div>
       <div class="depth">
         <article class="card record-card">
           <h3>B.Sc. (Hons.) Statistics</h3>
-          <p class="mono quiet">UiTM Kota Bharu · Oct 2023 – Feb 2027</p>
-          <p>CGPA 3.11. Graduating February 2027.</p>
+          <p class="mono quiet">UiTM Kota Bharu · Oct 2023 – Feb 2027 · CGPA 3.11</p>
+          <p>I’m learning to collect data properly, model it, and check whether the model deserves to be believed. The internship above is my final semester.</p>
+          <dl class="record-points">
+            <div><dt>Studying</dt><dd>Mathematical statistics, linear algebra, applied regression analysis and research methodology. Programming in SAS, R and Python, business data analytics, data visualisation and decision support systems.</dd></div>
+            <div><dt>Final-year project</dt><dd>What makes UiTM Kota Bharu students want to buy a smartphone? A regression on a stratified sample of 100 explained 64% of the variation (adjusted R² 0.640). Product features and brand image mattered most.</dd></div>
+            <div><dt>Coursework</dt><dd>A Power BI churn dashboard on IBM’s sample of 7,043 telco customers. In a group project, a Naive Bayes model that sorts 4,498 hotel reviews into positive and negative.</dd></div>
+            <div><dt>Society</dt><dd>Multimedia and publicity committee, COMOBISTA, the statistics student society.</dd></div>
+          </dl>
+        </article>
+      </div>
+      <div class="depth">
+        <article class="card record-card">
+          <h3>Foundation in Engineering</h3>
+          <p class="mono quiet">UiTM Selangor, Dengkil · Aug 2022 – Jun 2023 · CGPA 3.44</p>
+          <p>My pre-university year. It gave me the maths and the first programming that I took into statistics.</p>
+          <dl class="record-points">
+            <div><dt>Studied</dt><dd>Maths, science and introductory programming: structured code, functions and arrays.</dd></div>
+            <div><dt>Built</dt><dd>An Arduino safety box with a tilt sensor. It won silver at PIITRAM 2023, a pre-university innovation competition at UPM, and a consolation prize at the UiTM Arduino Showcase 2022.</dd></div>
+            <div><dt>Led</dt><dd>Class representative, the link between my classmates and our lecturers. Completed UiTM’s leadership course for class leaders.</dd></div>
+          </dl>
         </article>
       </div>
     </div>
