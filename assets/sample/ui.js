@@ -66,4 +66,5 @@ export function page(onLayout) {
   motionSwitch(apply => { apply(); measure(); });
   addEventListener('scroll', () => { raf ||= requestAnimationFrame(paint); }, { passive: true });
   new ResizeObserver(measure).observe(document.body); measure();
+  return sections;
 }

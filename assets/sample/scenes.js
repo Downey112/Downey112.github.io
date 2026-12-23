@@ -1,8 +1,9 @@
 // One entry per section. A scene turns rows of real data into dot positions for the space it is given, places
 // the labels around them, and answers the reader's clicks. Nothing here knows about WebGL or scrolling.
-import { N, Shape, ink, outline, inkSet } from './field.js';
+import { Shape, ink, outline, inkSet } from './field.js';
 import { GLYPHS } from './glyphs.js';
 import { fill } from './wordmark.js';
+import { portrait } from './face.js';
 
 const C = { telang: '#2a2dd4', santan: '#f3f5f0', pandan: '#0d5c46', kunyit: '#ffc21f', sambal: '#f0452e', bandung: '#ffb4dc', ink: '#14142b' };
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -394,19 +395,9 @@ export function scenes(app) {
   S.close = {
     inks: inkSet([ink(C.santan)]), parts: true,
     beats: [host => {
-      const me = S.close, box = area(host), f = data.face, sh = new Shape(field), h = Math.min(box.h, box.w * f.h / f.w), w = h * f.w / f.h;
-      const x0 = box.x + box.w - w - Math.max((box.w - w) * .35, 0), y0 = box.y + box.h - h;
-      const tone = (x, y) => f.tone[Math.min(f.h - 1, Math.floor(y / h * f.h)) * f.w + Math.min(f.w - 1, Math.floor(x / w * f.w))];
-      let p = Math.sqrt(w * h * .58 / N * 1.1547), pts;
-      for (let k = 0; k < 7; k++) {
-        pts = [];
-        for (let j = 0, y = p / 2; y < h; y += p * .8660254, j++) for (let x = (j & 1 ? 1 : .5) * p; x < w; x += p) { const t = tone(x, y); if (t) pts.push(x, y, t); }
-        const n = pts.length / 3; if (n <= N && n > N * .985) break;
-        p *= Math.sqrt(n / N) * (n > N ? 1.003 : .999);
-      }
-      me.box = { x: x0, y: y0, w, h };
-      for (let i = 0; i < pts.length; i += 3) sh.add(x0 + pts[i], y0 + pts[i + 1], p * (.2 + 1.02 * Math.pow(pts[i + 2] / 255, .78)), 0, i / 3);
-      return sh.finish((x, y, r) => (1 - y) * .5 + r * .5);
+      const me = S.close, box = area(host), f = data.face, h = Math.min(box.h, box.w * f.h / f.w), w = h * f.w / f.h;
+      me.box = { x: box.x + box.w - w - Math.max((box.w - w) * .35, 0), y: box.y + box.h - h, w, h };
+      return portrait(field, f, me.box);
     }],
   };
   S.hero = { inks: inkSet([ink(C.santan), ink(C.bandung)]) };

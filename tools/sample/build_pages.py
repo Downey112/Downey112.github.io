@@ -1,4 +1,4 @@
-"""Builds index.html and portfolio.html from their templates, projects.json and assets/sample/data.json.
+"""Builds index.html, portfolio.html and about/index.html from their templates, projects.json, cafes.json and data.json.
 
 Usage, from the repository root: uv run --with shapely python tools/sample/build_pages.py
 """
@@ -29,7 +29,7 @@ MOTION = ('<button class="motion" type="button" hidden><svg viewBox="0 0 16 16" 
           '<path class="i-play" d="M4 2.5 13 8l-9 5.5z"/></svg><span>Pause motion</span></button>')
 FOOT = ('  <footer class="foot">\n    <p>© 2026 Muhammad Luqman Hakim bin Syahrulnizam</p>\n'
         '    <p><a href="https://github.com/Downey112">GitHub</a><a href="https://linkedin.com/in/luqmansyahrulnizam">LinkedIn</a>'
-        '<a href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">Credly</a><a href="about/">About</a></p>\n  </footer>')
+        '<a href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">Credly</a>%s</p>\n  </footer>')
 
 
 # ---------------------------------------------------------------- homepage
@@ -95,6 +95,15 @@ def full_list():
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------- About
+def tiles():
+    out = []
+    for i, c in enumerate(json.loads((HERE / "cafes.json").read_text(encoding="utf-8"))):
+        out.append(f'  <div class="tile" style="--c:{(i + 2) % 4}"><a href="{c["page"]}"><span class="pic"><img src="../assets/web/{c["picture"]}" width="960" height="600" loading="lazy" decoding="async" alt=""></span>'
+                   f'<span><b>{esc(c["name"])}</b><p>{esc(c["idea"])}</p></span></a></div>')
+    return "\n".join(out).replace("<p>", '<span class="idea">').replace("</p>", "</span>")
+
+
 def build(template, target, parts):
     page = (HERE / template).read_text(encoding="utf-8")
     for mark, text in {"ICON": ICON, "MOTION": MOTION, "FOOT": FOOT, **parts}.items():
@@ -107,5 +116,7 @@ def build(template, target, parts):
 
 
 build("home.template.html", "index.html", {"WORDMARK": still_wordmark(), "BURSA": bursa(), "PAY": pay(), "PROJECTS": short_list()})
-build("work.template.html", "portfolio.html", {"PROJECTS": full_list()})
+build("work.template.html", "portfolio.html", {"PROJECTS": full_list(), "FOOT": FOOT % '<a href="about/">About</a>'})
+build("about.template.html", "about/index.html", {"CAFES": tiles(), "FOOT": FOOT % '<a href="../">Home</a>'})
+(REPO / "assets/sample/face.json").write_text(json.dumps(data["face"], separators=(",", ":")), encoding="utf-8")
 print(dict(Counter(p["cat"] for p in projects)), sum(1 for p in projects if p["live"]), "live,", sum(1 for p in projects if p["code"]), "with code")

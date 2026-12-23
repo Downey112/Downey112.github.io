@@ -50,10 +50,6 @@
 .none { padding: 60px 0; font-size: 1.125rem; font-weight: 500; }
 .none button { font-weight: 600; text-decoration: underline; }
 
-.end { padding: clamp(72px, 12svh, 130px) var(--pad) 14px; display: grid; gap: 18px; }
-.end h2 { font-size: clamp(2.25rem, 5.3vw, 6rem); line-height: .96; max-width: 9em; }
-.end .foot { margin-top: clamp(48px, 9svh, 110px); }
-
 @media (max-width: 1000px), (max-height: 560px) {
   .tools { flex-wrap: wrap; position: static; padding: 14px 0 16px; }
   .find { margin-left: 0; }
