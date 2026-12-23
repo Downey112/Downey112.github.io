@@ -1,7 +1,8 @@
 // The project list. Its rows are the data: every row gets a dot, and every filter or search re-stacks the pile.
 import { $, $$, clamp, still, page } from './ui.js';
 
-const rows = $$('.row').map((el, i) => ({ el, i, cat: el.dataset.cat, text: el.textContent.toLowerCase().replace(/\s+/g, ' '), name: $('h2', el).textContent, fact: $('.fact', el).textContent, on: true }));
+const plain = t => t.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim();       // typed apostrophes are straight, printed ones are curly
+const rows = $$('.row').map((el, i) => ({ el, i, cat: el.dataset.cat, text: plain(el.textContent), name: $('h2', el).textContent, fact: $('.fact', el).textContent, on: true }));
 const bins = [['pipelines', 'Data systems'], ['econometrics', 'Analytics'], ['ai', 'AI and agents'], ['apps', 'Apps']];      // tallest in the middle
 const figure = $('.bins'), pile = $('.pile'), tools = $('.tools'), list = $('.rows'), none = $('.none'), count = $('.count'), search = $('#q'), buttons = $$('.filters button');
 const tip = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'tip' }));
@@ -29,6 +30,7 @@ function say(e, text) {
 
 // Where every dot belongs: matching projects at the bottom of their stack at full size, the others small above them.
 function stack() {
+  if (still()) rows.forEach(r => [r.el, r.dot].forEach(e => e.getAnimations().forEach(a => a.cancel())));
   const W = pile.clientWidth, H = pile.clientHeight, lab = 48, step = W / bins.length, tallest = Math.ceil(Math.max(...bins.map(([k]) => rows.filter(r => r.cat === k).length)) / 2);
   const pitch = Math.min((step - 14) / 2, (H - lab) / tallest), size = pitch * .9;
   pile.style.setProperty('--size', `${size.toFixed(1)}px`);
@@ -44,7 +46,7 @@ function stack() {
 }
 
 function apply() {
-  const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean), before = new Map();
+  const words = plain(search.value).split(' ').filter(Boolean), before = new Map();
   if (!still()) rows.forEach(r => { if (r.on) { const y = r.el.getBoundingClientRect().top; if (y < innerHeight * 1.5 && y > -innerHeight * .5) before.set(r, y); } });
   rows.forEach(r => { r.on = (cat === 'all' || r.cat === cat) && words.every(w => r.text.includes(w)); r.el.hidden = !r.on; });
   buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === cat));

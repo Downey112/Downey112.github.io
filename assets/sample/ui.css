@@ -125,6 +125,7 @@ html[data-motion=off] .motion .i-play { display: block; }
   ::view-transition-old(root) { animation: leave 420ms var(--ease-travel) both; }
   ::view-transition-new(root) { animation: arrive 420ms var(--ease-travel) both; }
 }
+html[data-motion=off]::view-transition-group(*), html[data-motion=off]::view-transition-old(root), html[data-motion=off]::view-transition-new(root) { animation: none; }
 @keyframes leave { to { transform: translateY(-24%); } }
 @keyframes arrive { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 
@@ -133,4 +134,20 @@ html[data-motion=off] .motion .i-play { display: block; }
 .js[data-motion=on] .rise:not(.up) .ch-l { transform: scaleY(0); }
 .rise.up .ch-l { transition: transform 700ms var(--ease-entrance) calc(var(--d, 0) * 1ms); }
 
-@media print { canvas, .bar, .dock, .motion { display: none !important; } }
+/* On paper everything is in its final state, colours included, and nothing is pinned. */
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  canvas, .bar, .dock, .tip, .skip, .tools, .bins, .floor, .ask, .events, .strip, .pages, .marks, [data-tamper], .dots, .under { display: none !important; }
+  .ch, .stage, .plot, .site, .hero, .top { position: relative !important; height: auto !important; min-height: 0 !important; max-height: none !important; }
+  .stage::after { display: none !important; }
+  .ch-l, .photo { transform: none !important; clip-path: none !important; }
+  .js .still { visibility: visible !important; }
+  .mark { height: 340px; }
+  .cells { position: static !important; translate: none !important; opacity: 1 !important; }
+  :is(.pic, .shots)::after { display: none !important; }
+  html { background: none; }
+  .site { padding-bottom: 0; }
+  .shots { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+  .shots img { position: static !important; width: auto !important; height: 270px !important; }
+  .row, .job, .site, .tile { break-inside: avoid; }
+}

@@ -41,7 +41,8 @@ class Tags {
   constructor(layer) { this.layer = layer; this.map = new Map(); }
   put(key, text, x, y, { ax = 0, ay = 0, cls = '', bold = '' } = {}) {
     let e = this.map.get(key);
-    if (!e) { e = make('span', { className: `tag ${cls}` }); this.layer.append(e); this.map.set(key, e); }
+    if (!e) { e = make('span'); this.layer.append(e); this.map.set(key, e); }
+    if (e.cls !== cls) e.className = `tag ${e.cls = cls}`;
     const want = bold + '\n' + text;
     if (e.dataset.t !== want) { e.dataset.t = want; e.replaceChildren(...(bold ? [make('b', { textContent: bold })] : []), text); }
     e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(${ax * -100}%, ${ay * -100}%)`;
@@ -175,7 +176,7 @@ export function scenes(app) {
         const x = box.x + i * step, x2 = x + across * pitch + pitch * 1.1;
         const put = (x0, k, inkOf, id) => sh.add(x0 + (k % across + .5) * pitch, me.base - (Math.floor(k / across) + .5) * pitch, pitch * .82, inkOf, id);
         for (let k = 0; k < r.a; k++) put(x, k, 0, i * 1e5 + k);
-        for (let k = 0; k < r.nl + r.ne; k++) put(x2, k, k < r.nl ? 1 : 2, i * 1e5 + 5e4 + k);
+        for (let k = 0; k < r.nl + r.ne; k++) put(x2, k, k >= r.a ? 3 : k < r.nl ? 1 : 2, i * 1e5 + 5e4 + k);
         if (i === me.target) for (let k = r.nl + r.ne; k < r.a + 100; k++) { put(x2, k, 3, i * 1e5 + 5e4 + k); sh.s[sh.n - 1] = 0; }
       });
       me.x2 = i => box.x + i * step + across * pitch + pitch * 1.1;
@@ -250,6 +251,7 @@ export function scenes(app) {
     },
     ready(sec) {
       const input = $('#floor', sec), out = $('.floor output', sec), p = data.pay, me = this, edge = ['1,000', '1,500', '2,000', '2,500', '3,000', '4,000', '5,000'];
+      me.floor = +input.value;                                    // a reload may bring back the reader's last choice
       const say = () => {
         out.replaceChildren(make('b', { textContent: `${num(p.upTo[me.floor], 1)}%` }), make('span', { textContent: `of ${num(p.n)} graduates earned RM${edge[me.floor]} or less` }));
         input.setAttribute('aria-valuetext', `RM${edge[me.floor]}`);

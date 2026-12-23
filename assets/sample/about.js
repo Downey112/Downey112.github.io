@@ -22,8 +22,8 @@ $$('.site').forEach(el => el.addEventListener('focusin', e => {    // a poster c
 function layout() {
   if (!face || (!field && !plain)) return;
   const h = hero.getBoundingClientRect(), r = photo.getBoundingClientRect(), next = { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height };
-  if (still()) develop();
-  if (box && canvas.w === h.width && canvas.h === h.height && Object.keys(next).every(k => Math.abs(next[k] - box[k]) < .5)) return;
+  const cut = still() && fall >= 0; if (still()) develop();
+  if (!cut && box && canvas.w === h.width && canvas.h === h.height && Object.keys(next).every(k => Math.abs(next[k] - box[k]) < .5)) return;
   box = next; canvas.w = h.width; canvas.h = h.height; shape = portrait(field || plain, face, box, true);
   if (!field) return sketch(canvas, h.width, h.height, shape, inks);
   field.resize(h.width, h.height, Math.min(devicePixelRatio || 1, 2));
@@ -46,7 +46,7 @@ function frame(now) {
     f.tone = Uint8Array.from(atob(f.tone), c => c.charCodeAt(0)); face = f;
   } catch (err) { console.warn('Showing the photograph only:', err.message); develop(); hint.hidden = true; return; }
   try { field = new Field(canvas); } catch (err) { plain = dice(); }
-  const play = field && !still() && scrollY < hero.offsetHeight * .6 && !photo.classList.contains('late');
+  const play = field && !still() && scrollY < hero.offsetHeight * .6 && !document.documentElement.classList.contains('late');
   if (play) fall = 0; else develop();
   layout();
   if (play) raf = requestAnimationFrame(t => { last = t; frame(t); });

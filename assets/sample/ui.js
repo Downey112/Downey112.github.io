@@ -31,7 +31,7 @@ export function motionSwitch(around = apply => apply()) {
     if (!on) $$('.rise').forEach(h => h.classList.add('up'));
   });
   button.hidden = false; say(); button.addEventListener('click', () => set(still(), true));
-  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { let m = null; try { m = localStorage.getItem('motion'); } catch (err) { /* private mode */ } if (!m) set(!e.matches); });
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { let m = null; try { m = localStorage.getItem('motion'); } catch (err) { /* private mode */ } if (!m && !button.hidden) set(!e.matches); });
   return button;
 }
 

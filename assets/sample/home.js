@@ -26,7 +26,11 @@ dock.hidden = small.matches;
 const moves = [['.ask', 'budget'], ['.answer', 'budget'], ['[data-tamper]', 'bursa'], ['.verdict', 'bursa'], ['.events', 'rail']].map(([q, k]) => {
   const el = $(q, byKey[k].el), home = document.createComment(q), plot = $('.plot', byKey[k].el); el.before(home); return { el, home, plot };
 });
-function arrange() { moves.forEach(m => { if (small.matches) m.plot.insertBefore(m.el, $('.key', m.plot)); else m.home.after(m.el); }); dock.hidden = small.matches; }
+function arrange() {
+  if (arrange.small === small.matches) return; arrange.small = small.matches; const had = document.activeElement;
+  moves.forEach(m => { if (small.matches) m.plot.insertBefore(m.el, $('.key', m.plot)); else m.home.after(m.el); });
+  dock.hidden = small.matches; if (had && had !== document.activeElement) had.focus({ preventScroll: true });
+}
 arrange();
 
 const button = motionSwitch(apply => {                            // the page changes length, so stay in the same section
@@ -113,8 +117,8 @@ function heroBox() {
   return [{ x: m.left - st.left, y: m.top - st.top, w: m.width, h: m.height }, quiet];
 }
 function layout() {
-  measure();
-  if (!field && !plain) return;
+  measure(); layout.stacked = stacked.matches;
+  if (!scene || (!field && !plain)) return;                      // still downloading
   if (field) wordmark(); else stillWordmark();
   sections.forEach(s => {
     const sc = scene.S[s.key]; if (!sc.beats) return;
@@ -346,14 +350,15 @@ function hover() {
 addEventListener('click', e => { if (pointer.type === 'mouse' || !e.target.closest?.('.plot') || e.target.closest('a, button, input')) return; pointer.x = e.clientX; pointer.y = e.clientY; hover(); });
 function hintDone() {                                            // read and tried: the letters may use its space now
   const h = $('.hint', hero.el); if (h.classList.contains('done')) return;
-  h.classList.add('done'); if (field) { hero.quiet = heroBox()[1]; mark.duck(hero.quiet); }
+  h.classList.add('done'); if (field && mark) { hero.quiet = heroBox()[1]; mark.duck(hero.quiet); }
 }
+addEventListener('pointerdown', e => { pointer.type = e.pointerType; }, { passive: true });
 let hoverRaf = 0;
 addEventListener('pointermove', e => {
   pointer.x = e.clientX; pointer.y = e.clientY; pointer.type = e.pointerType;
   const inHero = scrollY < 4 && e.clientY > 60, first = !pointer.on;
   pointer.on = scrollY < 4 ? inHero : true;
-  if (inHero && !intro && (pointer.played += Math.min(40, Math.hypot(e.movementX, e.movementY))) > 1100) hintDone();
+  if (inHero && mark && !intro && (pointer.played += Math.min(40, Math.hypot(e.movementX, e.movementY))) > 1100) hintDone();
   if (pointer.type === 'mouse' && !hoverRaf) hoverRaf = requestAnimationFrame(() => { hoverRaf = 0; hover(); });
   if (first || scrollY > byKey.close.top - VH * .2) wake();
 }, { passive: true });
@@ -367,37 +372,37 @@ let wide = innerWidth, tall = innerHeight, timer = 0;
 addEventListener('resize', () => {
   // Phones resize when the address bar slides away: the canvas is already as tall as it can get, so ignore that.
   const touch = matchMedia('(pointer: coarse)').matches; view = innerHeight; wake();
-  if (innerWidth === wide && touch && Math.abs(innerHeight - tall) < 160) return;
+  if (innerWidth === wide && touch && Math.abs(innerHeight - tall) < 160 && small.matches === arrange.small && stacked.matches === layout.stacked) return;
   clearTimeout(timer); timer = setTimeout(() => { wide = innerWidth; tall = innerHeight; arrange(); dpr = Math.min(devicePixelRatio || 1, 2); layout(); wake(); }, 140);
 });
 
 // ---------------------------------------------------------------------------------- start
 measure(); wake();
 (async () => {
-  const fonts = Promise.race([document.fonts.ready.then(() => document.fonts.load('40px "Special Gothic Expanded One"')), new Promise(r => setTimeout(r, 1800))]);
+  const fonts = Promise.race([document.fonts.ready.then(() => document.fonts.load('40px "Special Gothic Expanded One"')).catch(() => {}), new Promise(r => setTimeout(r, 1800))]);
   try { field = new Field(canvas); } catch (err) { flatten(err); }
   dpr = Math.min(devicePixelRatio || 1, 2);
-  try { data = await load(new URL('data.json', import.meta.url)); } catch (err) { field = plain = null; root.dataset.field = 'none'; console.warn('No data, so no drawings:', err.message); return; }
+  try { data = await load(new URL('data.json', import.meta.url)); } catch (err) { console.warn('No data, so no drawings:', err.message); field = plain = null; calm(); measure(); return; }
   await fonts;
   if (root.dataset.field === 'none' && field) flatten(new Error('it took too long to load'));      // the still page is already up
   scene = scenes(app); Tags = scene.Tags; sections.forEach(s => scene.S[s.key].ready?.(s.el));
   if (!field) { layout(); root.dataset.field = 'flat'; wake(); return; }
-  begin(); if (!still()) intro = { t: 0 };
+  begin(); if (!still()) { intro = { t: 0 }; $('.hint', hero.el).classList.add('wait'); }
   last = performance.now(); wake();
   new ResizeObserver(() => { const h = document.body.offsetHeight; if (Math.abs(h - (measure.h || h)) > 2) { measure(); wake(); } measure.h = h; }).observe(document.body);
 })();
 function begin() {
-  mark = new Wordmark(); rain = new Rain(field); shapes = {}; intro = null;
-  const hint = $('.hint', hero.el); hint.hidden = still(); if (!still()) hint.classList.add('wait');
+  mark = new Wordmark(); rain = new Rain(field); shapes = {}; intro = leap = null; tweens = []; takeOff.buf = null;
+  const hint = $('.hint', hero.el); hint.hidden = still();
   layout(); root.dataset.field = 'on';
 }
 // No WebGL2, or it was taken away: the page lies flat, with every chart drawn once and every control still working.
 function flatten(why) {
   console.warn('Drawing the still version:', why.message);
-  field = null; plain = dice(); shapes = {}; tweens = []; intro = leap = null;
-  root.dataset.field = 'none'; root.dataset.motion = 'off'; button.hidden = true; $$('.rise').forEach(h => h.classList.add('up')); $('.hint', hero.el).hidden = true;
+  field = null; plain = dice(); shapes = {}; tweens = []; intro = leap = null; calm();
   if (scene) { layout(); root.dataset.field = 'flat'; }
 }
+function calm() { root.dataset.field = 'none'; root.dataset.motion = 'off'; button.hidden = true; $$('.rise').forEach(h => h.classList.add('up')); $('.hint', hero.el).hidden = true; }
 let gone = 0;
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); field = null; gone = setTimeout(() => flatten(new Error('the graphics context was lost')), 3000); });
 canvas.addEventListener('webglcontextrestored', () => { clearTimeout(gone); if (plain) return; try { field = new Field(canvas); begin(); wake(); } catch (err) { flatten(err); } });

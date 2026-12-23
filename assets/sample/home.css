@@ -50,8 +50,8 @@ html:is([data-field=none], [data-field=flat]) #field, html:not(.js) #field { dis
 .cell p { font-size: 1rem; line-height: 1.4; }
 .cell .pg { font-weight: 700; white-space: nowrap; }
 .strip { height: 34px; margin: 8px 0 8px; }
-.js[data-motion=on] .cells { opacity: 0; transition: opacity 260ms linear; }
-.js[data-motion=on] .lit[data-beat="2"] .cells { opacity: 1; transition: opacity 420ms linear 60ms; }
+.js[data-motion=on][data-field=on] .cells { opacity: 0; transition: opacity 260ms linear; }
+.js[data-motion=on][data-field=on] .lit[data-beat="2"] .cells { opacity: 1; transition: opacity 420ms linear 60ms; }
 .pages .tag { font-size: .8125rem; transition: opacity 200ms linear; }
 .lit[data-beat="2"] .pages .tag { opacity: 0; }
 
