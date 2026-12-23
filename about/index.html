@@ -1,330 +1,200 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luqman Hakim | About</title>
-  <meta name="description" content="Muhammad Luqman Hakim: UiTM statistics student and Alto Soft BA intern who designs and builds websites. Four live sites, 22 café demos, 34 projects. Available for graduate AI Engineer roles from March 2027.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Luqman Hakim | About">
-  <meta property="og:description" content="Four live sites, 22 café demos you can open, and my background. Available for graduate AI Engineer roles from March 2027.">
-  <meta property="og:image" content="https://downey112.github.io/assets/web/portfolio.webp">
-  <meta name="theme-color" content="#1d2633">
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Luqman Hakim</title>
+<meta name="description" content="Muhammad Luqman Hakim is a UiTM statistics student and Alto Soft BA intern who builds AI systems and websites: 34 projects, four live sites and 22 café demos. Open to graduate AI Engineer roles from March 2027.">
+<meta name="theme-color" content="#ffb4dc">
+<link rel="canonical" href="https://downey112.github.io/about/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://downey112.github.io/about/">
+<meta property="og:title" content="About Luqman Hakim">
+<meta property="og:description" content="Statistics student who builds AI systems and websites. Open to graduate AI Engineer roles from March 2027.">
+<meta property="og:image" content="https://downey112.github.io/assets/sample/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%232a2dd4' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23f3f5f0' d='M10 40h8v8h8v6H10z'/%3E%3Cpath fill='%23ffb4dc' d='M30 10h8v18h8V10h8v44h-8V35h-8v19h-8z'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/sample/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/sample/fonts/special-gothic-expanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/sample/ui.css">
+<link rel="stylesheet" href="../assets/sample/about.css">
+<script>
+// Remembers the motion choice before first paint, and shows the photograph if the script is late or missing.
+(function (d) {
+  var m = null; try { m = localStorage.getItem('motion'); } catch (e) {}
+  d.classList.add('js'); d.dataset.motion = (m ? m === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'off' : 'on';
+  setTimeout(function () { if (!document.querySelector('.photo.out')) d.classList.add('late'); }, 6000);
+})(document.documentElement);
+</script>
+<script type="module" src="../assets/sample/about.js"></script>
+<link rel="modulepreload" href="../assets/sample/ui.js">
+<link rel="modulepreload" href="../assets/sample/field.js">
+<link rel="modulepreload" href="../assets/sample/face.js">
+<link rel="preload" href="../assets/sample/face.json" as="fetch" crossorigin>
 </head>
-<body class="page-about">
+<body>
+<a class="skip" href="#background">Skip to my background</a>
+<header class="bar" data-on="bandung">
+  <a class="me" href="../">Luqman Hakim</a>
+  <nav aria-label="Main">
+    <a href="../#work">Work</a>
+    <a href="../#record">Record</a>
+    <a href="./" aria-current="page">About</a>
+    <a class="wide-only" href="mailto:luqmansyahrulnizam@gmail.com">Email</a>
+  </nav>
+  <button class="motion" type="button" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5 13 8l-9 5.5z"/></svg><span>Pause motion</span></button>
+</header>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+<main>
+<section class="hero" data-ground="bandung" aria-labelledby="title">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1 class="page-title" id="title">Statistics student who builds AI systems and websites</h1>
+    <p class="lead">I’m in my final year at UiTM and an intern business analyst at Alto Soft. Away from class I’ve built:</p>
+    <ul class="tally">
+      <li><a href="../portfolio.html">34 AI and data projects<i style="--n:34;animation-timing-function:steps(34)"></i></a></li>
+      <li><a href="#lab">22 café demo sites<i style="--n:22;animation-timing-function:steps(22)"></i></a></li>
+      <li><a href="#websites">4 live websites<i style="--n:4;animation-timing-function:steps(4)"></i></a></li>
+    </ul>
+    <p class="go"><a class="btn" href="mailto:luqmansyahrulnizam@gmail.com?subject=Graduate%20role">Email me about a role</a><a class="lnk" href="#websites">See the websites</a></p>
+  </div>
+  <div class="figure"><img class="photo" src="../assets/web/portrait-cut.webp" width="584" height="720" alt="Luqman Hakim in a dark suit and striped tie" fetchpriority="high"></div>
+  <p class="under" hidden>There are 12,802 dots under this photo.</p>
+</section>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="../">Luqman Hakim</a>
-      <nav class="site-nav" aria-label="Primary">
-        <ul>
-          <li><a href="#background">Background</a></li>
-          <li><a href="#websites">Websites</a></li>
-          <li><a href="#lab">Café demos</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href="../">Main portfolio</a></li>
-        </ul>
-      </nav>
+<section class="back" id="background" data-ground="santan" aria-labelledby="h-back">
+  <h2 class="grow" id="h-back">Background</h2>
+  <div class="jobs">
+    <article class="job">
+      <header><h3>Business Analyst Intern</h3><p>Alto Soft Sdn Bhd</p><p>October 2026 to now</p></header>
+      <div>
+        <p class="lead">I lead user acceptance testing (UAT) and final acceptance testing (FAT) for v2 of a public-sector system with 17 user roles: attendance, booking, complaints and reports.</p>
+        <dl>
+          <div><dt>Testing</dt><dd>For UAT I wrote 235 test cases and a 60-case script for the improvements, then led the 14 December 2026 session with four client testers. For FAT I turned the change requests that followed into a 6-case script tied to backlog tickets, and checked the changes on the development site.</dd></div>
+          <div><dt>Requirements</dt><dd>I wrote the user requirements specification and traced it to the contract and the meeting minutes.</dd></div>
+          <div><dt>Defects</dt><dd>I found an HTTP 500 error that blocked every attendance-reason submission, and I retest what the developers fix.</dd></div>
+          <div><dt>Documents</dt><dd>I keep the user manuals and meeting minutes up to date. I’m also writing the first SOP for setting up fingerprint attendance devices.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="job">
+      <header><h3>AI engineer certificates</h3><p>DataCamp and Hugging Face</p><p>November 2026</p></header>
+      <p class="plain">DataCamp’s Data Scientist, AI Engineer for Data Scientists Associate and AI Engineer for Developers Associate. The agent I built for the Hugging Face Agents Course scored 85% on its GAIA test, 17 questions out of 20.</p>
+    </article>
+    <article class="job">
+      <header><h3>Customer Service Agent</h3><p>SRG Asia Pacific, for Maxis</p><p>August to September 2025</p></header>
+      <p class="plain">Part-time. I handled more than 20 technical and billing questions a day in the CRM.</p>
+    </article>
+    <article class="job">
+      <header><h3>B.Sc. (Hons.) Statistics</h3><p>UiTM Kota Bharu, CGPA 3.11</p><p>October 2023 to February 2027</p></header>
+      <div>
+        <p class="plain">I study mathematical statistics, linear algebra, applied regression analysis and research methodology, and I program in SAS, R and Python. On the applied side there’s business data analytics, data visualisation and decision support systems.</p>
+        <dl>
+          <div><dt>Final-year project</dt><dd>What makes UiTM Kota Bharu students want to buy a smartphone? A regression on a stratified sample of 100 gave an adjusted R² of 0.640. Product features (β = 0.431) and brand image (β = 0.404) were the strongest predictors.</dd></div>
+          <div><dt>Coursework</dt><dd>A Power BI churn dashboard on IBM’s sample of 7,043 telco customers, and a group project that sorted 4,498 hotel reviews into positive and negative.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="job">
+      <header><h3>Multimedia and Publicity</h3><p>COMOBISTA, UiTM</p><p>October 2023 to February 2024</p></header>
+      <p class="plain">Posters and digital publicity for faculty events, on deadline. It was my first design work for other people.</p>
+    </article>
+    <article class="job">
+      <header><h3>Foundation in Engineering</h3><p>UiTM Selangor, Dengkil, CGPA 3.44</p><p>August 2022 to June 2023</p></header>
+      <div>
+        <p class="plain">My pre-university year: maths, science and introductory programming, from structured code to functions and arrays.</p>
+        <dl>
+          <div><dt>Built</dt><dd>An Arduino safety box with a tilt sensor. It won silver at PIITRAM 2023, a pre-university innovation competition at UPM, and a consolation prize at the UiTM Arduino Showcase 2022.</dd></div>
+          <div><dt>Led</dt><dd>I was class representative, the link between my classmates and our lecturers, and completed UiTM’s leadership course for class leaders.</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="websites" aria-labelledby="h-sites">
+  <div class="wall" data-ground="santan">
+    <h2 class="grow" id="h-sites">Four live websites</h2>
+    <p class="lead">I designed and built all four. The phone pictures are the same pages at 390 pixels wide.</p>
+  </div>
+  <article class="site" data-ground="kunyit">
+    <div class="words">
+      <h3>aa coffee</h3>
+      <p>The site of a real coffee kiosk at Stesen Bas Baling, Kedah, live with the owner’s go-ahead. It has the menu, an open-now badge, directions, reviews and a Misi Delivery order link, in Bahasa Melayu or English.</p>
+      <p class="made">HTML, CSS and JavaScript on Cloudflare Pages</p>
+      <p class="go"><a class="btn" href="https://aacoffee.me/" target="_blank" rel="noopener">Open aacoffee.me</a></p>
     </div>
-  </header>
-
-  <main id="main">
-
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <h1 id="hero-title">Statistics student who builds AI systems and websites</h1>
-          <p class="hero-summary">Final year at UiTM, BA intern leading UAT and FAT at Alto Soft right now. Away from class I build data and AI projects, thirty-four so far, and sites, four of them live.</p>
-          <dl class="stats-list">
-            <div class="stat"><dt>Projects</dt><dd class="stat-value">34</dd></div>
-            <div class="stat"><dt>Live sites</dt><dd class="stat-value">4</dd></div>
-            <div class="stat"><dt>Café demos</dt><dd class="stat-value">22</dd></div>
-            <div class="stat"><dt>Available</dt><dd class="stat-value is-date">Mar 2027</dd></div>
-          </dl>
-          <div class="hero-actions">
-            <a class="btn-primary" href="mailto:luqmansyahrulnizam@gmail.com?subject=Graduate%20role">Email me about a role</a>
-            <a class="link-secondary" href="#websites">See the websites</a>
-          </div>
-        </div>
-        <div class="hero-figure">
-          <img src="../assets/web/portrait.webp" width="584" height="720" alt="Luqman Hakim in a dark suit and striped tie" fetchpriority="high">
-        </div>
-      </div>
-    </section>
-
-    <section class="section-container" id="background" aria-labelledby="background-h">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <h2 class="section-title" id="background-h">Background</h2>
-        </div>
-      </div>
-      <ol class="bg-list">
-        <li class="bg-item">
-          <span class="bg-date">Aug 2022 – Jun 2023</span>
-          <div class="bg-body">
-            <h3>Foundation in Engineering, UiTM Selangor</h3>
-            <p>CGPA 3.44. My pre-university year at the Dengkil campus: maths, science and introductory programming, from structured code to functions and arrays.</p>
-            <p>I built an Arduino safety box with a tilt sensor. It won silver at PIITRAM 2023, a pre-university innovation competition at UPM, and a consolation prize at the UiTM Arduino Showcase 2022.</p>
-            <p>I was also class representative, the link between my classmates and our lecturers, and completed UiTM’s leadership course for class leaders.</p>
-          </div>
-        </li>
-        <li class="bg-item">
-          <span class="bg-date">Oct 2023 – Feb 2024</span>
-          <div class="bg-body">
-            <h3>Multimedia &amp; Publicity, COMOBISTA, UiTM</h3>
-            <p>Posters and digital publicity for faculty events, on deadline. My first design work for other people.</p>
-          </div>
-        </li>
-        <li class="bg-item">
-          <span class="bg-date">Oct 2023 – Feb 2027</span>
-          <div class="bg-body">
-            <h3>B.Sc. (Hons.) Statistics, UiTM Kota Bharu</h3>
-            <p>CGPA 3.11. I study mathematical statistics, linear algebra, applied regression analysis and research methodology, with programming in SAS, R and Python. On the applied side: business data analytics, data reporting and visualisation, and decision support systems.</p>
-            <p>My final-year project asks what makes UiTM Kota Bharu students want to buy a smartphone. A regression on a stratified sample of 100 gave an adjusted R² of 0.640, with product features (β = 0.431) and brand image (β = 0.404) the strongest predictors.</p>
-            <p>Coursework includes a Power BI churn dashboard on IBM’s sample of 7,043 telco customers and a group project that classified 4,498 hotel reviews as positive or negative. My Alto Soft internship is the final semester.</p>
-          </div>
-        </li>
-        <li class="bg-item">
-          <span class="bg-date">Aug 2025 – Sep 2025</span>
-          <div class="bg-body">
-            <h3>Customer Service Agent, SRG Asia Pacific / Maxis</h3>
-            <p>Part-time. 20+ technical and billing questions a day, worked in the CRM.</p>
-          </div>
-        </li>
-        <li class="bg-item">
-          <span class="bg-date">Oct 2026 – now</span>
-          <div class="bg-body">
-            <h3>Business Analyst Intern, Alto Soft Sdn Bhd <span class="now-label">Now</span></h3>
-            <p>I lead user acceptance testing (UAT) and final acceptance testing (FAT) for v2 of a public-sector attendance, booking, complaints and reports system with 17 user roles.</p>
-            <p>For UAT I wrote 235 test cases plus a 60-case script for the improvements, then led the 14 December 2026 session with four client testers. For FAT I turned the change requests that followed into a 6-case script tied to backlog tickets, and checked the changes on the development site.</p>
-            <p>I also wrote the user requirements specification, traced to the contract and meeting minutes. I found an HTTP 500 error that blocked every attendance-reason submission, and I retest developer fixes. I keep the user manuals and meeting minutes up to date, and I’m writing the first SOP for setting up fingerprint attendance devices.</p>
-          </div>
-        </li>
-        <li class="bg-item">
-          <span class="bg-date">Nov 2026</span>
-          <div class="bg-body">
-            <h3>AI Engineer certifications</h3>
-            <p>DataCamp Data Scientist, AI Engineer for Data Scientists Associate and AI Engineer for Developers Associate. My Hugging Face Agents Course agent scored 85% on GAIA.</p>
-          </div>
-        </li>
-        <li class="bg-item">
-          <span class="bg-date">From Mar 2027</span>
-          <div class="bg-body">
-            <h3>Next: graduate AI Engineer</h3>
-            <p>A graduate role in the Klang Valley. The <a href="../#projects">34 projects on the main page</a> show what I can do.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section-container" id="websites" aria-labelledby="websites-h">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <h2 class="section-title" id="websites-h">Four live websites</h2>
-        </div>
-      </div>
-      <p class="section-lead">Designed and built by me. The phone shots are the same pages at 390px wide.</p>
-
-      <article class="build">
-        <div class="build-shots">
-          <div class="desk"><img src="../assets/web/portfolio.webp" width="960" height="600" loading="lazy" decoding="async" alt="Portfolio home page: name, role line and portrait on a plain off-white page"></div>
-          <div class="phone"><img src="../assets/web/portfolio-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="The same portfolio at phone width"></div>
-        </div>
-        <div class="build-body">
-          <p class="build-host">GitHub Pages</p>
-          <h3>Portfolio</h3>
-          <p>My main site: a plain, fast page with 34 data and AI projects, each with its numbers, stack and links. Light and dark mode, no frameworks.</p>
-          <ul class="tech-stack" aria-label="Built with">
-            <li class="tech-pill">HTML &amp; CSS</li>
-            <li class="tech-pill">Vanilla JS</li>
-          </ul>
-          <a class="golink" href="https://downey112.github.io/" target="_blank" rel="noopener">Open the live site</a>
-        </div>
-      </article>
-
-      <article class="build flip">
-        <div class="build-shots">
-          <div class="desk"><img src="../assets/web/rasa.webp" width="960" height="600" loading="lazy" decoding="async" alt="Rasa Kampung home page in Malay: headline about kuih raya, cakes and kuih-muih made to order, with green and pink category bars and two hanging ketupat"></div>
-          <div class="phone"><img src="../assets/web/rasa-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="Rasa Kampung at phone width"></div>
-        </div>
-        <div class="build-body">
-          <p class="build-host">Vercel + Neon</p>
-          <h3>Rasa Kampung</h3>
-          <p>Order site for my family's kuih and cake business: kuih raya, kek, kuih-muih, lauk. Pickup or delivery, bank transfer or cash, plus an admin side for orders. All in Bahasa Melayu, banana-leaf green, with a swaying ketupat you can pause.</p>
-          <ul class="tech-stack" aria-label="Built with">
-            <li class="tech-pill">Next.js 16</li>
-            <li class="tech-pill">Prisma</li>
-            <li class="tech-pill">Postgres (Neon)</li>
-            <li class="tech-pill">Auth.js</li>
-          </ul>
-          <a class="golink" href="https://rasa-kampung.vercel.app/" target="_blank" rel="noopener">Open the live site</a>
-        </div>
-      </article>
-
-      <article class="build">
-        <div class="build-shots">
-          <div class="desk"><img src="../assets/web/residual.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Residual home page: black background, serif title The Residual, an amber button and a dotted regression line"></div>
-          <div class="phone"><img src="../assets/web/residual-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="The Residual at phone width"></div>
-        </div>
-        <div class="build-body">
-          <p class="build-host">Vercel</p>
-          <h3>The Residual</h3>
-          <p>Editorial site for statistics graduates about the anomalies in Malaysian open data, the part the fitted line leaves out. Obsidian and amber, Cinzel and Space Grotesk, procedural 3D pieces you can drag.</p>
-          <ul class="tech-stack" aria-label="Built with">
-            <li class="tech-pill">Next.js 15</li>
-            <li class="tech-pill">React Three Fiber</li>
-            <li class="tech-pill">Framer Motion</li>
-          </ul>
-          <a class="golink" href="https://the-residual-lilac.vercel.app/" target="_blank" rel="noopener">Open the live site</a>
-        </div>
-      </article>
-
-      <article class="build flip">
-        <div class="build-shots">
-          <div class="desk"><img src="../assets/web/aacoffee.webp" width="960" height="600" loading="lazy" decoding="async" alt="aa coffee home page in Malay: cream background, the wordmark aa coffee split by a pill-shaped photo of an iced coffee, the line Cafe &amp; Kiosk Kopi di Stesen Bas Baling, an open-now badge and order buttons"></div>
-          <div class="phone"><img src="../assets/web/aacoffee-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="aa coffee at phone width"></div>
-        </div>
-        <div class="build-body">
-          <p class="build-host">Cloudflare Pages</p>
-          <h3>aa coffee</h3>
-          <p>Site for a real coffee kiosk at Stesen Bas Baling, Kedah, live with the owner's go-ahead. Menu, opening hours with an open-now badge, directions, reviews and a Misi Delivery order link, in Bahasa Melayu or English. String lights across the top, set up for Google search.</p>
-          <ul class="tech-stack" aria-label="Built with">
-            <li class="tech-pill">HTML &amp; CSS</li>
-            <li class="tech-pill">Vanilla JS</li>
-            <li class="tech-pill">Cloudflare Pages</li>
-          </ul>
-          <a class="golink" href="https://aacoffee.me/" target="_blank" rel="noopener">Open the live site</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="section-container" id="lab" aria-labelledby="lab-h">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <h2 class="section-title" id="lab-h">22 café sites, one idea each</h2>
-        </div>
-      </div>
-      <p class="section-lead">One made-up coffee shop at a time, one idea to carry it: a pressure gauge, a sticker tray, a roast slider, a 3D roastery. Each is a single HTML file.</p>
-      <ol class="lab-grid">
-        <li class="lab-item"><a class="lab-tile" href="lab/1-arang-coffee-motion.html" aria-labelledby="c1"><img src="../assets/web/coffee-1-arang-coffee-motion.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c1"><strong>Arang</strong><span>Dark espresso bar. Video hero, “Slow coffee, fast city.”</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/2-teduh-roastery-warm-minimal.html" aria-labelledby="c2"><img src="../assets/web/coffee-2-teduh-roastery-warm-minimal.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c2"><strong>Teduh Roastery</strong><span>Warm, minimal bean shop with subscriptions.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/3-laju-coffee-app-first.html" aria-labelledby="c3"><img src="../assets/web/coffee-3-laju-coffee-app-first.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c3"><strong>Laju</strong><span>App-first chain. Order ahead, skip the queue.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/4-kopitiam-heritage.html" aria-labelledby="c4"><img src="../assets/web/coffee-4-kopitiam-heritage.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c4"><strong>Kopitiam Tanjung Rambai</strong><span>Heritage kopitiam with a tap-to-learn kopi glossary.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/6-tanah-terroir-roasters.html" aria-labelledby="c5"><img src="../assets/web/coffee-6-tanah-terroir-roasters.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c5"><strong>Tanah</strong><span>Terroir roaster on a contour-map ground.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/7-tekanan-espresso-works.html" aria-labelledby="c6"><img src="../assets/web/coffee-7-tekanan-espresso-works.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c6"><strong>Tekanan</strong><span>Gear shop with a live 9-bar pressure gauge.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/8-sejuk-cold-brew-club.html" aria-labelledby="c7"><img src="../assets/web/coffee-8-sejuk-cold-brew-club.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c7"><strong>Sejuk</strong><span>Cold-brew cans for hot KL days.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/9-titis-pour-over-bar.html" aria-labelledby="c8"><img src="../assets/web/coffee-9-titis-pour-over-bar.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c8"><strong>Titis</strong><span>Scroll down and the pour-over pours.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/10-biji-roast-levels.html" aria-labelledby="c9"><img src="../assets/web/coffee-10-biji-roast-levels.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c9"><strong>Biji</strong><span>Drag a 3D bean from light to dark roast.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/11-ladang-liberica.html" aria-labelledby="c10"><img src="../assets/web/coffee-11-ladang-liberica.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c10"><strong>Ladang</strong><span>Johor Liberica, farm to cup in chapters.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/12-krim-espresso-bar.html" aria-labelledby="c11"><img src="../assets/web/coffee-12-krim-espresso-bar.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c11"><strong>Krim</strong><span>Crema-texture hero. “Pulled at nine bars.”</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/13-huruf-type-cafe.html" aria-labelledby="c12"><img src="../assets/web/coffee-13-huruf-type-cafe.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c12"><strong>Huruf</strong><span>Roast strength set as type weight.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/14-rak-kopi-bean-shelf.html" aria-labelledby="c13"><img src="../assets/web/coffee-14-rak-kopi-bean-shelf.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c13"><strong>Rak Kopi</strong><span>Pull bags off a shelf to build a bundle.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/15-lekat-sticker-cafe.html" aria-labelledby="c14"><img src="../assets/web/coffee-15-lekat-sticker-cafe.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c14"><strong>Lekat</strong><span>Order by sticking drink stickers on a tray.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/16-tarik-kopi-bar.html" aria-labelledby="c15"><img src="../assets/web/coffee-16-tarik-kopi-bar.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c15"><strong>Tarik</strong><span>Pull the kopi tarik with your pointer.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/17-jalan-asal-origin-road.html" aria-labelledby="c16"><img src="../assets/web/coffee-17-jalan-asal-origin-road.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c16"><strong>Jalan Asal</strong><span>A road trip through Malaysian origins.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/18-kaw-canned-kopi.html" aria-labelledby="c17"><img src="../assets/web/coffee-18-kaw-canned-kopi.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c17"><strong>KAW</strong><span>Brutalist yellow. Heavy kopi, cold cans.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/19-kaca-cold-cafe.html" aria-labelledby="c18"><img src="../assets/web/coffee-19-kaca-cold-cafe.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c18"><strong>Kaca</strong><span>Iced-only café behind frosted glass.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/20-seduh-brew-guides.html" aria-labelledby="c19"><img src="../assets/web/coffee-20-seduh-brew-guides.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c19"><strong>Seduh</strong><span>Brew guides with a step timer.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/21-gudang-kopi-3d-roastery.html" aria-labelledby="c20"><img src="../assets/web/coffee-21-gudang-kopi-3d-roastery.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c20"><strong>Gudang Kopi</strong><span>Walk-in 3D roastery, after dark.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/22-sangai-3d-roastery.html" aria-labelledby="c21"><img src="../assets/web/coffee-22-sangai-3d-roastery.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c21"><strong>Sangai</strong><span>3D roastery on a checker floor.</span><em>Open the demo</em></span></a></li>
-        <li class="lab-item"><a class="lab-tile" href="lab/23-hening-white-minimal.html" aria-labelledby="c22"><img src="../assets/web/coffee-23-hening-white-minimal.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><span class="lab-cap" id="c22"><strong>Hening</strong><span>White, quiet coffee bar in Bangsar.</span><em>Open the demo</em></span></a></li>
-      </ol>
-      <p class="lab-note">All 22 cafés are fictional. Names, menus, prices and addresses are made up, and each demo says so at the top. Photo and video credits are inside each demo.</p>
-    </section>
-
-    <section class="section-container" id="process" aria-labelledby="process-h">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <h2 class="section-title" id="process-h">How I build a site</h2>
-        </div>
-      </div>
-      <ol class="steps">
-        <li class="step"><span class="step-num">01</span><div><h3>Brief first</h3><p>Who it's for, the one thing they should do, and why they might not. Written down before any layout.</p></div></li>
-        <li class="step"><span class="step-num">02</span><div><h3>Try several versions</h3><p>A few versions for one brief, then keep the one that fits. The café lab is that habit, 22 times.</p></div></li>
-        <li class="step"><span class="step-num">03</span><div><h3>Measure the slop</h3><p>The Impeccable detector and my own checklist flag template habits like gradient text and glow shadows. Target: zero.</p></div></li>
-        <li class="step"><span class="step-num">04</span><div><h3>Check before launch</h3><p>Playwright at desktop and phone width, dark mode and reduced motion. A console error, broken image or sideways scroll blocks the launch.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="section-container" id="contact" aria-labelledby="contact-h">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <h2 class="section-title" id="contact-h">Contact</h2>
-        </div>
-      </div>
-      <div class="contact-wrap">
-        <div>
-          <p class="contact-lead">Graduate AI Engineer roles in the Klang Valley from March 2027. Need a website for a small business? Ask about that too.</p>
-          <a class="btn-primary" href="mailto:luqmansyahrulnizam@gmail.com?subject=Graduate%20role">Email me about a role</a>
-        </div>
-        <ul class="channel-list">
-          <li><a href="mailto:luqmansyahrulnizam@gmail.com">luqmansyahrulnizam@gmail.com <small>Email</small></a></li>
-          <li><a href="https://linkedin.com/in/luqmansyahrulnizam" target="_blank" rel="noopener">linkedin.com/in/luqmansyahrulnizam <small>LinkedIn</small></a></li>
-          <li><a href="https://github.com/Downey112" target="_blank" rel="noopener">github.com/Downey112 <small>GitHub</small></a></li>
-          <li><a href="../">Back to the main portfolio <small>Portfolio</small></a></li>
-        </ul>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="footer-copy">© 2026 Muhammad Luqman Hakim bin Syahrulnizam · Kuala Lumpur</p>
+    <div class="shots"><img class="desk" src="../assets/web/aacoffee.webp" width="1440" height="900" loading="lazy" decoding="async" alt="aa coffee home page in Malay: the name split by a photo of an iced coffee, an open-now badge and order buttons on a cream ground"><img class="phone" src="../assets/web/aacoffee-phone.webp" width="520" height="1125" loading="lazy" decoding="async" alt="aa coffee at phone width"></div>
+  </article>
+  <article class="site" data-ground="pandan">
+    <div class="words">
+      <h3>Rasa Kampung</h3>
+      <p>The order site for my family’s kuih and cake business, all in Bahasa Melayu: kuih raya, kek, kuih-muih and lauk, for pickup or delivery, paid by bank transfer or cash. There’s an admin side for handling the orders.</p>
+      <p class="made">Next.js 16, Prisma, Auth.js and Postgres (Neon) on Vercel</p>
+      <p class="go"><a class="btn" href="https://rasa-kampung.vercel.app/" target="_blank" rel="noopener">Open Rasa Kampung</a></p>
     </div>
+    <div class="shots"><img class="desk" src="../assets/web/rasa.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Rasa Kampung home page in Malay: a headline about kuih raya, cakes and kuih-muih made to order, beside green and pink category bars and two ketupat"><img class="phone" src="../assets/web/rasa-phone.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Rasa Kampung at phone width"></div>
+  </article>
+  <article class="site" data-ground="ink">
+    <div class="words">
+      <h3>The Residual</h3>
+      <p>A site for statistics graduates about the anomalies in Malaysian open data, the part the fitted line leaves out. Its 3D pieces turn when you drag them.</p>
+      <p class="made">Next.js 15, React Three Fiber and Framer Motion on Vercel</p>
+      <p class="go"><a class="btn" href="https://the-residual-lilac.vercel.app/" target="_blank" rel="noopener">Open The Residual</a></p>
+    </div>
+    <div class="shots"><img class="desk" src="../assets/web/residual.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The Residual home page: the title in white serif capitals on black, beside a scatter plot with one amber point far from the fitted line"><img class="phone" src="../assets/web/residual-phone.webp" width="520" height="1125" loading="lazy" decoding="async" alt="The Residual at phone width"></div>
+  </article>
+  <article class="site" data-ground="bandung">
+    <div class="words">
+      <h3>This portfolio</h3>
+      <p>The homepage draws each project from its own data with 12,802 dots. As you scroll, the same dots rearrange into the next chart.</p>
+      <p class="made">HTML, CSS and WebGL2, without any libraries, on GitHub Pages</p>
+      <p class="go"><a class="btn" href="../">Open the homepage</a></p>
+    </div>
+    <div class="shots"><img class="desk" src="../assets/web/portfolio.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Portfolio home page: the name Luqman Hakim in tall white and pink letters that follow a normal curve on blue"><img class="phone" src="../assets/web/portfolio-phone.webp" width="520" height="1125" loading="lazy" decoding="async" alt="The portfolio at phone width"></div>
+  </article>
+</section>
+
+<section class="cafes" id="lab" data-ground="santan" aria-labelledby="h-lab">
+  <div class="say">
+    <h2 class="grow" id="h-lab">22 café sites, one idea each</h2>
+    <p class="lead">The coffee shops are made up. Each site is a single HTML file built around one idea, such as a pressure gauge, a sticker tray or a 3D roastery.</p>
+  </div>
+  <div class="tile" style="--c:2"><a href="lab/1-arang-coffee-motion.html"><span class="pic"><img src="../assets/web/coffee-1-arang-coffee-motion.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Arang</b><span class="idea">Dark espresso bar. Video hero, “Slow coffee, fast city.”</span></span></a></div>
+  <div class="tile" style="--c:3"><a href="lab/2-teduh-roastery-warm-minimal.html"><span class="pic"><img src="../assets/web/coffee-2-teduh-roastery-warm-minimal.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Teduh Roastery</b><span class="idea">Warm, minimal bean shop with subscriptions.</span></span></a></div>
+  <div class="tile" style="--c:0"><a href="lab/3-laju-coffee-app-first.html"><span class="pic"><img src="../assets/web/coffee-3-laju-coffee-app-first.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Laju</b><span class="idea">App-first chain. Order ahead, skip the queue.</span></span></a></div>
+  <div class="tile" style="--c:1"><a href="lab/4-kopitiam-heritage.html"><span class="pic"><img src="../assets/web/coffee-4-kopitiam-heritage.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Kopitiam Tanjung Rambai</b><span class="idea">Heritage kopitiam with a tap-to-learn kopi glossary.</span></span></a></div>
+  <div class="tile" style="--c:2"><a href="lab/6-tanah-terroir-roasters.html"><span class="pic"><img src="../assets/web/coffee-6-tanah-terroir-roasters.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Tanah</b><span class="idea">Terroir roaster on a contour-map ground.</span></span></a></div>
+  <div class="tile" style="--c:3"><a href="lab/7-tekanan-espresso-works.html"><span class="pic"><img src="../assets/web/coffee-7-tekanan-espresso-works.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Tekanan</b><span class="idea">Gear shop with a live 9-bar pressure gauge.</span></span></a></div>
+  <div class="tile" style="--c:0"><a href="lab/8-sejuk-cold-brew-club.html"><span class="pic"><img src="../assets/web/coffee-8-sejuk-cold-brew-club.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Sejuk</b><span class="idea">Cold-brew cans for hot KL days.</span></span></a></div>
+  <div class="tile" style="--c:1"><a href="lab/9-titis-pour-over-bar.html"><span class="pic"><img src="../assets/web/coffee-9-titis-pour-over-bar.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Titis</b><span class="idea">Scroll down and the pour-over pours.</span></span></a></div>
+  <div class="tile" style="--c:2"><a href="lab/10-biji-roast-levels.html"><span class="pic"><img src="../assets/web/coffee-10-biji-roast-levels.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Biji</b><span class="idea">Drag a 3D bean from light to dark roast.</span></span></a></div>
+  <div class="tile" style="--c:3"><a href="lab/11-ladang-liberica.html"><span class="pic"><img src="../assets/web/coffee-11-ladang-liberica.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Ladang</b><span class="idea">Johor Liberica, farm to cup in chapters.</span></span></a></div>
+  <div class="tile" style="--c:0"><a href="lab/12-krim-espresso-bar.html"><span class="pic"><img src="../assets/web/coffee-12-krim-espresso-bar.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Krim</b><span class="idea">Crema-texture hero. “Pulled at nine bars.”</span></span></a></div>
+  <div class="tile" style="--c:1"><a href="lab/13-huruf-type-cafe.html"><span class="pic"><img src="../assets/web/coffee-13-huruf-type-cafe.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Huruf</b><span class="idea">Roast strength set as type weight.</span></span></a></div>
+  <div class="tile" style="--c:2"><a href="lab/14-rak-kopi-bean-shelf.html"><span class="pic"><img src="../assets/web/coffee-14-rak-kopi-bean-shelf.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Rak Kopi</b><span class="idea">Pull bags off a shelf to build a bundle.</span></span></a></div>
+  <div class="tile" style="--c:3"><a href="lab/15-lekat-sticker-cafe.html"><span class="pic"><img src="../assets/web/coffee-15-lekat-sticker-cafe.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Lekat</b><span class="idea">Order by sticking drink stickers on a tray.</span></span></a></div>
+  <div class="tile" style="--c:0"><a href="lab/16-tarik-kopi-bar.html"><span class="pic"><img src="../assets/web/coffee-16-tarik-kopi-bar.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Tarik</b><span class="idea">Pull the kopi tarik with your pointer.</span></span></a></div>
+  <div class="tile" style="--c:1"><a href="lab/17-jalan-asal-origin-road.html"><span class="pic"><img src="../assets/web/coffee-17-jalan-asal-origin-road.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Jalan Asal</b><span class="idea">A road trip through Malaysian origins.</span></span></a></div>
+  <div class="tile" style="--c:2"><a href="lab/18-kaw-canned-kopi.html"><span class="pic"><img src="../assets/web/coffee-18-kaw-canned-kopi.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>KAW</b><span class="idea">Brutalist yellow. Heavy kopi, cold cans.</span></span></a></div>
+  <div class="tile" style="--c:3"><a href="lab/19-kaca-cold-cafe.html"><span class="pic"><img src="../assets/web/coffee-19-kaca-cold-cafe.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Kaca</b><span class="idea">Iced-only café behind frosted glass.</span></span></a></div>
+  <div class="tile" style="--c:0"><a href="lab/20-seduh-brew-guides.html"><span class="pic"><img src="../assets/web/coffee-20-seduh-brew-guides.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Seduh</b><span class="idea">Brew guides with a step timer.</span></span></a></div>
+  <div class="tile" style="--c:1"><a href="lab/21-gudang-kopi-3d-roastery.html"><span class="pic"><img src="../assets/web/coffee-21-gudang-kopi-3d-roastery.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Gudang Kopi</b><span class="idea">Walk-in 3D roastery, after dark.</span></span></a></div>
+  <div class="tile" style="--c:2"><a href="lab/22-sangai-3d-roastery.html"><span class="pic"><img src="../assets/web/coffee-22-sangai-3d-roastery.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Sangai</b><span class="idea">3D roastery on a checker floor.</span></span></a></div>
+  <div class="tile" style="--c:3"><a href="lab/23-hening-white-minimal.html"><span class="pic"><img src="../assets/web/coffee-23-hening-white-minimal.webp" width="960" height="600" loading="lazy" decoding="async" alt=""></span><span><b>Hening</b><span class="idea">White, quiet coffee bar in Bangsar.</span></span></a></div>
+</section>
+
+<section class="end" id="contact" data-ground="telang" aria-labelledby="h-end">
+  <h2 class="grow" id="h-end">Hiring, or need a website?</h2>
+  <p class="lead">I’m looking for a graduate AI Engineer role in Kuala Lumpur or the Klang Valley from March 2027. If you run a small business and need a site, ask about that too.</p>
+  <p class="go"><a class="btn" href="mailto:luqmansyahrulnizam@gmail.com?subject=Graduate%20role">Email me about a role</a><a class="lnk" href="../portfolio.html">All 34 projects</a></p>
+  <footer class="foot">
+    <p>© 2026 Muhammad Luqman Hakim bin Syahrulnizam</p>
+    <p><a href="https://github.com/Downey112">GitHub</a><a href="https://linkedin.com/in/luqmansyahrulnizam">LinkedIn</a><a href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">Credly</a><a href="../">Home</a></p>
   </footer>
-
-  <script>
-  (function () {
-    'use strict';
-    var root = document.documentElement;
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    /* 1. Dealt reveal of the café tiles (html.js + motion allowed only) */
-    if (root.classList.contains('js') && !reduceMotion.matches) {
-      var tiles = Array.prototype.slice.call(document.querySelectorAll('.lab-item'));
-      if ('IntersectionObserver' in window) {
-        var reveal = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry, i) {
-            if (!entry.isIntersecting) return;
-            entry.target.style.transitionDelay = Math.min(i * 70, 350) + 'ms';
-            entry.target.classList.add('is-revealed');
-            reveal.unobserve(entry.target);
-          });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
-        tiles.forEach(function (tile) { reveal.observe(tile); });
-      } else {
-        tiles.forEach(function (tile) { tile.classList.add('is-revealed'); });
-      }
-    }
-
-    /* 2. Nav aria-current for the section in view */
-    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
-    var sections = [];
-    navLinks.forEach(function (link) {
-      var section = document.getElementById(link.getAttribute('href').slice(1));
-      if (section && sections.indexOf(section) === -1) sections.push(section);
-    });
-    if (sections.length && 'IntersectionObserver' in window) {
-      var spy = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach(function (link) {
-            if (link.getAttribute('href') === '#' + entry.target.id) link.setAttribute('aria-current', 'true');
-            else link.removeAttribute('aria-current');
-          });
-        });
-      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-      sections.forEach(function (section) { spy.observe(section); });
-    }
-  })();
-  </script>
+</section>
+</main>
 </body>
 </html>

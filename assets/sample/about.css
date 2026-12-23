@@ -1,0 +1,95 @@
+/* About. Everything stands on a baseline: the portrait, the screenshots, the café tiles. */
+
+@property --lens { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.hero { position: relative; height: 100svh; min-height: 600px; max-height: 1200px; padding: calc(var(--bar) + 12px) var(--pad) 0; display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); column-gap: clamp(28px, 4vw, 80px); overflow: clip; }
+#field { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Once the photograph is out the dots wait unseen, so that none peek past its edge. */
+.shown #field { opacity: 0; transition: opacity 240ms linear 160ms; }
+.js[data-motion=on] .shown:not(.look) #field { transition-delay: 1000ms; }
+.shown.look #field { opacity: 1; transition: opacity 90ms linear; }
+.intro { position: relative; align-self: center; display: grid; gap: 18px; padding-bottom: 26px; }
+.hero .page-title { font-size: clamp(2.25rem, 4.1vw, 4.75rem); max-width: 13em; }
+.hero .lead { max-width: 34ch; }
+.tally { display: grid; margin: 2px 0 4px; }
+.tally a { display: grid; grid-template-columns: 11.4rem minmax(0, 1fr); align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+/* Whole pixels only: Safari rounds the size of a repeated background, which would lose the last dot. */
+.tally i { --p: 12px; width: calc(var(--n) * var(--p)); height: var(--p); background: radial-gradient(circle closest-side, var(--telang) 72%, transparent 84%) 0 0 / var(--p) var(--p); }
+.js[data-motion=on] .tally i { animation: tally 700ms 300ms both; }
+@keyframes tally { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (hover: hover) { .tally a:hover { color: var(--telang); } }
+
+.figure { position: relative; align-self: end; justify-self: end; touch-action: pan-y; }
+.photo { position: relative; width: auto; height: min(100svh - var(--bar) - 12px, 1130px, 41vw * 1.2329); -webkit-mask-image: radial-gradient(circle var(--lens) at var(--mx, 50%) var(--my, 40%), transparent 98.5%, #000); mask-image: radial-gradient(circle var(--lens) at var(--mx, 50%) var(--my, 40%), transparent 98.5%, #000); transition: --lens 260ms var(--ease-ui); }
+.look .photo { --lens: 84px; }
+/* A sliver at the baseline is there from the start, so the first paint of a masked photograph happens while the page loads. */
+.js[data-motion=on] .photo { clip-path: inset(99.6% 0 0); }
+.js[data-motion=on] .photo.out { clip-path: inset(0); transition: clip-path 1000ms var(--ease-travel), --lens 260ms var(--ease-ui); }
+.js[data-motion=on].late .photo { clip-path: none; }
+.under { position: absolute; right: var(--pad); bottom: 18px; z-index: 1; padding: 7px 12px; background: var(--bandung); font-size: .875rem; font-weight: 500; pointer-events: none; }
+
+.back { padding: 92px var(--pad) 110px; }
+.back > h2 { margin-bottom: 44px; }
+.job header h3 { max-width: 12em; }
+.job .plain + dl { margin-top: 18px; }
+
+/* The four sites are posters: each one is pasted over the last. */
+.wall { padding: 76px var(--pad) 40px; display: grid; gap: 14px; }
+.wall .lead { max-width: 44ch; }
+.site { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: clip; padding: calc(var(--bar) + 6px) var(--pad) 0; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); column-gap: clamp(28px, 4vw, 80px); }
+.words { align-self: center; display: grid; gap: 16px; padding-bottom: 44px; }
+.words h3 { font: 400 clamp(2.25rem, 4.7vw, 5.5rem)/.96 var(--wide); letter-spacing: -.012em; text-wrap: balance; }
+.words .made { font-size: .9375rem; }
+.shots { position: relative; }
+.shots img { position: absolute; bottom: 0; height: auto; border: 2px solid var(--fg); border-bottom: 0; background: var(--bg); }
+.desk { left: 0; width: 87%; border-radius: 12px 12px 0 0; }
+.phone { right: 0; width: 27%; border-radius: 22px 22px 0 0; }
+
+/* 22 tiles plus a heading two tiles wide fill the grid exactly, at four, three or two columns. */
+.cafes { padding: 110px var(--pad) 120px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px clamp(16px, 2.2vw, 40px); list-style: none; }
+.cafes .say { grid-column: span 2; align-self: end; display: grid; gap: 14px; padding-right: 8%; }
+.tile a { display: grid; gap: 10px; text-decoration: none; }
+.pic { position: relative; display: block; overflow: hidden; aspect-ratio: 8 / 5; background: rgb(20 20 43 / .07); }
+.pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-ui); }
+/* Pictures grow from the baseline. They never move: a sheet of the ground's colour lifts off them, bottom edge first.
+   Moving or clipping the pictures themselves dropped frames, because each one had to be prepared again as a layer. */
+.js[data-motion=on] :is(.pic, .shots)::after { content: ""; position: absolute; inset: -3px; background: var(--bg); transform-origin: 50% 0; transition: transform 800ms var(--ease-entrance) calc(var(--c, 0) * 70ms); }
+.js[data-motion=on] .in :is(.pic, .shots)::after { transform: scaleY(0); }
+.js.late :is(.pic, .shots)::after { display: none; }
+.tile b { display: block; font-weight: 700; }
+.idea { display: block; font-size: .9375rem; line-height: 1.4; }
+@media (hover: hover) { .tile a:hover img { transform: scale(1.035); } .tile a:hover b { text-decoration: underline; text-underline-offset: 4px; } }
+
+@media (min-width: 1600px) { .tally i { --p: 16px; } }
+@media (max-width: 1240px) { .tally i { --p: 9px; } }
+@media (max-width: 1000px) {
+  .cafes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tally a { grid-template-columns: minmax(0, 1fr); gap: 7px; align-content: center; min-height: 58px; }
+  .tally i { --p: 10px; }
+}
+@media (max-width: 380px) { .tally i { --p: 9px; } }
+@media (max-width: 345px) { .tally i { --p: 8px; } }
+@media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
+  .hero { height: auto; min-height: 0; max-height: none; grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--bar) + 20px); row-gap: 14px; }
+  .hero .page-title { font-size: clamp(2.125rem, 9.6vw, 5rem); }
+  .figure { justify-self: center; }
+  .photo { height: auto; width: min(82vw, 27rem); }
+  .under { right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  .back { padding: 64px var(--pad) 72px; }
+  .site { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); row-gap: 26px; min-height: 660px; padding-top: calc(var(--bar) + 18px); }
+  .words { gap: 12px; padding-bottom: 0; }
+  .words h3 { font-size: clamp(2.25rem, 11vw, 5rem); }
+  .desk { width: 100%; }
+  .phone { width: min(46%, 17.5rem); }
+}
+@media (max-width: 760px) {
+  .cafes { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 76px var(--pad) 84px; gap: 28px 16px; }
+  .idea { font-size: .875rem; }
+}
+@media (max-height: 599px) {                                        /* a poster needs height: on short windows they simply follow each other */
+  .hero { height: auto; min-height: 0; padding-top: calc(var(--bar) + 16px); }
+  .under { display: none; }
+  .site { position: relative; height: auto; min-height: 0; }
+  .shots { min-height: 330px; }
+}
+.flat .site { position: relative; }
