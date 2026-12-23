@@ -3,795 +3,313 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Muhammad Luqman Hakim — AI Engineer, grounded in statistics</title>
-<meta name="description" content="Muhammad Luqman Hakim bin Syahrulnizam: AI engineer grounded in statistics. Open to graduate AI Engineer roles in Kuala Lumpur from March 2027.">
-<meta name="theme-color" content="#050507">
-<meta property="og:title" content="Muhammad Luqman Hakim — AI Engineer">
-<meta property="og:description" content="AI engineer, grounded in statistics. Kuala Lumpur, from March 2027.">
-<meta property="og:image" content="https://downey112.github.io/assets/litrev-app.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230064c8'/%3E%3Ctext x='18' y='47' font-family='Georgia' font-size='42' fill='%23f5f5f7'%3EL%3C/text%3E%3C/svg%3E">
-<style>
-  /* Theme and typography */
-  :root {
-    color-scheme: light;
-    --g-main: #f5f5f7;
-    --g-alt: #ffffff;
-    --g-dark: #e8e8ed;
-    --ink: #1d1d1f;
-    --quiet: #515157;
-    --accent: #0064c8;
-    --rule: #d2d2d7;
-    --slot: #e8e8ed;
-    --slot-face: #eeeef2;
-    --action: #0064c8;
-    --action-hover: #0056ad;
-    --action-press: #004389;
-    --on-action: #fff;
-    --focus: #0071e3;
-    --shadow: 0 1px 2px rgb(12 29 23 / .09), 0 5px 12px -7px rgb(12 29 23 / .19);
-    --shadow-lift: 0 3px 5px -2px rgb(12 29 23 / .13), 0 14px 24px -12px rgb(12 29 23 / .25);
-    --display: var(--text);
-    --text: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-    --mono: var(--text);
-    --ease-ui: cubic-bezier(.2, .8, .2, 1);
-    --ease-entrance: cubic-bezier(.22, 1, .36, 1);
-    --ease-travel: cubic-bezier(.65, 0, .35, 1);
-    --dur-hover-in: 150ms;
-    --dur-hover-out: 120ms;
-    --dur-press: 90ms;
-    --dur-indicator: 240ms;
-    --dur-dialog: 200ms;
-    --dur-entrance: 650ms;
-    --dur-image-in: 600ms;
-    --dur-image-out: 400ms;
-    --gutter: clamp(16px, 4vw, 64px);
-    --radius: 24px;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --g-main: #000000;
-      --g-alt: #171719;
-      --g-dark: #111113;
-      --ink: #f5f5f7;
-      --quiet: #bcbcc2;
-      --accent: #74baff;
-      --rule: #434347;
-      --slot: #242428;
-      --slot-face: #29292d;
-      --action: #88c5ff;
-      --action-hover: #a6d4ff;
-      --action-press: #dceeff;
-      --on-action: #050507;
-      --focus: #74baff;
-      --shadow: 0 1px 2px rgb(0 0 0 / .25), 0 5px 12px -7px rgb(0 0 0 / .42);
-      --shadow-lift: 0 3px 5px -2px rgb(0 0 0 / .34), 0 14px 24px -12px rgb(0 0 0 / .55);
-    }
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; background: var(--g-main); color: var(--ink); font: 1rem/1.55 var(--text); }
-  [hidden] { display: none !important; }
-  ::selection { color: var(--on-action); background: var(--action); }
-  .shell { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
-  h1, h2, h3, p, ul, ol { margin: 0; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 650; text-wrap: balance; overflow-wrap: anywhere; }
-  h1 { font-size: clamp(3.25rem, 7.4vw, 6rem); line-height: .97; letter-spacing: -.032em; }
-  h2 { font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 1; letter-spacing: -.028em; }
-  h3 { font-size: clamp(1.85rem, 3vw, 2.6rem); line-height: 1.04; letter-spacing: -.02em; }
-  p { max-inline-size: 70ch; overflow-wrap: anywhere; }
-  .mono, .metric { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .mono { font-size: .8125rem; }
-  .quiet { color: var(--quiet); }
-  :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-
-  /* Navigation and controls */
-  .nav, .nav-links, .footer, .footer-links, .actions {
-    display: flex; flex-wrap: wrap; align-items: center;
-  }
-  .nav { min-block-size: 68px; justify-content: space-between; gap: 0 20px; padding-block: 8px; }
-  .nav-links, .footer-links { gap: 4px 18px; }
-  .brand { font: 1.55rem/1 var(--display); color: var(--ink); }
-  .actions { gap: 10px; }
-  .link, .button, .brand {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-block-size: 44px; min-inline-size: 44px;
-  }
-  .brand, .button { text-decoration: none; }
-  .link { position: relative; width: fit-content; color: var(--accent); text-decoration: none; }
-  .link::before, .link::after {
-    content: ""; position: absolute; inset: auto 0 8px; height: 1px; background: currentColor; pointer-events: none;
-  }
-  .link::before { opacity: .45; }
-  .link::after {
-    height: 2px; transform: scaleX(0); transform-origin: left;
-    transition: transform var(--dur-hover-out) var(--ease-ui);
-  }
-  .link:focus-visible::after { transform: scaleX(1); transition-duration: var(--dur-hover-in); }
-  .button {
-    padding: 8px 17px; border: 1px solid var(--action); border-radius: 7px;
-    background: var(--action); color: var(--on-action); font-weight: 600;
-    transition: background-color var(--dur-hover-out) var(--ease-ui),
-      border-color var(--dur-hover-out) var(--ease-ui), translate var(--dur-hover-out) var(--ease-ui),
-      scale var(--dur-hover-out) var(--ease-ui);
-  }
-  .button.secondary { background: var(--g-alt); color: var(--ink); border-color: var(--quiet); }
-  .button:active {
-    background: var(--action-press); border-color: var(--action-press); color: var(--on-action);
-    translate: 0 1px; scale: .985; transition-duration: var(--dur-press);
-  }
-
-  /* Editorial content */
-  .section { padding-block: clamp(64px, 10vw, 140px); }
-  .section h2 { margin-block-end: clamp(22px, 4vw, 44px); }
-  .section + .section { border-block-start: 1px solid var(--rule); }
-  .grid { display: grid; gap: clamp(14px, 2vw, 26px); }
-  .proof-grid { grid-template-columns: 1.2fr 1fr .85fr; }
-  .work-grid > :first-child { grid-column: 1 / -1; }
-  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(24px, 4vw, 52px); }
-  .record-grid { grid-template-columns: 1.2fr 1fr; }
-  .record-wide { grid-column: 1 / -1; }
-  .depth { min-width: 0; perspective: 1000px; }
-  .card {
-    height: 100%; padding: clamp(17px, 2.5vw, 30px); background: var(--g-alt);
-    border-radius: var(--radius); box-shadow: var(--shadow); transform-origin: center bottom;
-    transition: translate var(--dur-hover-out) var(--ease-ui), box-shadow var(--dur-hover-out) var(--ease-ui);
-  }
-  .metric { display: block; font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1.05; color: var(--accent); overflow-wrap: anywhere; }
-  .proof-card .metric { font-size: clamp(2.25rem, 5vw, 4rem); }
-  .proof-card p, .project-card h3 + p, .record-card h3 + p { margin-block-start: 10px; }
-  .skills, .certs { margin-block-start: 32px; }
-  .skills h3, .certs h3 { margin-block-end: 12px; }
-  .skills ul, .certs ul { display: grid; gap: 0 20px; padding: 0; list-style: none; }
-  .skills ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .certs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .skills li, .certs li { padding-block: 12px; border-block-start: 1px solid var(--rule); overflow-wrap: anywhere; }
-  .picture-slot {
-    position: relative; display: grid; align-items: end; aspect-ratio: 16 / 10;
-    overflow: hidden; isolation: isolate; margin-block-end: 20px; padding: 15px;
-    background: var(--slot); color: var(--quiet); border-radius: 7px;
-  }
-  .picture-slot::before {
-    content: ""; position: absolute; inset: 0 0 -28px; z-index: -1; background: var(--slot-face);
-    border-block-end: 12px solid var(--slot);
-  }
-  .project-meta { margin-block: 10px 16px; }
-  .project-card .metric + p { margin-block: 6px 4px; }
-  .record-card p + p { margin-block-start: 10px; }
-  .record-points { display: grid; gap: 16px clamp(20px, 3vw, 44px); margin: 22px 0 0; }
-  .record-points > div { padding-block-start: 12px; border-block-start: 1px solid var(--rule); }
-  .record-points dt { font-weight: 650; }
-  .record-points dd { margin: 4px 0 0; max-inline-size: 62ch; overflow-wrap: anywhere; }
-  @media (min-width: 721px) { .record-wide .record-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .rows { padding: 0; list-style: none; border-block-end: 1px solid var(--rule); }
-  .rows li {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 10rem) minmax(0, 5rem);
-    align-items: center; min-block-size: 60px; gap: 6px 16px; padding-block: 10px;
-    border-block-start: 1px solid var(--rule); overflow-wrap: anywhere;
-  }
-  .rows li span:last-child { text-align: end; }
-  .rows + .link { margin-block-start: 12px; }
-  .closing { background: var(--g-dark); }
-  .closing h2 { margin-block-end: 14px; }
-  .closing .actions { margin-block: 20px 8px; }
-  .footer { justify-content: space-between; gap: 8px 20px; min-block-size: 84px; padding-block: 10px; }
-
-  /* Depth and interaction */
-  @keyframes picture-exit { to { translate: 0 -26px; } }
-
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
-      @media (min-width: 600px) {
-        .picture-slot { view-timeline: --picture block; }
-        .picture-slot::before {
-          animation: picture-exit 1s linear both;
-          animation-timeline: --picture;
-          animation-range: exit 0% exit 100%;
-        }
-      }
-    }
-
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .card:hover { translate: 0 -2px; box-shadow: var(--shadow-lift); transition-duration: var(--dur-hover-in); }
-    .link:hover::after { transform: scaleX(1); transition-duration: var(--dur-hover-in); }
-    .button:hover:not(:active) {
-      background: var(--action-hover); border-color: var(--action-hover); color: var(--on-action);
-      translate: 0 -1px; transition-duration: var(--dur-hover-in);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .card:hover, .button:hover:not(:active), .button:active { translate: none; scale: none; }
-    .link::after { transition: none; }
-  }
-  @media (max-width: 720px) {
-    .proof-grid, .work-grid, .record-grid, .skills ul, .certs ul { grid-template-columns: minmax(0, 1fr); }
-    .rows li { grid-template-columns: minmax(0, 1fr) auto; }
-    .rows .category { grid-row: 2; grid-column: 1 / -1; }
-    .rows li span:last-child { grid-column: 2; grid-row: 1; }
-  }
-  @media (max-width: 390px) {
-    .nav, .nav-links { column-gap: 10px; }
-  }
-
-  /* Real content additions */
-  .picture-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; z-index: 0; }
-  .project-card.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 clamp(18px, 3vw, 40px); align-items: start; }
-  .project-card.lead .picture-slot { grid-row: 1 / span 8; margin: 0; }
-  .project-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-block-start: 10px; }
-  .viz { position: relative; z-index: 0; display: grid; gap: 6px; align-self: center; width: 100%; }
-  .viz-cells { grid-template-columns: repeat(var(--cols, 11), minmax(0, 1fr)); max-width: 92%; margin-inline: auto; }
-  .viz-cells i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in srgb, var(--quiet) 18%, transparent); }
-  .viz-cells i.on { background: var(--accent); }
-  .viz-cells i.review { background: color-mix(in srgb, var(--accent) 40%, transparent); }
-  .viz-cells i.miss { background: #b4532a; }
-  .viz-bars { gap: 12px; padding-inline: 6%; }
-  .viz-bars div { display: grid; grid-template-columns: 4.5rem 1fr 3rem; align-items: center; gap: 10px; font-size: .8rem; }
-  .viz-bars b { display: block; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--quiet) 30%, transparent); width: calc(var(--w) * 100%); }
-  .viz-bars .after b { background: var(--accent); }
-  .viz-key { position: relative; z-index: 0; font-size: .8125rem; margin-block-start: 8px; text-align: center; }
-  @media (min-width: 1000px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .work-grid .project-card:not(.lead) .metric { font-size: clamp(1.5rem, 2.6vw, 2.3rem); } }
-  @media (min-width: 721px) { .rows li { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem) minmax(0, 5.5rem); } }
-  .viz-key i { display: inline-block; width: .8em; height: .8em; border-radius: 2px; vertical-align: -1px; margin-inline: 8px 4px; background: color-mix(in srgb, var(--quiet) 18%, transparent); }
-  .viz-key i.on { background: var(--accent); }
-  .viz-key i.review { background: color-mix(in srgb, var(--accent) 40%, transparent); }
-  .viz-key i.miss { background: #b4532a; }
-  .rows li a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-  .rows li a:hover { text-decoration-color: currentColor; }
-  @media (max-width: 720px) {
-    .project-card.lead { display: block; }
-    .project-card.lead .picture-slot { margin-block-end: 20px; }
-  }
-  /* The wave uses the local optical artwork. */
-  html { scroll-padding-top: 72px; }
-  header.shell, .hero { background: #050507; color: #f5f5f7; --focus: #89caff; }
-  header.shell { position: sticky; top: 0; z-index: 10; width: 100%; }
-  .nav { width: min(90%, 68rem); margin: auto; }
-  .brand { font-size: 1.2rem; font-weight: 650; letter-spacing: -.03em; color: inherit; }
-  .nav-links { font-size: .875rem; gap: 24px; }
-  .nav-links .link { color: inherit; }
-  .nav-links .link::before { display: none; }
-  .hero {
-    display: grid; grid-template-rows: auto 1fr; text-align: center; overflow: hidden;
-    min-height: calc(100svh - 68px); padding-top: clamp(36px, 7svh, 100px);
-  }
-  .wave::after {
-    content: ""; grid-row: 2; min-height: clamp(280px, 32vw, 580px);
-    background: url("assets/wave.webp") center / 100% 100% no-repeat;
-    margin: 32px -5% 0;
-  }
-  .hero h1 { font-size: clamp(2.65rem, 6.3vw, 6.75rem); line-height: 1.06; letter-spacing: -.04em; }
-  .hero .lead { font-size: clamp(1.25rem, 2.25vw, 2.25rem); letter-spacing: -.025em; margin: 14px auto 0; }
-  .hero-fact { font-size: 1rem; color: #bcbcc2; margin: 8px auto 24px; text-wrap: balance; }
-  .hero .actions { position: relative; z-index: 1; justify-content: center; gap: 20px; }
-  .button { border-radius: 40px; padding-inline: 22px; }
-  .hero .button { --action: #0067cf; --on-action: white; --action-hover: #005cbe; --action-press: #004c9f; font-weight: 500; }
-  .hero .secondary { background: transparent; border-color: transparent; color: #75baff; padding-inline: 4px; }
-  .hero .secondary::after { content: "›"; margin-left: 6px; }
-  .hero .button.secondary:hover:not(:active) { background: transparent; text-decoration: underline; }
-  .metric { font-weight: 650; letter-spacing: -.03em; }
-  .card { box-shadow: none; }
-  .closing .secondary { --ink: #74baff; --g-alt: transparent; }
-  .hero .button:hover, .closing .button:hover { --action-hover: #0056ad; }
-  .closing { --g-dark: #050507; --ink: white; --quiet: #bcbcc2; --accent: #75baff; color: white; --action: #0067cf; --on-action: white; }
-  @media (max-width: 720px) {
-    .wave::after { margin-inline: -42%; min-height: 290px; }
-    .hero h1 { font-size: clamp(2.25rem, 11.7vw, 4rem); }
-    .hero-fact { font-size: .94rem; max-width: 32ch; }
-    .nav-links { gap: 12px; font-size: .8rem; }
-    .brand { font-size: 1rem; }
-  }
-  @media (max-width: 365px) { .nav { width: 96%; gap: 4px; } .nav-links { gap: 5px; } }
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes unfold { from { transform: scale(1.16) translateY(6%); } }
-    .wave::after { animation: unfold 2.6s var(--ease-entrance) both; }
-    @supports (animation-timeline: scroll()) {
-      @keyframes recede { to { scale: 1.14; translate: 0 8%; } }
-      @keyframes compact { to { transform: translateY(-8px); } }
-      .wave::after { animation: unfold 2.6s var(--ease-entrance) both, recede linear both;
-        animation-timeline: auto, scroll(root); animation-range: normal, 0 85vh; }
-      header.shell { animation: compact linear both; animation-timeline: scroll(root); animation-range: 0 160px; }
-    }
-  }
-
-  /* The wave owns ambient motion; its surface keeps the scroll and entry transforms. */
-  .wave { display: grid; grid-row: 2; pointer-events: none; }
-  .wave::after { grid-row: 1; }
-  .hero { padding-inline: 12px; padding-bottom: 12px; }
-  .closing { padding: clamp(64px, 10vw, 140px) 16px; }
-  .work-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin-bottom: 28px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 4px; }
-  .filters button {
-    min-height: 44px; min-width: 44px; padding: 8px 15px; border-radius: 32px;
-    font: 550 .94rem/1.25 var(--text); cursor: pointer;
-    border: 1px solid var(--rule); color: var(--ink); background: var(--g-alt);
-  }
-  .filters button[aria-pressed=true] { background: var(--ink); color: var(--g-main); }
-  .filters button:hover { border-color: var(--ink); }
-  .filters button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .work-tools output { font-size: .94rem; color: var(--quiet); }
-  #work.filtered { padding-bottom: 0; }
-  #work.filtered + .section { border: 0; padding-top: 0; }
-  .wave, .work-tools { min-width: 0; }
-  @media (max-width: 460px) {
-    .filters button { padding-inline: 10px; font-size: .875rem; }
-    .work-tools { gap: 10px; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .filters button { transition: transform 160ms var(--ease-ui); }
-    .filters button:active { transform: scale(.96); }
-    .project-card { transition: translate 180ms var(--ease-ui), box-shadow 180ms var(--ease-ui); }
-    .project-card:focus-within { translate: 0 -3px; box-shadow: var(--shadow-lift); }
-    @media (hover:hover) and (pointer:fine) {
-      .project-card:hover { translate: 0 -3px; box-shadow: var(--shadow-lift); }
-    }
-    @supports (animation-timeline: scroll()) {
-      @keyframes read-page { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-      body::before {
-        content: ''; position: fixed; z-index: 20; inset: 0 0 auto; height: 2px;
-        pointer-events: none; background: #75baff; transform-origin: left;
-        animation: read-page linear both; animation-timeline: scroll(root);
-      }
-    }
-  }
-  @media (pointer:coarse), (prefers-reduced-motion: reduce) { .wave::after { animation: none; } }
-  .viz-bars b { transform-origin: left; }
-
-  /* Smoked glass: one floating rail, a bevelled lens and an optical ribbon. */
-  html { scroll-padding-top: 92px; }
-  header.shell { background: transparent; height: 0; top: 16px; }
-  .nav, .hero-panel, .wave-toggle {
-    background: #101521;
-    border: 1px solid #d6e5ff4a;
-    border-top-color: #eefaffad;
-    box-shadow: inset 0 1px 1px #fff2, inset 0 -2px 2px #8ab7ff24, 0 16px 50px #0003;
-  }
-  .nav { width: min(92%, 62rem); min-block-size: 56px; padding: 5px 24px; border-radius: 40px; }
-  .nav-links .link { color: #f6f9ff; }
-  .nav-links .link[aria-current]::after { transform: scaleX(1); background: #91dbff; }
-  .nav-links .link[aria-current] { color: #bdeaff; }
-  @media (prefers-color-scheme:light) { .section.shell { --accent:#004e9c; --quiet:#414454; } }
-  .hero {
-    position: relative; isolation: isolate; display: block; min-height: 100svh;
-    padding: clamp(116px,16vh,175px) 0 clamp(180px,29svh,410px);
-    background: linear-gradient(145deg,#0e192e,#070915 42%,#221a35 80%,#050714);
-  }
-  .hero .shell { width: min(92%, 72rem); }
-  .hero-panel {
-    position: relative; padding: clamp(34px,5.6vh,76px) 18px; border-radius: clamp(28px,4vw,54px);
-    border-left-color: #96edff77; border-bottom-color: #bfadff73;
-    box-shadow: inset 1px 2px 3px #ffffff33, inset -2px -2px 4px #addaff29, 0 26px 64px #0004;
-  }
-  .hero h1 { font-size: clamp(3rem,5.9vw,5.7rem); }
-  .hero-fact { color: #e2e9f6; }
-  .hero .secondary { color: #c6e9ff; }
-  .hero .button:not(.secondary) { border-color: #98ccff99; box-shadow: inset 0 2px 4px #fff3; }
-  .wave { position: absolute; inset: 22% -10% -7%; z-index: -1; display: block; }
-  .wave::after, .wave::before {
-    content: ''; position: absolute; inset: 0; margin: 0; min-height: 0;
-    background: url('assets/wave.webp') center / 100% 100% no-repeat;
-    mix-blend-mode: screen;
-    mask-image: linear-gradient(transparent, black 16%, black 91%, transparent);
-  }
-  .wave::before {
-    opacity: .6; transform: scale(-1.12,1.16) translateY(-11%);
-    clip-path: polygon(0 0,29% 0,41% 100%,42% 100%,30% 0,72% 0,62% 100%,63% 100%,73% 0,100% 0,100% 100%,0 100%);
-  }
-  .wave-toggle {
-    position: absolute; right: 4%; bottom: 24px; border-radius: 50%; width: 46px; height: 46px;
-    display: grid; place-items: center; cursor: pointer; color: white;
-  }
-  .wave-toggle::before { content:''; width: 12px; height: 14px; border-inline: 4px solid; }
-  .paused .wave-toggle::before { width: 0; border: 8px solid transparent; border-left: 12px solid; margin-right:-11px; }
-  .work-tools, .card {
-    border: 1px solid #8295bb55; border-top-color: #fff9;
-    box-shadow: inset 0 1px 1px #fff4, 0 12px 36px -24px #142b6355;
-    background: var(--g-alt);
-  }
-  .work-tools { width: fit-content; padding: 6px 20px 6px 6px; border-radius: 32px; }
-  .work-tools .filters button:not([aria-pressed=true]) { background: transparent; border-color: transparent; }
-  .work-tools .filters button:hover { border-color: var(--accent); }
-  .work-tools .filters button[aria-pressed=true] { box-shadow: inset 0 1px 3px #91c9ff88; }
-  .card:is(:hover,:focus-within), .hero-panel:is(:hover,:focus-within) { border-color: #78c6ef; border-top-color: #dffaff; }
-  main { overflow: clip; }
-  main > .section.shell { position: relative; isolation:isolate; }
-  main > .section.shell::before {
-    content:''; position: absolute; z-index:-1; pointer-events:none; inset: 2% -28% 0;
-    background: linear-gradient(117deg,transparent 15%,#52c8fc26 34%,#b4a0ff38 52%,#55e9da1a 70%,transparent 86%);
-    mask-image: linear-gradient(transparent,#000 25%,#000 75%,transparent);
-  }
-  @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
-    .nav, .hero-panel, .work-tools { -webkit-backdrop-filter:blur(18px) saturate(135%); backdrop-filter:blur(18px) saturate(135%); }
-    .nav { background:linear-gradient(112deg,#202c42ed,#0b101fd9 50%,#212037e8); }
-    .hero-panel { background:linear-gradient(120deg,#364456b8,#090f20c4 50%,#20243bc7); }
-    .card,.work-tools { background:linear-gradient(118deg,#ffffffd9,#ffffff9e); }
-    @media (prefers-color-scheme:dark) {
-      .card,.work-tools { background:linear-gradient(132deg,#252b3bce,#0b0f1dbf); border-top-color:#d8ebff60; }
-    }
-  }
-  @media (max-width:720px) {
-    .hero { padding-top:112px; padding-bottom: max(210px,27svh); }
-    .hero h1 { font-size:clamp(2rem,10vw,3.8rem); }
-    .hero-panel { padding:36px 12px; }
-    .wave { inset: 34% -55% -4%; }
-    .nav { width:96%; padding-inline:12px; gap:4px; }
-    .work-tools { padding: 6px; gap: 4px; border-radius: 26px; justify-content:center; }
-    .work-tools output { margin: 0 12px 5px; }
-  }
-  @media (max-width:380px) {
-    .brand { font-size:.875rem; }
-    .nav-links { font-size:.75rem; gap:6px; }
-    .nav { padding-inline:8px; }
-    .filters { justify-content:center; }
-    .filters button { padding-inline:6px; font-size:.8125rem; }
-  }
-  @keyframes arrive { from {opacity:.25; transform: translateY(16px);} }
-  @keyframes tide { from {transform:translate3d(-5%,-4%,0) scale(1.06);} to {transform:translate3d(5%,5%,0) scale(1.18);} }
-  @keyframes refract { to {transform:scale(-1.26,1.03) translate3d(7%,6%,0);} }
-  @keyframes light-field { from {transform:translate3d(-12%,0,0);} to {transform:translate3d(12%,0,0);} }
-  @media (prefers-reduced-motion:no-preference) {
-    .hero-panel > *, .nav { animation:arrive 850ms var(--ease-entrance) backwards; }
-    .hero-panel .lead { animation-delay:75ms; }
-    .hero-panel .hero-fact { animation-delay:150ms; }
-    .hero-panel .actions { animation-delay:225ms; }
-    .nav { animation-delay:300ms; }
-    .moving .wave { animation:tide 12s ease-in-out infinite alternate; }
-    .moving .wave::before { animation:refract 15s ease-in-out infinite alternate; }
-    .hero:is(.paused,.away) .wave, .hero:is(.paused,.away) .wave::before, .hero:is(.paused,.away) .wave::after { animation-play-state:paused; }
-    .reveal-once:not(:focus-within) { animation: arrive 680ms var(--ease-entrance) var(--wait,0ms) backwards; }
-    .card:focus-within { translate:0 -3px; box-shadow:var(--shadow-lift); }
-    @supports (animation-timeline:view()) {
-      main > .section.shell::before { animation:light-field linear both; animation-timeline:view(); }
-    }
-  }
-  @media (prefers-reduced-motion:reduce) {
-    *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
-    .wave-toggle { display:none; }
-  }
-</style>
-<link rel="stylesheet" href="assets/texture.css?v=1">
+<title>Luqman Hakim, AI engineer grounded in statistics</title>
+<meta name="description" content="Muhammad Luqman Hakim bin Syahrulnizam is an AI engineer grounded in statistics, open to graduate roles in Kuala Lumpur from March 2027. 34 projects, drawn from their own data.">
+<meta name="theme-color" content="#2a2dd4">
+<link rel="canonical" href="https://downey112.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://downey112.github.io/">
+<meta property="og:title" content="Luqman Hakim, AI engineer grounded in statistics">
+<meta property="og:description" content="Open to graduate AI Engineer roles in Kuala Lumpur from March 2027.">
+<meta property="og:image" content="https://downey112.github.io/assets/sample/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%232a2dd4' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23f3f5f0' d='M10 40h8v8h8v6H10z'/%3E%3Cpath fill='%23ffb4dc' d='M30 10h8v18h8V10h8v44h-8V35h-8v19h-8z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/sample/fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/sample/fonts/special-gothic-expanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/sample/ui.css">
+<link rel="stylesheet" href="assets/sample/home.css">
+<script>
+// Runs before first paint: remembers the motion choice, and hides the still wordmark while the live one loads.
+(function (d) {
+  var m = null; try { m = localStorage.getItem('motion'); } catch (e) {}
+  var still = m ? m === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+  d.classList.add('js'); d.dataset.motion = still ? 'off' : 'on';
+  setTimeout(function () { if (!d.dataset.field) d.dataset.field = 'none'; }, 6000);
+})(document.documentElement);
+</script>
+<script type="module" src="assets/sample/home.js"></script>
+<link rel="modulepreload" href="assets/sample/ui.js">
+<link rel="modulepreload" href="assets/sample/field.js">
+<link rel="modulepreload" href="assets/sample/wordmark.js">
+<link rel="modulepreload" href="assets/sample/glyphs.js">
+<link rel="modulepreload" href="assets/sample/scenes.js">
+<link rel="preload" href="assets/sample/data.json" as="fetch" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Muhammad Luqman Hakim bin Syahrulnizam","alternateName":"Luqman Hakim","jobTitle":"AI Engineer","url":"https://downey112.github.io/","alumniOf":{"@type":"CollegeOrUniversity","name":"Universiti Teknologi MARA"},"address":{"@type":"PostalAddress","addressLocality":"Kuala Lumpur","addressCountry":"MY"},"sameAs":["https://github.com/Downey112","https://www.linkedin.com/in/luqmansyahrulnizam"]}
+</script>
 </head>
 <body>
-<header class="shell">
-  <nav class="nav" aria-label="Primary">
-    <a class="brand" href="#top">Luqman Hakim</a>
-    <div class="nav-links">
-      <a class="link" href="#work">See the work</a>
-      <a class="link" href="#about">About</a>
-      <a class="link" href="#contact">Contact</a>
-    </div>
+<a class="skip" href="#work">Skip to the work</a>
+<header class="bar" data-on="telang">
+  <a class="me" href="#top">Luqman Hakim</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#record">Record</a>
+    <a href="about/">About</a>
+    <a class="wide-only" href="mailto:luqmansyahrulnizam@gmail.com">Email</a>
   </nav>
+  <button class="motion" type="button" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5 13 8l-9 5.5z"/></svg><span>Pause motion</span></button>
 </header>
+<canvas id="field" aria-hidden="true"></canvas>
 
 <main>
-  <section class="hero" aria-labelledby="hero-heading">
-    <div class="shell">
-      <div class="hero-panel">
-        <h1 id="hero-heading">Muhammad Luqman Hakim</h1>
-        <p class="lead">AI engineer, grounded in statistics.</p>
-        <p class="hero-fact mono quiet">Open to graduate AI Engineer roles · Kuala Lumpur · from March 2027</p>
-        <div class="actions">
-          <a class="button" href="#work">See the work</a>
-          <a class="button secondary" href="mailto:luqmansyahrulnizam@gmail.com">Email</a>
-        </div>
+<section class="ch hero" data-scene="hero" data-ground="telang" data-name="Luqman Hakim">
+  <div class="stage">
+    <h1 class="mark"><span class="sr">Luqman Hakim</span>
+      <svg class="still" viewBox="0 0 1208 560" preserveAspectRatio="none" aria-hidden="true" fill-rule="evenodd"><path fill="#f3f5f0" d="M0 560L88 560L88 533.9L32.2 533.9L32.2 473.1L0 473.1ZM96.7 439.7L96.7 508.9L97.1 515.5L98.4 522.1L100.6 528.4L103.5 534.4L107.2 540L111.6 545L116.7 549.4L122.2 553.2L128.2 556.1L134.6 558.3L141.1 559.6L147.8 560L154.5 559.6L161 558.3L167.4 556.1L173.4 553.1L178.9 549.4L184 545L188.4 540L192.1 534.4L195.1 528.4L197.2 522.1L198.5 515.5L198.9 508.9L198.9 439.7L166.7 439.7L166.7 508.9L166.6 511.9L166.1 514.8L165.3 517.7L164.2 520.4L162.8 522.9L161.2 525.1L159.3 527.1L157.3 528.8L155 530.1L152.7 531.1L150.3 531.7L147.8 531.9L145.3 531.7L142.9 531.1L140.6 530.1L138.3 528.8L136.3 527.1L134.4 525.1L132.8 522.9L131.4 520.4L130.3 517.7L129.5 514.8L129 511.9L128.9 508.9L128.9 439.7ZM207.6 506.8L208.1 513.7L209.5 520.6L211.7 527.2L214.8 533.4L218.6 539.2L223.2 544.4L228.5 549L234.2 552.9L240.5 555.9L247.1 558.2L253.9 559.5L260.8 560L267.8 559.5L274.6 558.2L281.2 556L282.3 555.4L284.4 560L317.9 560L304.1 537.7L306.9 533.4L310 527.2L312.2 520.6L313.6 513.7L314 506.8L314 429L313.6 422.1L312.2 415.2L310 408.7L306.9 402.4L303 396.6L298.4 391.4L293.2 386.8L287.4 382.9L281.2 379.9L274.6 377.6L267.8 376.3L260.8 375.8L253.9 376.3L247.1 377.6L240.5 379.9L234.2 382.9L228.4 386.8L223.2 391.4L218.6 396.6L214.8 402.4L211.7 408.7L209.4 415.2L208.1 422.1L207.6 429ZM258.1 531.7L255.4 531L252.8 530L250.3 528.5L248.1 526.7L246 524.5L244.2 522.1L242.7 519.3L241.5 516.4L240.6 513.3L240 510.1L239.9 506.8L239.9 429L240 425.7L240.6 422.5L241.5 419.4L242.7 416.5L244.2 413.8L246 411.3L248.1 409.1L250.3 407.3L252.8 405.9L255.4 404.8L258.1 404.2L260.8 404L263.6 404.2L266.3 404.8L268.9 405.9L271.3 407.3L273.6 409.1L275.7 411.3L277.5 413.8L279 416.5L280.2 419.4L281.1 422.5L281.6 425.7L281.8 429L281.8 501.7L280.2 499.1L260.8 506.8L270.6 528.9L268.8 530L266.3 531L263.6 531.7L260.8 531.9ZM322.7 267.7L322.7 560L352.4 560L352.4 356.3L387.1 394L421.9 356.3L422 560L451.6 560L451.6 267.7L422 267.7L421.9 299.9L387.2 337.6L352.4 299.9L352.4 267.7ZM460.3 560L492.5 560L492.5 446.2L530.3 446.2L530.4 560L562.6 560L562.6 192.5L562.1 185.9L560.8 179.3L558.7 173L555.7 167L552 161.4L547.6 156.4L542.6 152L537 148.2L531 145.3L524.7 143.1L518.1 141.8L511.4 141.4L504.8 141.8L498.2 143.1L491.9 145.3L485.9 148.2L480.3 152L475.3 156.4L470.9 161.4L467.1 167L464.2 173L462 179.3L460.7 185.9L460.3 192.5ZM492.5 192.5L492.7 189.5L493.2 186.6L493.9 183.7L495 181L496.4 178.5L498 176.3L499.9 174.3L502 172.6L504.2 171.3L506.5 170.3L509 169.7L511.4 169.5L513.9 169.7L516.3 170.3L518.7 171.3L520.9 172.6L522.9 174.3L524.8 176.3L526.4 178.5L527.8 181L528.9 183.7L529.7 186.6L530.2 189.5L530.4 192.5L530.3 422.6L492.5 422.6ZM571.3 44.4L571.3 560L603.5 560L603.5 331.7L645.4 460.8L645.4 560L677.6 560L677.6 44.4L645.4 44.4L645.4 272.7L603.5 143.6L603.5 44.4Z"/><path fill="#ffb4dc" d="M696.6 560L728.8 560L728.8 294.1L766.6 294.1L766.6 560L798.9 560L798.9 0L766.6 0L766.6 265.9L728.8 265.9L728.8 0L696.6 0ZM807.6 560L839.8 560L839.8 413.5L877.6 413.5L877.6 560L909.8 560L909.8 83.4L909.4 76.7L908.1 70.1L905.9 63.8L903 57.8L899.3 52.2L894.9 47.2L889.8 42.8L884.3 39L878.3 36.1L871.9 33.9L865.4 32.6L858.7 32.2L852 32.6L845.5 33.9L839.1 36.1L833.1 39L827.6 42.8L822.5 47.2L818.1 52.2L814.4 57.8L811.4 63.8L809.3 70.1L808 76.7L807.6 83.4ZM839.8 83.4L839.9 80.3L840.4 77.4L841.2 74.5L842.3 71.8L843.7 69.3L845.3 67.1L847.2 65.1L849.2 63.4L851.5 62.1L853.8 61.1L856.2 60.5L858.7 60.3L861.2 60.5L863.6 61.1L865.9 62.1L868.2 63.4L870.2 65.1L872.1 67.1L873.7 69.3L875.1 71.8L876.2 74.5L877 77.4L877.4 80.3L877.6 83.4L877.6 389.8L839.8 389.8ZM918.5 560L950.7 560L950.8 369.9L958.4 339.5L994.9 560L1028.2 560L980.3 270.4L1026.9 123.3L993.8 123.3L950.8 259L950.7 123.3L918.5 123.3ZM1035.7 560L1070.4 560L1070.4 204.5L1035.7 204.5ZM1079.1 294.6L1079.1 560L1108.8 560L1108.8 383.2L1143.6 420.9L1178.4 383.2L1178.4 560L1208 560L1208 294.6L1178.4 294.6L1178.4 326.8L1143.6 364.5L1108.8 326.8L1108.8 294.6Z"/></svg>
+    </h1>
+    <div class="copy">
+      <p class="claim">AI engineer, grounded in statistics.</p>
+      <p class="lead">Open to graduate AI Engineer roles in Kuala Lumpur from March 2027.</p>
+      <p class="go"><a class="btn" href="#work">See the work</a><a class="lnk" href="mailto:luqmansyahrulnizam@gmail.com">Email me</a></p>
+    </div>
+    <p class="hint" hidden><span class="fine">My name follows a normal curve. Your pointer moves its mean and spread.</span><span class="touch">My name follows a normal curve. Drag across it to move the mean.</span></p>
+  </div>
+</section>
+
+<section class="ch lit" id="work" data-scene="lit" data-ground="santan" data-name="Literature Review RAG" aria-labelledby="h-lit">
+  <div class="stage">
+    <div class="copy">
+      <h2 id="h-lit">Literature Review RAG</h2>
+      <p class="lead">It reads research papers into a review table, and every statement has to show its quote.</p>
+      <p>Given a paper about ChatGPT inventing citations, it returned ten statements. Code matched each one to a word-for-word quote and a page number. A statement with no match is deleted.</p>
+      <p class="go"><a class="btn" href="https://luqman-literature-review-rag.streamlit.app/" target="_blank" rel="noopener">Open the app</a><a class="lnk" href="https://github.com/Downey112/literature-review-rag" target="_blank" rel="noopener">Read the code</a></p>
+    </div>
+    <figure class="plot" aria-labelledby="k-lit">
+      <div class="pages" aria-hidden="true"></div>
+      <div class="cells">
+        <div class="cell"><h3>Methodology</h3><div class="strip" data-field="Methodology"></div><p>The authors used GPT-3.5 and GPT-4 to generate short papers on 42 multidisciplinary topics and compiled data on the 636 bibliographic citations found in the 84 papers. <span class="pg">Page 2</span></p></div>
+        <div class="cell"><h3>Results</h3><div class="strip" data-field="Results"></div><p>55% of the GPT-3.5 citations but just 18% of the GPT-4 citations are fabricated. <span class="pg">Page 1</span></p></div>
+        <div class="cell"><h3>Limitations</h3><div class="strip" data-field="Limitations"></div><p>The authors made no systematic attempt to detect false statements. <span class="pg">Page 6</span></p></div>
+        <div class="cell"><h3>Research gap</h3><div class="strip" data-field="Research Gap"></div><p>To the authors’ knowledge, no publicly available AI text detector checks for fabricated citations. <span class="pg">Page 6</span></p></div>
+      </div>
+      <figcaption class="key" id="k-lit"><span class="k"><i style="--c:var(--ink)"></i>1 dot = 1 word of <a href="https://doi.org/10.1038/s41598-023-41032-5" target="_blank" rel="noopener">Walters and Wilder, 2023</a></span><span class="k"><i style="--c:var(--sambal)"></i>a word the app quoted</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ch budget" id="belanjawan-bot" data-scene="budget" data-ground="pandan" data-name="Belanjawan Bot" aria-labelledby="h-budget">
+  <div class="stage">
+    <div class="copy">
+      <h2 id="h-budget">Belanjawan Bot</h2>
+      <p class="lead">Ask about Malaysia’s 2026 and 2027 budgets and it answers with the page number.</p>
+      <div class="ask" role="group" aria-label="Four of its test questions" hidden></div>
+      <div class="answer" aria-live="polite">
+        <p class="q">When is ECRL Phase 1 from Kota Bharu to the Gombak Integrated Terminal expected to commence operations?</p>
+        <p class="a">This December</p>
+        <p class="src">Budget 2027 speech, page 57. The right page came back first.</p>
+      </div>
+      <p class="score">33 of 34 test questions put the right page in the top five. Vector search alone managed 27.</p>
+      <p class="go"><a class="btn" href="https://belanjawan-bot-ut48esxousutb5xbp8ehqz.streamlit.app/" target="_blank" rel="noopener">Open the app</a><a class="lnk" href="https://github.com/Downey112/belanjawan-bot" target="_blank" rel="noopener">Read the code</a></p>
+    </div>
+    <figure class="plot" aria-labelledby="k-budget">
+      <div class="marks" aria-hidden="true"></div>
+      <figcaption class="key" id="k-budget"><span class="k"><i style="--c:var(--santan)"></i>1 dot = 1 of 3,531 passages, placed by meaning, sized by match</span><span class="k"><i style="--c:var(--kunyit)"></i>the five returned</span><span class="k"><i class="o" style="--c:var(--kunyit)"></i>the right page</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ch bursa" id="bursa-filing-agent" data-scene="bursa" data-ground="kunyit" data-name="Bursa Filing Agent" aria-labelledby="h-bursa">
+  <div class="stage">
+    <div class="copy">
+      <h2 id="h-bursa">Bursa Filing Agent</h2>
+      <p class="lead">It reads quarterly reports and only trusts a balance sheet that balances.</p>
+      <p>Assets must equal liabilities plus equity. Of 11 real filings, 8 came through with the right totals, 2 went to a person and 1 was flagged as an unreadable scan. No wrong number was reported as right.</p>
+      <p class="go"><button class="btn" type="button" data-tamper hidden>Misread one digit</button><a class="lnk" href="https://github.com/Downey112/bursa-filing-agent" target="_blank" rel="noopener">Read the code</a></p>
+      <p class="verdict" aria-live="polite" hidden></p>
+    </div>
+    <figure class="plot" aria-labelledby="k-bursa">
+      <div class="marks" aria-hidden="true"></div>
+      <figcaption class="key" id="k-bursa"><span class="k"><i style="--c:var(--ink)"></i>1 dot = RM100 million of assets</span><span class="k"><i style="--c:var(--telang)"></i>of liabilities</span><span class="k"><i class="o" style="--c:var(--telang)"></i>of equity</span><span class="k narrow">figures in RM billion</span></figcaption>
+      <div class="sr"><table><caption>Balance sheets the agent read correctly, in RM million</caption>
+        <tr><th>Company</th><th>Assets</th><th>Liabilities</th><th>Equity</th></tr>
+        <tr><th>Genting</th><td>105,257.9</td><td>58,780.0</td><td>46,477.9</td></tr>
+        <tr><th>YTL Power</th><td>76,923.5</td><td>54,624.5</td><td>22,299.0</td></tr>
+        <tr><th>IHH</th><td>58,820.0</td><td>23,632.0</td><td>35,188.0</td></tr>
+        <tr><th>Sime Darby</th><td>46,078.0</td><td>22,312.0</td><td>23,766.0</td></tr>
+        <tr><th>Gamuda</th><td>36,901.1</td><td>23,905.6</td><td>12,995.4</td></tr>
+        <tr><th>Genting Malaysia</th><td>33,154.3</td><td>22,812.5</td><td>10,341.8</td></tr>
+        <tr><th>Sime Darby Property</th><td>19,622.5</td><td>8,303.6</td><td>11,319.0</td></tr>
+        <tr><th>MR DIY</th><td>4,243.5</td><td>2,412.3</td><td>1,831.2</td></tr>
+      </table></div>
+    </figure>
+  </div>
+</section>
+
+<section class="ch pay" id="graduate-salary-model" data-scene="pay" data-ground="sambal" data-name="Graduate Salary Model" aria-labelledby="h-pay">
+  <div class="stage">
+    <div class="copy">
+      <h2 id="h-pay">Graduate Salary Model</h2>
+      <p class="lead">Half of 2024’s degree graduates earned RM2,500 a month or less.</p>
+      <p>Budget 2027 announced a RM2,500 floor for graduates, with no start date yet. My model puts the cost at 13.5% more on the graduate wage bill, if every employer complies and nobody is let go.</p>
+      <p class="go"><a class="lnk" href="https://github.com/Downey112/fresh-grad-salary-model" target="_blank" rel="noopener">Read the code</a></p>
+    </div>
+    <figure class="plot" aria-labelledby="k-pay">
+      <div class="marks" aria-hidden="true"></div>
+      <div class="floor" hidden><label for="floor">Drag the wage floor</label><input id="floor" type="range" min="1" max="5" step="1" value="3"><output for="floor"></output></div>
+      <figcaption class="key" id="k-pay"><span class="k"><i style="--c:var(--santan)"></i>1 dot = 10 graduates at or under the floor</span><span class="k"><i style="--c:var(--ink)"></i>above it</span><span class="k">Ministry of Higher Education tracer study, 2024</span></figcaption>
+      <div class="sr"><table><caption>Monthly pay of 109,414 first-degree graduates, 2024</caption>
+        <tr><th>RM a month</th><th>Graduates</th></tr>
+        <tr><th>1,000 or less</th><td>7,508</td></tr>
+        <tr><th>1,001 to 1,500</th><td>6,744</td></tr>
+        <tr><th>1,501 to 2,000</th><td>19,174</td></tr>
+        <tr><th>2,001 to 2,500</th><td>20,931</td></tr>
+        <tr><th>2,501 to 3,000</th><td>18,182</td></tr>
+        <tr><th>3,001 to 4,000</th><td>24,816</td></tr>
+        <tr><th>4,001 to 5,000</th><td>7,246</td></tr>
+        <tr><th>5,001 to 10,000</th><td>4,124</td></tr>
+        <tr><th>over 10,000</th><td>689</td></tr>
+      </table></div>
+    </figure>
+  </div>
+</section>
+
+<section class="ch rail" id="lrt-ridership-events" data-scene="rail" data-ground="bandung" data-name="LRT Ridership Events" aria-labelledby="h-rail">
+  <div class="stage">
+    <div class="copy">
+      <div>
+        <h2 id="h-rail">LRT Ridership Events</h2>
+        <p class="lead">Six Klang Valley lines, every day from January 2019 to August 2026.</p>
+      </div>
+      <div>
+        <p>A free month in 2022 added 19% to 34% more riders on three lines. When Kelana Jaya shut that November it lost 81%, and the Monorail gained 16%. I could not measure what the My50 pass did, and the report says so.</p>
+        <p class="go"><span class="events" role="group" aria-label="Zoom to an event" hidden></span><a class="lnk" href="https://github.com/Downey112/lrt-ridership-events" target="_blank" rel="noopener">Read the code</a></p>
       </div>
     </div>
-    <div class="wave" aria-hidden="true"></div>
-    <button hidden type="button" class="wave-toggle" aria-label="Pause wave"></button>
-  </section>
+    <figure class="plot" aria-labelledby="k-rail">
+      <div class="marks" aria-hidden="true"></div>
+      <figcaption class="key" id="k-rail"><span class="k"><i style="--c:var(--telang)"></i>1 dot = 1 line on 1 day, higher with more riders</span><span class="k">data.gov.my</span></figcaption>
+    </figure>
+  </div>
+</section>
 
-  <section class="section shell" aria-labelledby="proof-heading">
-    <h2 id="proof-heading">Proof, not adjectives.</h2>
-    <div class="grid proof-grid">
-      <div class="depth"><article class="card proof-card"><span class="metric">34</span><p class="quiet">projects shipped</p><div class="tally count" style="--n:34" aria-hidden="true"></div></article></div>
-      <div class="depth"><article class="card proof-card"><span class="metric">8</span><p class="quiet">live deployments: apps, sites and APIs</p><div class="tally count" style="--n:8;--fill:86%" aria-hidden="true"></div></article></div>
-      <div class="depth"><article class="card proof-card"><span class="metric">0.640</span><p class="quiet">adjusted R², final-year project, N = 100 (G*Power)</p><div class="tally share" style="--share:.64" aria-hidden="true"></div></article></div>
+<section class="ch index" id="projects" data-scene="index" data-ground="santan" data-name="All 34 projects" aria-labelledby="h-index">
+  <div class="stage"><figure class="plot" aria-hidden="true"></figure></div>
+  <div class="list">
+    <h2 id="h-index">34 projects</h2>
+    <p class="lead">LLM agents, RAG systems, econometric models, OpenDOSM pipelines and live Python apps.</p>
+    <div class="filters" role="group" aria-label="Filter projects" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All 34</button>
+      <button type="button" data-filter="ai" aria-pressed="false">AI and agents</button>
+      <button type="button" data-filter="econometrics" aria-pressed="false">Analytics</button>
+      <button type="button" data-filter="pipelines" aria-pressed="false">Data systems</button>
+      <button type="button" data-filter="apps" aria-pressed="false">Apps</button>
     </div>
-    <section class="skills" aria-labelledby="skills-heading">
-      <h3 id="skills-heading">What I build</h3>
-      <ul>
-        <li>LLM agents</li>
-        <li>RAG systems</li>
-        <li>Econometric models</li>
-        <li>OpenDOSM pipelines</li>
-        <li>Live Python apps</li>
-      </ul>
-    </section>
-  </section>
+    <ul class="rows">
+      <li data-cat="ai"><a class="name" href="https://github.com/Downey112/bursa-filing-agent" target="_blank" rel="noopener">Bursa Filing Agent</a><span class="fact">8 of 11 filings right, 0 wrong passed</span></li>
+      <li data-cat="ai"><a class="name" href="https://github.com/Downey112/belanjawan-bot" target="_blank" rel="noopener">Belanjawan Bot</a><span class="fact">33 of 34 test questions find the page</span><a class="live" href="https://belanjawan-bot-ut48esxousutb5xbp8ehqz.streamlit.app/" target="_blank" rel="noopener" aria-label="Open Belanjawan Bot">Open it</a></li>
+      <li data-cat="ai"><a class="name" href="https://github.com/Downey112/semicon-datasheet-rag" target="_blank" rel="noopener">Semiconductor Datasheet RAG</a><span class="fact">Recall@5 of 0.667, up from 13 to 20 of 30</span><a class="live" href="https://semicon-datasheet-rag.onrender.com/docs" target="_blank" rel="noopener" aria-label="Open Semiconductor Datasheet RAG">Open it</a></li>
+      <li data-cat="ai"><a class="name" href="https://github.com/Downey112/literature-review-rag" target="_blank" rel="noopener">Literature Review RAG</a><span class="fact">8 fields per paper, each with its quote</span><a class="live" href="https://luqman-literature-review-rag.streamlit.app/" target="_blank" rel="noopener" aria-label="Open Literature Review RAG">Open it</a></li>
+      <li data-cat="pipelines"><a class="name" href="https://github.com/Downey112/retail-demand-rt" target="_blank" rel="noopener">Retail Demand Forecasting</a><span class="fact">12,196 series, Kafka and Spark</span><a class="live" href="https://downey112.github.io/retail-demand-rt/dashboard/" target="_blank" rel="noopener" aria-label="Open Retail Demand Forecasting">Open it</a></li>
+      <li data-cat="econometrics"><a class="name" href="https://github.com/Downey112/fresh-grad-salary-model" target="_blank" rel="noopener">Graduate Salary Model</a><span class="fact">109,414 graduates</span></li>
+      <li data-cat="econometrics"><a class="name" href="https://github.com/Downey112/ecom-churn-basket" target="_blank" rel="noopener">E-Commerce Churn and Baskets</a><span class="fact">776,577 order lines</span></li>
+      <li data-cat="econometrics"><a class="name" href="https://github.com/Downey112/mongodb-rfm-analysis" target="_blank" rel="noopener">MongoDB RFM Segmentation</a><span class="fact">1,200 simulated customers</span></li>
+      <li data-cat="econometrics"><a class="name" href="https://github.com/Downey112/hr-attrition-decision" target="_blank" rel="noopener">Employee Turnover</a><span class="fact">1,116 employees, 45 cost scenarios</span></li>
+      <li data-cat="pipelines"><a class="name" href="https://github.com/Downey112/pricecatcher-anomaly" target="_blank" rel="noopener">PriceCatcher Anomalies</a><span class="fact">16.6 million shop prices</span></li>
+      <li data-cat="econometrics"><a class="name" href="https://github.com/Downey112/mpl-my-s18-ml-predictor" target="_blank" rel="noopener">MPL Season 18 Predictor</a><span class="fact">50,000 simulated brackets</span></li>
+      <li data-cat="econometrics"><a class="name" href="https://github.com/Downey112/lrt-ridership-events" target="_blank" rel="noopener">LRT Ridership Events</a><span class="fact">6 events, 3 checks each</span></li>
+      <li data-cat="econometrics"><a class="name" href="https://github.com/Downey112/malaysia-affordability-atlas" target="_blank" rel="noopener">Malaysia Affordability Atlas</a><span class="fact">16 states, 45 checks</span></li>
+      <li data-cat="pipelines"><a class="name" href="https://github.com/Downey112/korea-ai-bet" target="_blank" rel="noopener">Korea’s AI Bet</a><span class="fact">321 months of data, 17 checks</span></li>
+      <li data-cat="econometrics"><a class="name" href="https://github.com/Downey112/Multi-Channel-Retail-Demand-Forecasting-Marketing-ROI-Optimizer" target="_blank" rel="noopener">Marketing ROI Study</a><span class="fact">Simulated, so the truth is known</span></li>
+      <li data-cat="pipelines"><a class="name" href="https://github.com/Downey112/dosm_trade_engine" target="_blank" rel="noopener">DOSM Trade Engine</a><span class="fact">320 months, 51 DAX measures</span></li>
+      <li data-cat="apps"><a class="name" href="https://github.com/Downey112/budi-pulse" target="_blank" rel="noopener">BudiPulse</a><span class="fact">Fuel prices, updated twice a week</span><a class="live" href="https://budi-pulse.streamlit.app" target="_blank" rel="noopener" aria-label="Open BudiPulse">Open it</a></li>
+      <li data-cat="econometrics"><a class="name" href="portfolio.html#p18">Smartphone Purchase Study</a><span class="fact">Final-year project, adjusted R² 0.640</span></li>
+      <li data-cat="pipelines"><a class="name" href="https://github.com/Downey112/DSC651-TelcoChurn-PowerBI" target="_blank" rel="noopener">Telco Churn Dashboard</a><span class="fact">7,043 customers</span></li>
+      <li data-cat="apps"><a class="name" href="https://github.com/Downey112/wealthwatch" target="_blank" rel="noopener">WealthWatch</a><span class="fact">53 automated tests</span><a class="live" href="https://wealthwatch-six.vercel.app" target="_blank" rel="noopener" aria-label="Open WealthWatch">Open it</a></li>
+      <li data-cat="apps"><a class="name" href="https://github.com/Downey112/ibm-ds-capstone-spacex" target="_blank" rel="noopener">SpaceX Landing Prediction</a><span class="fact">83.3% right on test launches</span></li>
+      <li data-cat="apps"><a class="name" href="https://github.com/Downey112/program-risk-my" target="_blank" rel="noopener">Program Risk MY</a><span class="fact">Graduate risk by field, 2020 to 2025</span><a class="live" href="https://programriskmy.streamlit.app/" target="_blank" rel="noopener" aria-label="Open Program Risk MY">Open it</a></li>
+      <li data-cat="ai"><a class="name" href="https://github.com/Downey112/pricecatcher-retail-pricing" target="_blank" rel="noopener">PriceCatcher Retail Pricing</a><span class="fact">Over 20 million price records</span></li>
+      <li data-cat="econometrics"><a class="name" href="https://github.com/Downey112/ev-conformal" target="_blank" rel="noopener">EV Conformal</a><span class="fact">Uncertainty for charging forecasts</span></li>
+      <li data-cat="ai"><a class="name" href="https://github.com/Downey112/audit-fraud-detection" target="_blank" rel="noopener">Audit Fraud Detection</a><span class="fact">Over a million transactions</span></li>
+      <li data-cat="ai"><a class="name" href="https://github.com/Downey112/esg-multiagent-auditor" target="_blank" rel="noopener">ESG Multi-Agent Auditor</a><span class="fact">A design for agents that audit emissions</span></li>
+      <li data-cat="econometrics"><a class="name" href="https://github.com/Downey112/belanjawan-2027-wage-cost-model" target="_blank" rel="noopener">Wage Cost Model 2027</a><span class="fact">Employer cost, in Excel</span></li>
+      <li data-cat="apps"><a class="name" href="https://github.com/Downey112/malaysia-inclusive-economy-blueprint" target="_blank" rel="noopener">Inclusive Economy Blueprint</a><span class="fact">Tax and wage ideas to try out</span><a class="live" href="https://Downey112.github.io/malaysia-inclusive-economy-blueprint/" target="_blank" rel="noopener" aria-label="Open Inclusive Economy Blueprint">Open it</a></li>
+      <li data-cat="pipelines"><a class="name" href="https://github.com/Downey112/perasaan-malaysia" target="_blank" rel="noopener">Perasaan Malaysia</a><span class="fact">Daily weather forecasts, archived</span></li>
+      <li data-cat="pipelines"><a class="name" href="https://github.com/Downey112/antigravity-github-ecosystem" target="_blank" rel="noopener">GitHub Ecosystem Helper</a><span class="fact">Keeps my repositories healthy</span></li>
+      <li data-cat="ai"><a class="name" href="https://github.com/Downey112/free-worker" target="_blank" rel="noopener">free-worker</a><span class="fact">Routes tasks across free AI models</span></li>
+      <li data-cat="ai"><a class="name" href="https://github.com/Downey112/threads-mcp" target="_blank" rel="noopener">threads-mcp</a><span class="fact">Lets an AI assistant search Threads</span></li>
+      <li data-cat="ai"><a class="name" href="https://github.com/Downey112/hf-agents-course-gaia" target="_blank" rel="noopener">GAIA Agent</a><span class="fact">85% on a 20-question test</span></li>
+      <li data-cat="apps"><a class="name" href="https://github.com/Downey112/the-residual" target="_blank" rel="noopener">The Residual</a><span class="fact">A blog about Malaysian open data</span><a class="live" href="https://the-residual-lilac.vercel.app" target="_blank" rel="noopener" aria-label="Open The Residual">Open it</a></li>
+    </ul>
+    <p class="go"><a class="btn" href="portfolio.html">Read about all 34</a></p>
+  </div>
+</section>
 
-  <section id="work" class="section shell" aria-labelledby="work-heading">
-    <h2 id="work-heading">Selected work</h2>
-    <div class="work-tools" hidden>
-      <div class="filters" role="group" aria-label="Filter selected and more work">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="ai" aria-pressed="false">RAG &amp; agents</button>
-        <button type="button" data-filter="ml" aria-pressed="false">ML</button>
-        <button type="button" data-filter="data" aria-pressed="false">Data</button>
-      </div>
-      <output aria-live="polite" aria-atomic="true"></output>
-    </div>
-    <div class="grid work-grid">
-      <div class="depth" data-topic="ai">
-        <article class="card project-card lead">
-          <div class="picture-slot mono mat mat-paper"><img src="assets/litrev-app.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Literature Review RAG app: upload PDFs, continue from a saved matrix, connect Mendeley; sidebar explains the four steps"></div>
-          <h3>Literature Review RAG</h3>
-          <p>Upload up to 10 PDFs or import them from Mendeley. The app fills a review table with eight fields per paper, including the research gap each one leaves open, and exports it to Excel.</p>
-          <p class="project-meta mono quiet">Dec 2026 · Document RAG + extraction</p>
-          <span class="metric">8 fields per paper</span>
-          <p class="quiet">Its chat answers only from those papers and cites the source file. In a 10-file test it filled every field and skipped a duplicate and a non-paper.</p>
-          <div class="project-links"><a class="link" href="https://luqman-literature-review-rag.streamlit.app/" target="_blank" rel="noopener">Live app</a><a class="link" href="https://github.com/Downey112/literature-review-rag" target="_blank" rel="noopener">GitHub</a></div>
-        </article>
-      </div>
-      <div class="depth" data-topic="ai">
-        <article class="card project-card">
-          <div class="picture-slot mono mat mat-note" role="img" aria-label="11 filings: 8 correct, 2 sent for review, 1 unreadable scan caught">
-            <div class="viz viz-cells" style="--cols:11" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="review"></i><i class="review"></i><i class="miss"></i></div>
-            <p class="viz-key" aria-hidden="true"><i class="on"></i>correct <i class="review"></i>human review <i class="miss"></i>scan caught</p>
-          </div>
-          <h3>Bursa Filing Agent</h3>
-          <p>Extracts Bursa Malaysia balance sheets, checks them with an accounting-identity guardrail and computes ratios.</p>
-          <p class="project-meta mono quiet">Nov 2026 · Agent + guardrail</p>
-          <span class="metric">8/11 correct</span>
-          <p class="quiet">On 11 real filings: 2 sent for human review, 1 unreadable scan caught. No wrong number was reported as correct.</p>
-          <div class="project-links"><a class="link" href="https://github.com/Downey112/bursa-filing-agent" target="_blank" rel="noopener">GitHub</a></div>
-        </article>
-      </div>
-      <div class="depth" data-topic="ai">
-        <article class="card project-card">
-          <div class="picture-slot mono mat mat-print" role="img" aria-label="Recall at 5 rose from 0.79 to 0.971">
-            <div class="viz viz-bars" aria-hidden="true">
-              <div><span>Before</span><b style="--w:.79"></b><span>0.79</span></div>
-              <div class="after"><span>Hybrid</span><b style="--w:.971"></b><span>0.971</span></div>
-            </div>
-          </div>
-          <h3>Belanjawan Bot</h3>
-          <p>Answers about Malaysia's Budget 2026 and 2027 from the official Ministry of Finance documents, with page citations.</p>
-          <p class="project-meta mono quiet">Nov 2026 · Hybrid RAG + eval in CI</p>
-          <span class="metric">0.971 Recall@5</span>
-          <p class="quiet">Better search found the right passage for about 97% of test questions, up from 79%. The questions partly reuse the documents' wording, which helps.</p>
-          <div class="project-links"><a class="link" href="https://belanjawan-bot-ut48esxousutb5xbp8ehqz.streamlit.app/" target="_blank" rel="noopener">Live app</a><a class="link" href="https://github.com/Downey112/belanjawan-bot" target="_blank" rel="noopener">GitHub</a></div>
-        </article>
-      </div>
-      <div class="depth" data-topic="ai">
-        <article class="card project-card">
-          <div class="picture-slot mono mat mat-wafer" role="img" aria-label="30 questions: 20 answered in the top five, 7 newly found, up from 13">
-            <div class="viz viz-cells" style="--cols:10" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i class="review"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <p class="viz-key" aria-hidden="true"><i class="on"></i>found before <i class="review"></i>found after <i></i>missed</p>
-          </div>
-          <h3>Semiconductor Datasheet RAG</h3>
-          <p>Table-aware retrieval across six public TI chip manuals, served as a live search API.</p>
-          <p class="project-meta mono quiet">Nov 2026 · Retrieval &amp; RAG API</p>
-          <span class="metric">0.667 Recall@5</span>
-          <p class="quiet">Keeping tables whole put the right answer in the top five for 20 of 30 questions, up from 13.</p>
-          <div class="project-links"><a class="link" href="https://semicon-datasheet-rag.onrender.com/docs" target="_blank" rel="noopener">Live API</a><a class="link" href="https://github.com/Downey112/semicon-datasheet-rag" target="_blank" rel="noopener">GitHub</a></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section shell" aria-labelledby="more-heading">
-    <h2 id="more-heading">More work</h2>
-    <ol class="rows">
-      <li data-topic="ml"><span><a href="https://downey112.github.io/retail-demand-rt/dashboard/" target="_blank" rel="noopener">Real-Time Retail Demand Forecasting</a></span><span class="category mono quiet">Streaming ML · 12,196 series</span><span class="mono quiet">Oct 2026</span></li>
-      <li data-topic="data"><span><a href="https://github.com/Downey112/malaysia-affordability-atlas" target="_blank" rel="noopener">Malaysia Affordability Atlas</a></span><span class="category mono quiet">Cost of living · 16 states</span><span class="mono quiet">Nov 2026</span></li>
-      <li data-topic="data"><span><a href="https://github.com/Downey112/fresh-grad-salary-model" target="_blank" rel="noopener">Graduate Salary &amp; Wage Floor Model</a></span><span class="category mono quiet">Econometrics · 109,414 grads</span><span class="mono quiet">Oct 2026</span></li>
-      <li data-topic="ml"><span><a href="https://github.com/Downey112/pricecatcher-anomaly" target="_blank" rel="noopener">Which shop prices should inspectors check?</a></span><span class="category mono quiet">Anomaly detection · 16.6M prices</span><span class="mono quiet">Oct 2026</span></li>
-      <li data-topic="ml"><span><a href="https://github.com/Downey112/mpl-my-s18-ml-predictor" target="_blank" rel="noopener">Who wins MPL Malaysia Season 18?</a></span><span class="category mono quiet">Sports analytics · Monte Carlo</span><span class="mono quiet">Oct 2026</span></li>
-      <li data-topic="data"><span><a href="https://budi-pulse.streamlit.app" target="_blank" rel="noopener">BudiPulse: fuel subsidy tracker</a></span><span class="category mono quiet">Live app · automated ETL</span><span class="mono quiet">Sep 2026</span></li>
-    </ol>
-    <a class="link" href="portfolio.html">Open all 34 projects</a>
-  </section>
-
-  <section id="about" class="section shell" aria-labelledby="record-heading">
-    <h2 id="record-heading">Record</h2>
-    <div class="grid record-grid">
-      <div class="depth record-wide">
-        <article class="card record-card">
-          <h3>Business Analyst Intern</h3>
-          <p class="mono quiet">Alto Soft Sdn Bhd · Oct 2026 – present</p>
-          <p>I lead user acceptance testing (UAT) and final acceptance testing (FAT) for v2 of a public-sector system. It covers attendance, booking, complaints and reports for 17 user roles.</p>
-          <dl class="record-points">
+<section class="ch record" id="record" data-scene="record" data-ground="santan" data-name="Record" aria-labelledby="h-record">
+  <div class="inner">
+    <h2 id="h-record">Record</h2>
+    <figure class="plot days" aria-labelledby="k-days">
+      <div class="marks" aria-hidden="true"></div>
+      <figcaption class="key" id="k-days"><span class="k"><i style="--c:var(--telang)"></i>1 dot = 1 day, in whole months</span><span class="k"><i class="o" style="--c:var(--sambal)"></i>free to start</span></figcaption>
+    </figure>
+    <div class="jobs">
+      <article class="job lead-job">
+        <header><h3>Business Analyst Intern</h3><p>Alto Soft Sdn Bhd</p><p>October 2026 to now</p></header>
+        <div>
+          <p class="lead">I lead user acceptance testing (UAT) and final acceptance testing (FAT) for v2 of a public-sector system: attendance, booking, complaints and reports for 17 user roles.</p>
+          <dl>
             <div><dt>Leading UAT</dt><dd>Wrote 235 test cases across the four modules, plus a 60-case script for the v2 improvements. Led the 14 December 2026 session, where four client testers worked through the printed script.</dd></div>
             <div><dt>Leading FAT</dt><dd>Turned the change requests that followed UAT into a 6-case FAT script, each case tied to a backlog ticket. Checked the changes on the development site and updated the user manuals to match.</dd></div>
             <div><dt>Requirements</dt><dd>Wrote the v2 user requirements specification (URS). Each requirement traces back to the contract’s compliance schedule or the meeting minutes.</dd></div>
             <div><dt>Defects</dt><dd>Found that every attendance-reason submission was failing with an HTTP 500 error. Later retested 22 tickets in one day and confirmed 19 fixes.</dd></div>
           </dl>
-        </article>
-      </div>
-      <div class="depth">
-        <article class="card record-card">
-          <h3>B.Sc. (Hons.) Statistics</h3>
-          <p class="mono quiet">UiTM Kota Bharu · Oct 2023 – Feb 2027 · CGPA 3.11</p>
-          <p>I’m learning to collect data properly, model it, and check whether the model deserves to be believed. The internship above is my final semester.</p>
-          <dl class="record-points">
+        </div>
+      </article>
+      <article class="job">
+        <header><h3>B.Sc. (Hons.) Statistics</h3><p>UiTM Kota Bharu, CGPA 3.11</p><p>October 2023 to February 2027</p></header>
+        <div>
+          <p class="lead">I’m learning to collect data properly, model it, and check whether the model deserves to be believed. The internship above is my final semester.</p>
+          <dl>
             <div><dt>Studying</dt><dd>Mathematical statistics, linear algebra, applied regression analysis and research methodology. Programming in SAS, R and Python, business data analytics, data visualisation and decision support systems.</dd></div>
             <div><dt>Final-year project</dt><dd>What makes UiTM Kota Bharu students want to buy a smartphone? A regression on a stratified sample of 100 explained 64% of the variation (adjusted R² 0.640). Product features and brand image mattered most.</dd></div>
             <div><dt>Coursework</dt><dd>A Power BI churn dashboard on IBM’s sample of 7,043 telco customers. In a group project, a Naive Bayes model that sorts 4,498 hotel reviews into positive and negative.</dd></div>
             <div><dt>Society</dt><dd>Multimedia and publicity committee, COMOBISTA, the statistics student society.</dd></div>
           </dl>
-        </article>
-      </div>
-      <div class="depth">
-        <article class="card record-card">
-          <h3>Foundation in Engineering</h3>
-          <p class="mono quiet">UiTM Selangor, Dengkil · Aug 2022 – Jun 2023 · CGPA 3.44</p>
-          <p>My pre-university year. It gave me the maths and the first programming that I took into statistics.</p>
-          <dl class="record-points">
+        </div>
+      </article>
+      <article class="job">
+        <header><h3>Foundation in Engineering</h3><p>UiTM Selangor, Dengkil, CGPA 3.44</p><p>August 2022 to June 2023</p></header>
+        <div>
+          <p class="lead">My pre-university year. It gave me the maths and the first programming that I took into statistics.</p>
+          <dl>
             <div><dt>Studied</dt><dd>Maths, science and introductory programming: structured code, functions and arrays.</dd></div>
             <div><dt>Built</dt><dd>An Arduino safety box with a tilt sensor. It won silver at PIITRAM 2023, a pre-university innovation competition at UPM, and a consolation prize at the UiTM Arduino Showcase 2022.</dd></div>
             <div><dt>Led</dt><dd>Class representative, the link between my classmates and our lecturers. Completed UiTM’s leadership course for class leaders.</dd></div>
           </dl>
-        </article>
-      </div>
+        </div>
+      </article>
+      <article class="job">
+        <header><h3>Certificates</h3><p><a class="lnk" href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly" target="_blank" rel="noopener">See the badges on Credly</a></p></header>
+        <ul class="certs">
+          <li>IBM Data Science Professional Certificate</li>
+          <li>Google Advanced Data Analytics Professional Certificate</li>
+          <li>SAS Statistical Business Analyst Professional Certificate</li>
+        </ul>
+      </article>
     </div>
-    <section class="certs" aria-labelledby="cert-heading">
-      <h3 id="cert-heading">Certificates</h3>
-      <ul>
-        <li>IBM Data Science Professional Certificate</li>
-        <li>Google Advanced Data Analytics Professional Certificate</li>
-        <li>SAS Statistical Business Analyst Professional Certificate</li>
-      </ul>
-      <a class="link" href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly" target="_blank" rel="noopener">View badges on Credly</a>
-    </section>
-  </section>
-
-  <section id="contact" class="section closing" aria-labelledby="closing-heading">
-    <div class="shell">
-      <h2 id="closing-heading">Hire the evidence.</h2>
-      <p class="mono quiet">Graduate AI Engineer. Kuala Lumpur. From March 2027.</p>
-      <div class="actions">
-        <a class="button" href="mailto:luqmansyahrulnizam@gmail.com">Email Luqman</a>
-        <a class="button secondary" href="portfolio.html">All 34 projects</a>
-      </div>
-      <p class="mono quiet">luqmansyahrulnizam@gmail.com</p>
-    </div>
-  </section>
-</main>
-
-<footer class="footer shell">
-  <p class="mono quiet">© 2026 Muhammad Luqman Hakim bin Syahrulnizam</p>
-  <div class="footer-links">
-    <a class="link" href="https://github.com/Downey112">GitHub</a>
-    <a class="link" href="https://linkedin.com/in/luqmansyahrulnizam">LinkedIn</a>
-    <a class="link" href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">Credly</a>
-    <a class="link" href="about/">About</a>
   </div>
-</footer>
+</section>
 
-<script>
-  // Filtering leaves the archive link and original reading order intact.
-  (() => {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    const work = document.querySelector('#work');
-    const tools = work.querySelector('.work-tools');
-    const grid = work.querySelector('.work-grid');
-    const more = document.querySelector('#more-heading');
-    const rows = more.nextElementSibling;
-    const items = [...grid.children, ...rows.children];
-    const buttons = tools.querySelectorAll('button');
-    const running = new Set();
-    function animate(el, frames, options) {
-      if (reduce.matches || !el.animate) return;
-      const effect = el.animate(frames, options);
-      running.add(effect);
-      effect.onfinish = effect.oncancel = () => running.delete(effect);
-    }
-    function filter(key) {
-      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
-      let count = 0;
-      for (const item of items) {
-        item.hidden = key !== 'all' && item.dataset.topic !== key;
-        if (item.hidden) continue;
-        if (key !== 'all' || !tools.hidden) {
-          animate(item, [{opacity:.45, transform:'translateY(10px)'}, {opacity:1, transform:'none'}],
-            { duration:320, delay:Math.min(count, 4)*45, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards' });
-        }
-        count++;
-      }
-      grid.hidden = !grid.querySelector(':scope > :not([hidden])');
-      rows.hidden = !rows.querySelector('li:not([hidden])');
-      more.hidden = key !== 'all';
-      work.classList.toggle('filtered', key !== 'all');
-      tools.querySelector('output').textContent = `${count} projects`;
-    }
-    buttons.forEach(b => b.addEventListener('click', () => {
-      if (b.getAttribute('aria-pressed') === 'true') return;
-      running.forEach(effect => effect.cancel());
-      filter(b.dataset.filter);
-    }));
-    filter('all');
-    tools.hidden = false;
-
-    const hero = document.querySelector('.hero');
-    // Track the reader across the floating glass rail, even after filtering.
-    const destinations = [...document.querySelectorAll('.nav-links a')]
-      .map(link => ({link, target:document.querySelector(link.hash)}));
-    let queued = false;
-    function highlight() {
-      queued = false;
-      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const current = destinations.filter(({target}) => target.getBoundingClientRect().top < innerHeight * .38 || bottom).pop();
-      for (const entry of destinations) {
-        if (entry === current) entry.link.setAttribute('aria-current', 'location');
-        else entry.link.removeAttribute('aria-current');
-      }
-    }
-    function queueHighlight() {
-      if (!queued) requestAnimationFrame(highlight);
-      queued = true;
-    }
-    window.addEventListener('scroll', queueHighlight, {passive:true});
-    window.addEventListener('resize', queueHighlight);
-    tools.addEventListener('click', queueHighlight);
-    highlight();
-    const toggle = hero.querySelector('.wave-toggle');
-    toggle.hidden = false;
-    hero.classList.add('moving');
-    toggle.addEventListener('click', () => {
-      const paused = hero.classList.toggle('paused');
-      toggle.setAttribute('aria-label', paused ? 'Play wave' : 'Pause wave');
-    });
-    reduce.addEventListener('change', () => running.forEach(effect => effect.cancel()));
-    if (!window.IntersectionObserver) return;
-    new IntersectionObserver(([entry]) => hero.classList.toggle('away', !entry.isIntersecting)).observe(hero);
-    const entrance = new IntersectionObserver(entries => {
-      let index = 0;
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting) continue;
-        entrance.unobserve(target);
-        if (reduce.matches) continue;
-        target.style.setProperty('--wait', `${Math.min(index++,5)*70}ms`);
-        target.classList.add('reveal-once');
-        target.addEventListener('animationend', event => {
-          if (event.target === target) target.classList.remove('reveal-once');
-        });
-      }
-    }, {rootMargin:'0px 0px -5% 0px'});
-    document.querySelectorAll('.section h2,.depth,.skills li,.rows li,.work-tools,.certs li,.closing .actions').forEach(el => entrance.observe(el));
-    function countUp(el) {
-      const value = el.textContent.trim();
-      const digits = (value.split('.')[1] || '').length;
-      const visual = document.createElement('span');
-      visual.setAttribute('aria-hidden','true');
-      const real = document.createElement('span');
-      real.textContent = value;
-      real.style.cssText = 'position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden';
-      el.replaceChildren(real, visual);
-      const start = performance.now();
-      function tick(now) {
-        const t = Math.max(0, Math.min(1, (now-start)/900));
-        if (reduce.matches || t === 1) { el.textContent = value; return; }
-        visual.textContent = (Number(value)*(1-(1-t)**3)).toFixed(digits);
-        requestAnimationFrame(tick);
-      }
-      tick(start);
-    }
-    function replay(chart) {
-      if (chart.getAnimations({subtree:true}).length) return;
-      chart.querySelectorAll('i,b').forEach((mark, i) => {
-        const bar = mark.tagName === 'B';
-        animate(mark, [{opacity:.15, transform:bar?'scaleX(0)':'translateY(7px)'}, {opacity:1, transform:'none'}],
-          {duration:bar?620:290, delay:i*(bar?180:42), fill:'backwards', easing:'cubic-bezier(.22,1,.36,1)'});
-      });
-    }
-    const observer = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        if (!reduce.matches) target.matches('.metric') ? countUp(target) : replay(target);
-      }
-    }, {threshold:.35});
-    document.querySelectorAll('.proof-card .metric,.viz').forEach(el => {
-      observer.observe(el);
-      if (!el.matches('.viz')) return;
-      const card = el.closest('.project-card');
-      card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') replay(el); });
-      card.addEventListener('focusin', e => { if (!card.contains(e.relatedTarget)) replay(el); });
-    });
-  })();
-</script>
-<script src="assets/texture.js?v=1"></script>
+<section class="ch close" id="contact" data-scene="close" data-ground="telang" data-name="Contact" aria-labelledby="h-close">
+  <div class="stage">
+    <div class="copy">
+      <h2 id="h-close">Hire me from March 2027.</h2>
+      <p class="lead">I’m looking for a graduate AI Engineer role in Kuala Lumpur.</p>
+      <p class="go"><a class="btn" href="mailto:luqmansyahrulnizam@gmail.com">Email me</a><a class="lnk" href="portfolio.html">All 34 projects</a></p>
+      <p class="address"><a href="mailto:luqmansyahrulnizam@gmail.com">luqmansyahrulnizam@gmail.com</a></p>
+    </div>
+    <figure class="plot" aria-labelledby="k-close">
+      <figcaption class="key" id="k-close"><span class="k"><i style="--c:var(--santan)"></i>12,802 dots = 1 applicant</span></figcaption>
+    </figure>
+    <footer class="foot">
+      <p>© 2026 Muhammad Luqman Hakim bin Syahrulnizam</p>
+      <p><a href="https://github.com/Downey112">GitHub</a><a href="https://linkedin.com/in/luqmansyahrulnizam">LinkedIn</a><a href="https://www.credly.com/users/luqmansyahrulnizam/badges/credly">Credly</a><a href="about/">About</a></p>
+    </footer>
+  </div>
+</section>
+</main>
+<nav class="dock" aria-label="Sections" hidden></nav>
 </body>
 </html>
