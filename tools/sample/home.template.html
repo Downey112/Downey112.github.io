@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luqman Hakim, AI engineer grounded in statistics</title>
-<meta name="description" content="Muhammad Luqman Hakim bin Syahrulnizam is an AI engineer grounded in statistics, open to graduate roles in Kuala Lumpur from March 2027. 34 projects, drawn from their own data.">
+<meta name="description" content="Muhammad Luqman Hakim bin Syahrulnizam is an AI engineer grounded in statistics, open to graduate roles in Kuala Lumpur from March 2027. {{n}} projects, drawn from their own data.">
 <meta name="theme-color" content="#2a2dd4">
 <link rel="canonical" href="https://downey112.github.io/">
 <meta property="og:type" content="website">
@@ -74,8 +74,8 @@
   <div class="stage">
     <div class="copy">
       <h2 id="h-lit">Literature Review RAG</h2>
-      <p class="lead">It reads research papers into a review table, and every statement has to show its quote.</p>
-      <p>Given a paper about ChatGPT inventing citations, it returned ten statements. Code matched each one to a word-for-word quote and a page number. A statement with no match is deleted.</p>
+      <p class="lead">It reads research papers into a review table and backs every statement with a quote.</p>
+      <p>Given a paper about ChatGPT inventing citations, it returned ten statements. Code matched each one to a word-for-word quote and a page number. The app deletes any statement it can’t match.</p>
       <p class="go"><a class="btn" href="https://luqman-literature-review-rag.streamlit.app/" target="_blank" rel="noopener">Open the app</a><a class="lnk" href="https://github.com/Downey112/literature-review-rag" target="_blank" rel="noopener">Read the code</a></p>
     </div>
     <figure class="plot" aria-labelledby="k-lit">
@@ -102,7 +102,7 @@
         <p class="a">This December</p>
         <p class="src">Budget 2027 speech, page 57. The right page came back first.</p>
       </div>
-      <p class="score">33 of 34 test questions put the right page in the top five. Vector search alone managed 27.</p>
+      <p class="score">For 33 of 34 test questions the right page came back in the top five. Vector search alone managed 27. The questions partly reuse the documents’ wording, which helps.</p>
       <p class="go"><a class="btn" href="https://belanjawan-bot-ut48esxousutb5xbp8ehqz.streamlit.app/" target="_blank" rel="noopener">Open the app</a><a class="lnk" href="https://github.com/Downey112/belanjawan-bot" target="_blank" rel="noopener">Read the code</a></p>
     </div>
     <figure class="plot" aria-labelledby="k-budget">
@@ -117,9 +117,11 @@
     <div class="copy">
       <h2 id="h-bursa">Bursa Filing Agent</h2>
       <p class="lead">It reads quarterly reports and only trusts a balance sheet that balances.</p>
-      <p>Assets must equal liabilities plus equity. Of 11 real filings, 8 came through with the right totals, 2 went to a person and 1 was flagged as an unreadable scan. No wrong number was reported as right.</p>
+      <div class="swap">
+        <p>Assets must equal liabilities plus equity. Of 11 real filings, 8 came through with the right totals, 2 went to a person and 1 was flagged as an unreadable scan. No wrong number was reported as right.</p>
+        <p class="verdict" aria-live="polite" hidden></p>
+      </div>
       <p class="go"><button class="btn" type="button" data-tamper hidden>Misread one digit</button><a class="lnk" href="https://github.com/Downey112/bursa-filing-agent" target="_blank" rel="noopener">Read the code</a></p>
-      <p class="verdict" aria-live="polite" hidden></p>
     </div>
     <figure class="plot" aria-labelledby="k-bursa">
       <div class="marks" aria-hidden="true"></div>
@@ -135,7 +137,7 @@
   <div class="stage">
     <div class="copy">
       <h2 id="h-pay">Graduate Salary Model</h2>
-      <p class="lead">Half of 2024’s degree graduates earned RM2,500 a month or less.</p>
+      <p class="lead">About half of 2024’s degree graduates earned RM2,500 a month or less.</p>
       <p>Budget 2027 announced a RM2,500 floor for graduates, with no start date yet. My model puts the cost at 13.5% more on the graduate wage bill, if every employer complies and nobody is let go.</p>
       <p class="go"><a class="lnk" href="https://github.com/Downey112/fresh-grad-salary-model" target="_blank" rel="noopener">Read the code</a></p>
     </div>
@@ -155,7 +157,7 @@
     <div class="copy">
       <div>
         <h2 id="h-rail">LRT Ridership Events</h2>
-        <p class="lead">Six Klang Valley lines, every day from January 2019 to August 2026.</p>
+        <p class="lead">Daily riders on six Klang Valley lines, January 2019 to August 2026.</p>
       </div>
       <div>
         <p>A free month in 2022 added 19% to 34% more riders on three lines. When Kelana Jaya shut that November it lost 81%, and the Monorail gained 16%. I could not measure what the My50 pass did, and the report says so.</p>
@@ -169,13 +171,13 @@
   </div>
 </section>
 
-<section class="ch index" id="projects" data-scene="index" data-ground="santan" data-name="All 34 projects" aria-labelledby="h-index">
+<section class="ch index" id="projects" data-scene="index" data-ground="santan" data-name="All {{n}} projects" aria-labelledby="h-index">
   <div class="stage"><figure class="plot" aria-hidden="true"></figure></div>
   <div class="list">
-    <h2 id="h-index">34 projects</h2>
+    <h2 id="h-index">{{n}} projects</h2>
     <p class="lead">LLM agents, RAG systems, econometric models, OpenDOSM pipelines and live Python apps.</p>
     <div class="filters" role="group" aria-label="Filter projects" hidden>
-      <button type="button" data-filter="all" aria-pressed="true">All 34</button>
+      <button type="button" data-filter="all" aria-pressed="true">All {{n}}</button>
       <button type="button" data-filter="ai" aria-pressed="false">AI and agents</button>
       <button type="button" data-filter="econometrics" aria-pressed="false">Analytics</button>
       <button type="button" data-filter="pipelines" aria-pressed="false">Data systems</button>
@@ -184,7 +186,7 @@
     <ul class="rows">
 <!--PROJECTS-->
     </ul>
-    <p class="go"><a class="btn" href="portfolio.html">Read about all 34</a></p>
+    <p class="go"><a class="btn" href="portfolio.html">Read about all {{n}}</a></p>
   </div>
 </section>
 
@@ -248,7 +250,7 @@
     <div class="copy">
       <h2 id="h-close">Hire me from March 2027.</h2>
       <p class="lead">I’m looking for a graduate AI Engineer role in Kuala Lumpur.</p>
-      <p class="go"><a class="btn" href="mailto:luqmansyahrulnizam@gmail.com">Email me</a><a class="lnk" href="portfolio.html">All 34 projects</a></p>
+      <p class="go"><a class="btn" href="mailto:luqmansyahrulnizam@gmail.com">Email me</a><a class="lnk" href="portfolio.html">All {{n}} projects</a></p>
       <p class="address"><a href="mailto:luqmansyahrulnizam@gmail.com">luqmansyahrulnizam@gmail.com</a></p>
     </div>
     <figure class="plot" aria-labelledby="k-close">

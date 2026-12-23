@@ -15,7 +15,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 data = json.loads((REPO / "assets/sample/data.json").read_text(encoding="utf-8"))
 projects = json.loads((HERE / "projects.json").read_text(encoding="utf-8"))
-assert [p["n"] for p in projects] == list(range(1, 35))
+assert [p["n"] for p in projects] == list(range(1, len(projects) + 1)), "number the projects 1, 2, 3 ... in page order"
+COUNTS = {"n": len(projects), "live": sum(1 for p in projects if p["live"]), "code": sum(1 for p in projects if p["code"])}
 
 
 def esc(text):
@@ -110,7 +111,9 @@ def build(template, target, parts):
         if mark in parts:
             assert page.count(f"<!--{mark}-->") == 1, (template, mark)
         page = page.replace(f"<!--{mark}-->", text)
-    assert "<!--" not in page, template
+    for key, value in COUNTS.items():
+        page = page.replace("{{" + key + "}}", str(value))
+    assert "<!--" not in page and "{{" not in page, template
     (REPO / target).write_text(page, encoding="utf-8", newline="\n")
     print(target, len(page.encode()), "bytes")
 
@@ -119,4 +122,4 @@ build("home.template.html", "index.html", {"WORDMARK": still_wordmark(), "BURSA"
 build("work.template.html", "portfolio.html", {"PROJECTS": full_list(), "FOOT": FOOT % '<a href="about/">About</a>'})
 build("about.template.html", "about/index.html", {"CAFES": tiles(), "FOOT": FOOT % '<a href="../">Home</a>'})
 (REPO / "assets/sample/face.json").write_text(json.dumps(data["face"], separators=(",", ":")), encoding="utf-8")
-print(dict(Counter(p["cat"] for p in projects)), sum(1 for p in projects if p["live"]), "live,", sum(1 for p in projects if p["code"]), "with code")
+print(COUNTS, dict(Counter(p["cat"] for p in projects)))

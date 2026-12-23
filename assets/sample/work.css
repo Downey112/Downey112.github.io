@@ -50,7 +50,7 @@
 .none { padding: 60px 0; font-size: 1.125rem; font-weight: 500; }
 .none button { font-weight: 600; text-decoration: underline; }
 
-@media (max-width: 1000px), (max-height: 560px) {
+@media (max-width: 1000px), (max-height: 599px) {
   .tools { flex-wrap: wrap; position: static; padding: 14px 0 16px; }
   .find { margin-left: 0; }
   .row { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); row-gap: 16px; scroll-margin-top: var(--bar); }

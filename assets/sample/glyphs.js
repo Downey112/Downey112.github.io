@@ -93,6 +93,12 @@ Object.assign(GLYPHS, {
     rect(o, w - s, 0, w, h); const d = w - s, k = Math.min(d * .95, h * .3);
     quad(o, 0, h - k, 0, h - k - b * 1.15, d + 1, h - b * 1.05, d + 1, h);
   } },
+  2: { w: 1, draw(o, w, h, s, b) {
+    const r = w * .5, ry = Math.min(r, h * .27), iy = Math.max(ry - b, 0), m = h * .52, leg = Math.min(h * .07, b);
+    for (let q = 0; q < 2; q++) ring(o, r, h - ry, r, ry, r - s, iy, q * HALF, (q + 1) * HALF);
+    rect(o, 0, h - ry - leg, s, h - ry); rect(o, w - s, m, w, h - ry);
+    quad(o, 0, b, s * 1.12, b, w, m, w - s, m); rect(o, 0, 0, w, b);
+  } },
   3: { w: 1, draw(o, w, h, s, b) {
     // two round bowls that share the middle bar, open on the left
     const top = (h + b) * .5, low = h - top, r = w * .5, ry = Math.min(r, top * .5), iy = Math.max(ry - b, 0), leg = Math.min(h * .07, b);
@@ -106,6 +112,12 @@ Object.assign(GLYPHS, {
     const m = h * .32, x = w - s * 1.3; rect(o, x, 0, x + s, h);
     rect(o, 0, m - b * .5, w, m + b * .5); rect(o, 0, m + b * .5, s, h);
   } },
+  5: { w: 1, draw(o, w, h, s, b) {
+    const t = h * .62, r = w * .5, ry = Math.min(r, t * .5), iy = Math.max(ry - b, 0), leg = Math.min(h * .07, b);
+    const arc = (cy, q) => ring(o, r, cy, r, ry, r - s, iy, q * HALF, (q + 1) * HALF);
+    rect(o, 0, h - b, w * .95, h); rect(o, 0, t - b, s, h - b + 1); rect(o, 0, t - b, r + 1, t);
+    arc(t - ry, 0); arc(ry, 2); arc(ry, 3); rect(o, w - s, ry, w, t - ry); rect(o, 0, ry, s, ry + leg);
+  } },
   6: { w: 1, draw(o, w, h, s, b) {
     const m = h * .54, r = w * .5, ry = Math.min(r, m * .5), iy = Math.max(ry - b, 0);
     bowl(o, w, 0, m, s, b, true); rect(o, 0, ry, s, h - ry);
@@ -115,6 +127,11 @@ Object.assign(GLYPHS, {
   7: { w: 1, draw(o, w, h, s, b) {
     rect(o, 0, h - b, w, h); const d = s * 1.12, x = w * .22;
     quad(o, w - d, h - b, w, h - b, x + d, 0, x, 0);
+  } },
+  8: { w: 1, draw(o, w, h, s, b) { const top = (h + b) * .5; bowl(o, w, h - top, h, s, b); bowl(o, w, 0, top, s, b); } },
+  9: { w: 1, draw(o, w, h, s, b) {                                // a 6 turned upside down
+    const n = o.length; GLYPHS[6].draw(o, w, h, s, b);
+    for (let i = n; i < o.length; i += 2) { o[i] = w - o[i]; o[i + 1] = h - o[i + 1]; }
   } },
 });
 

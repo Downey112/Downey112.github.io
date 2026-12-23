@@ -199,7 +199,7 @@ export function scenes(app) {
       const btn = $('[data-tamper]', sec), out = $('.verdict', sec), me = this;
       out.textContent = 'Try it: change one digit and see what the check does.';
       btn.addEventListener('click', () => {
-        me.wrong = !me.wrong;
+        me.wrong = !me.wrong; sec.classList.toggle('tampered', me.wrong);
         btn.textContent = me.wrong ? 'Put it back' : 'Misread one digit';
         out.textContent = me.wrong
           ? 'Sime Darby\u2019s liabilities now read RM32.3 bn instead of RM22.3 bn. The two sides are RM10.0 bn apart, so the agent sends the filing to a person.'
@@ -333,12 +333,12 @@ export function scenes(app) {
     }, reach: 14,
   };
 
-  // ---- All 34 projects: the whole sample becomes the count, and re-forms when a filter changes it ----------
+  // ---- All projects: the whole sample becomes the count, and re-forms when a filter changes it ----------
   S.index = {
-    inks: inkSet([ink(C.telang)]), count: 34,
+    inks: inkSet([ink(C.telang)]), count: 0,
     beats: [host => {
       const me = S.index, box = area(host), text = String(me.count), gap = .09, tris = [];
-      const u = box.w / (GLYPHS[3].w + GLYPHS[4].w + gap), stem = u * .33, bar = Math.min(u * .29, box.h * .16), base = box.y + box.h, o = [];
+      const u = box.w / (2.06 + gap), stem = u * .33, bar = Math.min(u * .29, box.h * .16), base = box.y + box.h, o = [];
       let x = box.x;
       for (const c of text) {
         const g = GLYPHS[c]; o.length = 0; g.draw(o, g.w * u, box.h, stem, bar);
@@ -350,7 +350,7 @@ export function scenes(app) {
       return sh.finish((x1, y1, r) => (1 - y1) * .5 + r * .5);
     }],
     ready(sec) {
-      const me = this, rows = [...sec.querySelectorAll('.rows li')], box = $('.filters', sec);
+      const me = this, rows = [...sec.querySelectorAll('.rows li')], box = $('.filters', sec); me.count = rows.length;
       box.addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
         const cat = b.dataset.filter, keep = r => cat === 'all' || r.dataset.cat === cat;

@@ -24,8 +24,14 @@
 [data-ground=ink] { --bg: var(--ink); --fg: var(--santan); --btn: var(--kunyit); --btn-fg: var(--ink); --btn-up: var(--santan); }
 [data-ground=bandung] { --bg: var(--bandung); --fg: var(--ink); --btn: var(--telang); --btn-fg: var(--santan); --btn-up: var(--ink); }
 
+/* On a laptop or larger, type follows the window: 16px at 1280 by 700, 15px at 1280 by 640, 19px at 1920 by 1080. */
+@media (min-width: 1001px) and (min-height: 600px) {
+  html { font-size: clamp(90%, min(60% + .5vw, 30% + 1.6vh), 125%); }
+  :root { --bar: clamp(54px, 8.6vh, 64px); }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--telang); font-size: clamp(100%, calc(60% + .5vw), 125%); }   /* 16px up to a 1280px window, 19px at 1920px */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--telang); }
 body { margin: 0; font: 400 1rem/1.5 var(--text); color: var(--ink); -webkit-font-smoothing: antialiased; }
 img, svg { display: block; max-width: 100%; }
 h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; padding: 0; }
@@ -42,9 +48,9 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: l
 .skip:focus { transform: none; }
 
 h2, .claim, .page-title { font-family: var(--wide); font-weight: 400; line-height: 1; letter-spacing: -.012em; text-wrap: balance; }
-h2 { font-size: clamp(1.875rem, 3.5vw, 3.75rem); }
+h2 { font-size: clamp(1.875rem, min(3.5vw, 6.6vh), 3.75rem); }
 h3 { font: 700 1.125rem/1.25 var(--text); }
-.lead { font-size: clamp(1.125rem, 1.56vw, 1.5rem); line-height: 1.3; font-weight: 500; text-wrap: pretty; max-width: 36ch; }
+.lead { font-size: clamp(1.125rem, min(1.56vw, 2.9vh), 1.5rem); line-height: 1.3; font-weight: 500; text-wrap: pretty; max-width: 36ch; }
 p { max-width: 62ch; text-wrap: pretty; }
 
 /* Buttons stand on a baseline and grow upwards, like the letters of the wordmark. */
@@ -106,7 +112,7 @@ html[data-motion=off] .motion .i-play { display: block; }
 .job dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(24px, 3vw, 56px); }
 .job dt { font-weight: 700; }
 .job dd { max-width: 52ch; }
-@media (max-width: 1000px), (max-height: 560px) { .job { grid-template-columns: minmax(0, 1fr); row-gap: 16px; } }
+@media (max-width: 1000px), (max-height: 599px) { .job { grid-template-columns: minmax(0, 1fr); row-gap: 16px; } }
 @media (max-width: 620px) { .job dl { grid-template-columns: minmax(0, 1fr); } }
 
 /* The last section of the project list and the About page */

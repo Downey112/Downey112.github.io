@@ -7,12 +7,14 @@ html:is([data-field=none], [data-field=flat]) #field, html:not(.js) #field { dis
 
 .ch { --pin: 60svh; position: relative; background: none; height: calc(100svh + var(--pin)); }
 .ch::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg); }
-.stage { position: sticky; top: 0; height: 100svh; padding: calc(var(--bar) + 20px) var(--pad) 26px; display: grid; }
-.copy { position: relative; z-index: 1; display: grid; align-content: center; gap: 16px; }
+.stage { position: sticky; top: 0; height: 100svh; padding: calc(var(--bar) + clamp(10px, 2.6vh, 20px)) var(--pad) clamp(16px, 3vh, 26px); display: grid; }
+.copy { position: relative; z-index: 1; display: grid; align-content: center; gap: clamp(11px, 2.2vh, 16px); }
 .copy h2 { margin-bottom: 2px; }
 .plot { --top: 0px; position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .plot .key { position: relative; z-index: 1; }
 .marks, .pages { position: absolute; inset: 0; pointer-events: none; }
+.js[data-motion=on][data-field=on] .ch:not(.near) :is(.marks, .pages) { opacity: 0; }
+.js[data-motion=on] :is(.marks, .pages) { transition: opacity 300ms linear; }
 .tag { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: .875rem; line-height: 1.25; font-weight: 500; }
 .tag b { display: block; font-weight: 700; }
 .tag.line { white-space: pre; font-weight: 700; }
@@ -56,16 +58,17 @@ html:is([data-field=none], [data-field=flat]) #field, html:not(.js) #field { dis
 /* Belanjawan Bot */
 .budget { --pin: 70svh; }
 .budget .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem); column-gap: clamp(28px, 3.4vw, 72px); }
-.budget h2 { font-size: clamp(1.875rem, 3.1vw, 3.5rem); }
-.budget .copy { order: 2; gap: 12px; }
+.budget h2 { font-size: clamp(1.875rem, min(3.1vw, 5.6vh), 3.5rem); }
+.budget .copy { order: 2; gap: clamp(8px, 1.6vh, 12px); }
 .budget .plot { order: 1; }
 .ask { display: grid; border-top: 1px solid rgb(243 245 240 / .35); }
-.ask button { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: center; min-height: 44px; padding: 6px 0; border-bottom: 1px solid rgb(243 245 240 / .35); font-weight: 500; line-height: 1.25; }
+.ask button { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: center; min-height: clamp(38px, 6.2vh, 44px); padding: 4px 0; border-bottom: 1px solid rgb(243 245 240 / .35); font-weight: 500; line-height: 1.25; }
 .ask button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; transition: transform 220ms var(--ease-ui), background-color 120ms linear; }
 .ask button[aria-pressed=true] { color: var(--kunyit); }
 .ask button[aria-pressed=true]::before { transform: scale(1.6); }
+@media (pointer: coarse) { .ask button { min-height: 44px; } }
 @media (hover: hover) { .ask button:hover::before { transform: scale(1.6); } }
-.answer { min-height: 7.9rem; display: grid; align-content: start; gap: 4px; }
+.answer { min-height: 7.6rem; display: grid; align-content: start; gap: 4px; }
 .answer .q { font-size: .9375rem; line-height: 1.4; }
 .answer .a { font: 400 1.375rem/1.15 var(--wide); color: var(--kunyit); }
 .answer .src, .score { font-size: .9375rem; line-height: 1.42; }
@@ -77,7 +80,13 @@ html:is([data-field=none], [data-field=flat]) #field, html:not(.js) #field { dis
 .bursa .copy h2 { white-space: nowrap; }
 .bursa .copy .lead { max-width: 30ch; }
 .bursa .copy p { max-width: 58ch; }
-.verdict { min-height: 4.4em; font-weight: 600; }
+/* On a wide screen the verdict takes the place of the explanation, so neither ever reaches the bars. */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; transition: opacity 180ms linear, visibility 0s linear 180ms; }
+.swap > .verdict { visibility: hidden; opacity: 0; font-weight: 600; }
+.tampered .swap > .verdict { visibility: visible; opacity: 1; transition: opacity 180ms linear; }
+.tampered .swap > p:has(~ .verdict) { visibility: hidden; opacity: 0; }
+.verdict { font-weight: 600; }
 
 /* Graduate Salary Model: so do the few high earners */
 .pay .copy { align-self: start; justify-self: end; align-content: start; width: min(29.8%, 27rem); }
@@ -147,7 +156,7 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 34px; border: 0; bord
 
 
 /* Phones, tablets held upright and very short windows: the text scrolls by, then its chart gets the whole screen. */
-@media (max-width: 1000px), (max-height: 560px) {
+@media (max-width: 1000px), (max-height: 599px) {
   .ch { height: auto; }
   .stage { position: static; display: block; height: auto; padding: calc(var(--bar) + 26px) var(--pad) 0; }
   .stage::after { content: ""; display: block; height: var(--pin); }
@@ -192,7 +201,7 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 34px; border: 0; bord
   .foot { padding-top: 6px; }
 }
 /* Upright: the claim, then the name, then the hint. (Same condition as `stacked` in home.js.) */
-@media (max-width: 1000px) and (min-height: 561px), (max-width: 620px) {
+@media (max-width: 1000px) and (min-height: 600px), (max-width: 620px) {
   .hero .stage { display: flex; flex-direction: column; gap: 20px; }
   .hero .copy { margin: 0; align-self: stretch; max-width: none; }
   .claim { font-size: clamp(1.875rem, 8.4vw, 4rem); }
@@ -200,7 +209,7 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 34px; border: 0; bord
   .hint { position: static; order: 3; width: auto; max-width: none; font-size: .9375rem; line-height: 1.35; }
 }
 /* A phone on its side: little height, so controls go beside the charts. */
-@media (max-height: 560px) and (min-width: 621px) {
+@media (max-height: 599px) and (min-width: 621px) {
   :root { --bar: 48px; }
   h2, .budget h2 { font-size: 2.25rem; }
   .close h2 { font-size: 3.25rem; }
@@ -256,7 +265,7 @@ html:not(.js) .plot, html[data-motion=off] .plot { position: relative; }
 /* Without JavaScript the drawings cannot be made: show the words and the tables behind them. */
 html:not(.js) .bar { position: absolute; }
 html:not(.js) .budget .stage { grid-template-columns: minmax(0, 44rem); }
-@media (max-width: 1000px), (max-height: 560px) { html:is(:not(.js), [data-field=none]) .hero, html:is(:not(.js), [data-field=none]) .hero .stage { min-height: 0; } }
+@media (max-width: 1000px), (max-height: 599px) { html:is(:not(.js), [data-field=none]) .hero, html:is(:not(.js), [data-field=none]) .hero .stage { min-height: 0; } }
 html:not(.js) .ch:not(.hero, .close) { min-height: 0; }
 html:not(.js) .ch:not(.hero, .close) .stage { min-height: 0; padding-bottom: 48px; }
 html:not(.js) .index { display: block; }

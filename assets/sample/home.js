@@ -7,8 +7,8 @@ import { root, $, $$, clamp, smooth, still, headings, motionSwitch, header } fro
 
 const sections = $$('.ch').map((el, i) => ({ el, i, key: el.dataset.scene, ground: el.dataset.ground, stage: $('.stage', el), name: el.dataset.name }));
 const byKey = Object.fromEntries(sections.map(s => [s.key, s]));
-const small = matchMedia('(max-width: 1000px), (max-height: 560px)');      // same condition as the layout in home.css
-const stacked = matchMedia('(max-width: 1000px) and (min-height: 561px), (max-width: 620px)');  // the hero's text stands above the name
+const small = matchMedia('(max-width: 1000px), (max-height: 599px)');      // same condition as the layout in home.css
+const stacked = matchMedia('(max-width: 1000px) and (min-height: 600px), (max-width: 620px)');  // the hero's text stands above the name
 let W = 0, VH = 0, view = 0;
 
 // ---------------------------------------------------------------------------------- page furniture, no WebGL
@@ -86,6 +86,7 @@ function measure() {
     else if (s.key === 'index') add(s, 0, a, Math.max(s.pin1, next.top - VH));
     else add(s, 0, a, s.pin1);
   });
+  keys.forEach((k, i) => { k.s.last = i; }); keys.forEach((k, i) => { if (!i || keys[i - 1].s !== k.s) k.s.first = i; });
 }
 
 function position(y) {
@@ -239,6 +240,9 @@ function frame(now) {
       field.drawDots({ ...base, ...flight(A.s, B.s), a: shapeOf(A).buf, b: shapeOf(B).buf, t, offA: offset(A.s, y), offB: offset(B.s, y), same: A.s === B.s, ptr: ptr && ptr.v });
     }
   }
+  sections.forEach(s => {                                        // labels wait until their dots are nearly in place
+    const near = !leap && !intro && cur > s.first - .3 && cur < s.last + .45; if (s.near !== near) s.el.classList.toggle('near', s.near = near);
+  });
   const beat = String(leap ? keys[leap.to].s === byKey.lit ? keys[leap.to].beat : 2 : clamp(Math.round(cur + .18) - 1, 0, 2)), lit = byKey.lit.el;
   if (lit.dataset.beat !== beat) lit.dataset.beat = beat;
   if (busy) wake();
