@@ -71,7 +71,7 @@ def short_list():
     for p in projects:
         main = p["code"] or p["live"] or f'portfolio.html#p{p["n"]}'
         away = ' target="_blank" rel="noopener"' if main.startswith("http") else ""
-        live = f'<a class="live" href="{p["live"]}" target="_blank" rel="noopener" aria-label="Open {esc(p["name"])}">Open it</a>' if p["live"] else ""
+        live = f'<a class="live" href="{p["live"]}" target="_blank" rel="noopener">Open it<span class="sr">: {esc(p["name"])}</span></a>' if p["live"] else ""
         out.append(f'      <li data-cat="{p["cat"]}"><a class="name" href="{main}"{away}>{esc(p["name"])}</a><span class="fact">{esc(p["fact"])}</span>{live}</li>')
     return "\n".join(out)
 
@@ -84,9 +84,9 @@ def full_list():
         when = p["when"] + (f', {p["field"][0].lower() + p["field"][1:]}' if p["field"] else "")
         links = ""
         if p["live"]:
-            links += f'<a class="btn" href="{p["live"]}" target="_blank" rel="noopener" aria-label="{p["open"]}: {esc(p["name"])}">{p["open"]}</a>'
+            links += f'<a class="btn" href="{p["live"]}" target="_blank" rel="noopener">{p["open"]}<span class="sr">: {esc(p["name"])}</span></a>'
         if p["code"]:
-            links += f'<a class="lnk" href="{p["code"]}" target="_blank" rel="noopener" aria-label="Read the code: {esc(p["name"])}">Read the code</a>'
+            links += f'<a class="lnk" href="{p["code"]}" target="_blank" rel="noopener">Read the code<span class="sr">: {esc(p["name"])}</span></a>'
         found = f'<p>{esc(p["found"])}</p>' if p["found"] else ""
         out.append(f'''    <li class="row" id="p{p["n"]}" data-cat="{p["cat"]}"{flags}>
       <div class="who"><h2 class="grow-line">{esc(p["name"])}</h2><p>{esc(when)}</p></div>

@@ -13,7 +13,8 @@
 .hero .lead { max-width: 34ch; }
 .tally { display: grid; margin: 2px 0 4px; }
 .tally a { display: grid; grid-template-columns: 11.4rem minmax(0, 1fr); align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
-.tally i { --p: clamp(9px, .92vw, 17px); width: calc(var(--n) * var(--p)); height: var(--p); background: radial-gradient(circle closest-side, var(--telang) 72%, transparent 84%) 0 0 / var(--p) var(--p); }
+/* Whole pixels only: Safari rounds the size of a repeated background, which would lose the last dot. */
+.tally i { --p: 12px; width: calc(var(--n) * var(--p)); height: var(--p); background: radial-gradient(circle closest-side, var(--telang) 72%, transparent 84%) 0 0 / var(--p) var(--p); }
 .js[data-motion=on] .tally i { animation: tally 700ms 300ms both; }
 @keyframes tally { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @media (hover: hover) { .tally a:hover { color: var(--telang); } }
@@ -30,11 +31,11 @@
 .back { padding: 92px var(--pad) 110px; }
 .back > h2 { margin-bottom: 44px; }
 .job header h3 { max-width: 12em; }
-.job .plain { max-width: 58ch; }
+.job .plain + dl { margin-top: 18px; }
 
 /* The four sites are posters: each one is pasted over the last. */
 .wall { padding: 76px var(--pad) 40px; display: grid; gap: 14px; }
-.wall .lead { max-width: 46ch; }
+.wall .lead { max-width: 44ch; }
 .site { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: clip; padding: calc(var(--bar) + 6px) var(--pad) 0; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); column-gap: clamp(28px, 4vw, 80px); }
 .words { align-self: center; display: grid; gap: 16px; padding-bottom: 44px; }
 .words h3 { font: 400 clamp(2.25rem, 4.7vw, 5.5rem)/.96 var(--wide); letter-spacing: -.012em; text-wrap: balance; }
@@ -59,21 +60,29 @@
 .idea { display: block; font-size: .9375rem; line-height: 1.4; }
 @media (hover: hover) { .tile a:hover img { transform: scale(1.035); } .tile a:hover b { text-decoration: underline; text-underline-offset: 4px; } }
 
-@media (max-width: 1000px) { .cafes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 760px) {
-  .hero { height: auto; min-height: 0; max-height: none; grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--bar) + 20px); row-gap: 14px; }
-  .hero .page-title { font-size: clamp(2.125rem, 9.6vw, 4rem); }
+@media (min-width: 1600px) { .tally i { --p: 16px; } }
+@media (max-width: 1240px) { .tally i { --p: 9px; } }
+@media (max-width: 1000px) {
+  .cafes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tally a { grid-template-columns: minmax(0, 1fr); gap: 7px; align-content: center; min-height: 58px; }
-  .tally i { --p: min(2.62vw, 14px); }
+  .tally i { --p: 10px; }
+}
+@media (max-width: 380px) { .tally i { --p: 9px; } }
+@media (max-width: 345px) { .tally i { --p: 8px; } }
+@media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
+  .hero { height: auto; min-height: 0; max-height: none; grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--bar) + 20px); row-gap: 14px; }
+  .hero .page-title { font-size: clamp(2.125rem, 9.6vw, 5rem); }
   .figure { justify-self: center; }
-  .photo { height: auto; width: min(82vw, 26rem); }
+  .photo { height: auto; width: min(82vw, 27rem); }
   .under { right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; }
   .back { padding: 64px var(--pad) 72px; }
   .site { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); row-gap: 26px; min-height: 660px; padding-top: calc(var(--bar) + 18px); }
   .words { gap: 12px; padding-bottom: 0; }
-  .words h3 { font-size: clamp(2.25rem, 11vw, 4rem); }
+  .words h3 { font-size: clamp(2.25rem, 11vw, 5rem); }
   .desk { width: 100%; }
-  .phone { width: 46%; }
+  .phone { width: min(46%, 17.5rem); }
+}
+@media (max-width: 760px) {
   .cafes { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 76px var(--pad) 84px; gap: 28px 16px; }
   .idea { font-size: .875rem; }
 }

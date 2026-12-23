@@ -56,11 +56,13 @@
   .row { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); row-gap: 16px; scroll-margin-top: var(--bar); }
   .out { grid-column: 2; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
   .top { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); row-gap: 30px; min-height: 0; padding-top: calc(var(--bar) + 22px); }
-  .top .page-title { font-size: clamp(3rem, 16.5vw, 6rem); }
+  .top .page-title { font-size: clamp(3rem, 16.5vw, 8.5rem); }
   .intro { gap: 16px; }
-  .pile { height: min(76vw, 420px); flex: none; }
+  .pile { height: min(76vw, 60svh); flex: none; }
+}
+@media (max-width: 760px) {
   .bin { font-size: .8125rem; }
   .find { width: 100%; }
   .find input { flex: 1; width: auto; min-width: 0; font-size: 1rem; }

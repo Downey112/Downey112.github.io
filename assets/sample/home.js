@@ -16,7 +16,7 @@ const head = header(sections), { bar, under, light } = head, dock = $('.dock'), 
 headings();
 
 const links = sections.map(s => {
-  const a = Object.assign(document.createElement('a'), { href: s.i ? '#' + s.el.id : '#top' });
+  const a = Object.assign(document.createElement('a'), { href: s.i ? '#' + s.el.id : '#top', ariaLabel: s.name });
   a.append(document.createElement('i'), Object.assign(document.createElement('span'), { textContent: s.name }));
   dock.append(a); return a;
 });
@@ -42,7 +42,7 @@ function furniture(y) {
   if (Math.abs(pos - furniture.pos) < .03) return;               // a bar changes by less than a pixel in between
   furniture.pos = pos;
   links.forEach((a, i) => {
-    const w = Math.round((.2 + .8 * Math.exp(-.5 * ((i - pos) / 1.15) ** 2)) * 26) / 26;          // whole pixels of its 26px if (a.w !== w) { a.w = w; a.firstChild.style.transform = `scaleX(${w})`; }
+    const w = Math.round((.2 + .8 * Math.exp(-.5 * ((i - pos) / 1.15) ** 2)) * 26) / 26; if (a.w !== w) { a.w = w; a.firstChild.style.transform = `scaleX(${w})`; }
     if ((i === mid.i) !== !!a.here) { a.here = i === mid.i; if (a.here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
   });
 }

@@ -70,87 +70,87 @@
     <li class="row" id="p1" data-cat="ai" data-code>
       <div class="who"><h2 class="grow-line">Bursa Filing Agent</h2><p>November 2026, agents and finance</p></div>
       <div class="what"><p class="why">Pulling company accounts out of long Bursa Malaysia reports is slow and easy to get wrong.</p><p>Of 11 real filings, 8 came through with the right totals, 2 went to a person and 1 was flagged as an unreadable scan. No wrong number was reported as right.</p><p class="tech">Python, LangGraph, Pydantic, MCP, GitHub Actions</p></div>
-      <div class="out"><p class="fact">8 of 11 filings right, 0 wrong passed</p><p class="go"><a class="lnk" href="https://github.com/Downey112/bursa-filing-agent" target="_blank" rel="noopener" aria-label="Read the code: Bursa Filing Agent">Read the code</a></p></div>
+      <div class="out"><p class="fact">8 of 11 filings right, 0 wrong passed</p><p class="go"><a class="lnk" href="https://github.com/Downey112/bursa-filing-agent" target="_blank" rel="noopener">Read the code<span class="sr">: Bursa Filing Agent</span></a></p></div>
     </li>
     <li class="row" id="p2" data-cat="ai" data-live data-code>
       <div class="who"><h2 class="grow-line">Belanjawan Bot</h2><p>November 2026, retrieval and guardrails</p></div>
       <div class="what"><p class="why">Answering questions about Malaysia’s national budget means digging through long official documents.</p><p>Searching by keyword and by meaning together put the right page in the top five for 33 of 34 test questions. Searching by meaning alone managed 27. The questions partly reuse the documents’ wording, which helps.</p><p class="tech">Python, FastAPI, Streamlit, BM25 + MiniLM (RRF), FlashRank rerank, Groq (GPT-OSS 120B)</p></div>
-      <div class="out"><p class="fact">33 of 34 test questions find the page</p><p class="go"><a class="btn" href="https://belanjawan-bot-ut48esxousutb5xbp8ehqz.streamlit.app/" target="_blank" rel="noopener" aria-label="Open the app: Belanjawan Bot">Open the app</a><a class="lnk" href="https://github.com/Downey112/belanjawan-bot" target="_blank" rel="noopener" aria-label="Read the code: Belanjawan Bot">Read the code</a></p></div>
+      <div class="out"><p class="fact">33 of 34 test questions find the page</p><p class="go"><a class="btn" href="https://belanjawan-bot-ut48esxousutb5xbp8ehqz.streamlit.app/" target="_blank" rel="noopener">Open the app<span class="sr">: Belanjawan Bot</span></a><a class="lnk" href="https://github.com/Downey112/belanjawan-bot" target="_blank" rel="noopener">Read the code<span class="sr">: Belanjawan Bot</span></a></p></div>
     </li>
     <li class="row" id="p3" data-cat="ai" data-live data-code>
       <div class="who"><h2 class="grow-line">Semiconductor Datasheet RAG</h2><p>November 2026, retrieval</p></div>
       <div class="what"><p class="why">Chip manuals hide key facts in dense tables. Does keeping tables whole help a search find the right answer?</p><p>Keeping tables whole put the right answer in the top five for 20 of 30 questions, up from 13. The API is free to try and takes about a minute to wake up.</p><p class="tech">Python, FastAPI, BM25 + bge-small-en-v1.5, Reciprocal Rank Fusion, Docker, GitHub Actions</p></div>
-      <div class="out"><p class="fact">Recall@5 of 0.667, up from 13 to 20 of 30</p><p class="go"><a class="btn" href="https://semicon-datasheet-rag.onrender.com/docs" target="_blank" rel="noopener" aria-label="Open the API: Semiconductor Datasheet RAG">Open the API</a><a class="lnk" href="https://github.com/Downey112/semicon-datasheet-rag" target="_blank" rel="noopener" aria-label="Read the code: Semiconductor Datasheet RAG">Read the code</a></p></div>
+      <div class="out"><p class="fact">Recall@5 of 0.667, up from 13 to 20 of 30</p><p class="go"><a class="btn" href="https://semicon-datasheet-rag.onrender.com/docs" target="_blank" rel="noopener">Open the API<span class="sr">: Semiconductor Datasheet RAG</span></a><a class="lnk" href="https://github.com/Downey112/semicon-datasheet-rag" target="_blank" rel="noopener">Read the code<span class="sr">: Semiconductor Datasheet RAG</span></a></p></div>
     </li>
     <li class="row" id="p4" data-cat="ai" data-live data-code>
       <div class="who"><h2 class="grow-line">Literature Review RAG</h2><p>December 2026, retrieval and research tools</p></div>
       <div class="what"><p class="why">Reading dozens of papers and keeping track of each one’s method, results and limits by hand is slow.</p><p>Upload up to 10 PDFs or import them from Mendeley. The app fills a table with eight fields per paper, including the research gap each one leaves open, and deletes any statement it can’t match to a word-for-word quote. In a 10-file test it filled every field and skipped a duplicate and a file that wasn’t a paper.</p><p class="tech">Python, Streamlit, LangChain, FAISS, sentence-transformers, ILMU GLM-5.3, Mendeley API, openpyxl</p></div>
-      <div class="out"><p class="fact">8 fields per paper, each with its quote</p><p class="go"><a class="btn" href="https://luqman-literature-review-rag.streamlit.app/" target="_blank" rel="noopener" aria-label="Open the app: Literature Review RAG">Open the app</a><a class="lnk" href="https://github.com/Downey112/literature-review-rag" target="_blank" rel="noopener" aria-label="Read the code: Literature Review RAG">Read the code</a></p></div>
+      <div class="out"><p class="fact">8 fields per paper, each with its quote</p><p class="go"><a class="btn" href="https://luqman-literature-review-rag.streamlit.app/" target="_blank" rel="noopener">Open the app<span class="sr">: Literature Review RAG</span></a><a class="lnk" href="https://github.com/Downey112/literature-review-rag" target="_blank" rel="noopener">Read the code<span class="sr">: Literature Review RAG</span></a></p></div>
     </li>
     <li class="row" id="p5" data-cat="pipelines" data-live data-code>
       <div class="who"><h2 class="grow-line">Retail Demand Forecasting</h2><p>October 2026, streaming and inventory</p></div>
       <div class="what"><p class="why">A retailer needs to know tomorrow’s demand for each product in each store to decide how much stock to keep.</p><p>In simulated stores, the stock rules met 99.1% of demand from the shelf. The results are in a Power BI report and a live web dashboard.</p><p class="tech">Kafka, Spark Structured Streaming, Hive, MLlib, Power BI</p></div>
-      <div class="out"><p class="fact">12,196 series, Kafka and Spark</p><p class="go"><a class="btn" href="https://downey112.github.io/retail-demand-rt/dashboard/" target="_blank" rel="noopener" aria-label="Open the dashboard: Retail Demand Forecasting">Open the dashboard</a><a class="lnk" href="https://github.com/Downey112/retail-demand-rt" target="_blank" rel="noopener" aria-label="Read the code: Retail Demand Forecasting">Read the code</a></p></div>
+      <div class="out"><p class="fact">12,196 series, Kafka and Spark</p><p class="go"><a class="btn" href="https://downey112.github.io/retail-demand-rt/dashboard/" target="_blank" rel="noopener">Open the dashboard<span class="sr">: Retail Demand Forecasting</span></a><a class="lnk" href="https://github.com/Downey112/retail-demand-rt" target="_blank" rel="noopener">Read the code<span class="sr">: Retail Demand Forecasting</span></a></p></div>
     </li>
     <li class="row" id="p6" data-cat="econometrics" data-code>
       <div class="who"><h2 class="grow-line">Graduate Salary Model</h2><p>October 2026, policy economics</p></div>
       <div class="what"><p class="why">Budget 2027 announced a RM2,500 wage floor for graduates. How many graduates earned that or less?</p><p>Half of 2024’s degree graduates did, 49.7% of them. Six simulated scenarios put the cost at 7.1% to 14.4% more on the total graduate wage bill.</p><p class="tech">Python, statsmodels (HC3 OLS), Excel (LINEST / MMULT), Policy Simulation</p></div>
-      <div class="out"><p class="fact">109,414 graduates</p><p class="go"><a class="lnk" href="https://github.com/Downey112/fresh-grad-salary-model" target="_blank" rel="noopener" aria-label="Read the code: Graduate Salary Model">Read the code</a></p></div>
+      <div class="out"><p class="fact">109,414 graduates</p><p class="go"><a class="lnk" href="https://github.com/Downey112/fresh-grad-salary-model" target="_blank" rel="noopener">Read the code<span class="sr">: Graduate Salary Model</span></a></p></div>
     </li>
     <li class="row" id="p7" data-cat="econometrics" data-code>
       <div class="who"><h2 class="grow-line">E-Commerce Churn and Baskets</h2><p>October 2026, churn and cross-selling</p></div>
       <div class="what"><p class="why">Online shops want to spot customers about to stop buying, and to know which products sell together.</p><p>My prediction beat the simple check of who bought recently. I also found 249 product-bundle rules. Grouping customers into types worked poorly.</p><p class="tech">PostgreSQL, Docker, Logistic Regression, Apriori, PCA / K-Means</p></div>
-      <div class="out"><p class="fact">776,577 order lines</p><p class="go"><a class="lnk" href="https://github.com/Downey112/ecom-churn-basket" target="_blank" rel="noopener" aria-label="Read the code: E-Commerce Churn and Baskets">Read the code</a></p></div>
+      <div class="out"><p class="fact">776,577 order lines</p><p class="go"><a class="lnk" href="https://github.com/Downey112/ecom-churn-basket" target="_blank" rel="noopener">Read the code<span class="sr">: E-Commerce Churn and Baskets</span></a></p></div>
     </li>
     <li class="row" id="p8" data-cat="econometrics" data-code>
       <div class="who"><h2 class="grow-line">MongoDB RFM Segmentation</h2><p>December 2026, customer analytics</p></div>
       <div class="what"><p class="why">An online shop wants to know which customers are its best and which have drifted away.</p><p>On 11,904 simulated Malaysian orders, 1,200 customers split into 561 Champions and 639 Lost. The MongoDB totals match a separate pandas check exactly. Results are in a Power BI report.</p><p class="tech">MongoDB aggregation, Python, K-Means, pytest (52 tests), Power BI (PBIP)</p></div>
-      <div class="out"><p class="fact">1,200 simulated customers</p><p class="go"><a class="lnk" href="https://github.com/Downey112/mongodb-rfm-analysis" target="_blank" rel="noopener" aria-label="Read the code: MongoDB RFM Segmentation">Read the code</a></p></div>
+      <div class="out"><p class="fact">1,200 simulated customers</p><p class="go"><a class="lnk" href="https://github.com/Downey112/mongodb-rfm-analysis" target="_blank" rel="noopener">Read the code<span class="sr">: MongoDB RFM Segmentation</span></a></p></div>
     </li>
     <li class="row" id="p9" data-cat="econometrics" data-code>
       <div class="who"><h2 class="grow-line">Employee Turnover</h2><p>October 2026, people analytics</p></div>
       <div class="what"><p class="why">Firms spend money keeping staff, but rarely know who will leave or whether the spending pays off.</p><p>Across 45 cost scenarios, using my risk scores beat helping nobody or everybody in only 4. My advice is to test the programme first.</p><p class="tech">lifelines (Cox PH), Survival Analysis, Power BI (PBIP), Decision Analysis</p></div>
-      <div class="out"><p class="fact">1,116 employees, 45 cost scenarios</p><p class="go"><a class="lnk" href="https://github.com/Downey112/hr-attrition-decision" target="_blank" rel="noopener" aria-label="Read the code: Employee Turnover">Read the code</a></p></div>
+      <div class="out"><p class="fact">1,116 employees, 45 cost scenarios</p><p class="go"><a class="lnk" href="https://github.com/Downey112/hr-attrition-decision" target="_blank" rel="noopener">Read the code<span class="sr">: Employee Turnover</span></a></p></div>
     </li>
     <li class="row" id="p10" data-cat="pipelines" data-code>
       <div class="who"><h2 class="grow-line">PriceCatcher Anomalies</h2><p>October 2026, public-sector analytics</p></div>
       <div class="what"><p class="why">Price inspectors cannot visit every shop, so they need a shortlist of prices worth checking.</p><p>I planted lasting 20% price rises as a test. A simple method caught 21% of them and two fancier ones caught 9% to 11%. A flag only tells an inspector where to look.</p><p class="tech">scikit-learn, Anomaly Detection, Power BI (PBIP), Open Data (data.gov.my)</p></div>
-      <div class="out"><p class="fact">16.6 million shop prices</p><p class="go"><a class="lnk" href="https://github.com/Downey112/pricecatcher-anomaly" target="_blank" rel="noopener" aria-label="Read the code: PriceCatcher Anomalies">Read the code</a></p></div>
+      <div class="out"><p class="fact">16.6 million shop prices</p><p class="go"><a class="lnk" href="https://github.com/Downey112/pricecatcher-anomaly" target="_blank" rel="noopener">Read the code<span class="sr">: PriceCatcher Anomalies</span></a></p></div>
     </li>
     <li class="row" id="p11" data-cat="econometrics" data-code>
       <div class="who"><h2 class="grow-line">MPL Season 18 Predictor</h2><p>October 2026, sports analytics</p></div>
       <div class="what"><p class="why">Who was likely to win the Mobile Legends Malaysia Season 18 playoffs?</p><p>SRG won the title in 62.9% of simulations. A review found the model’s test score too optimistic, so the report shows a stricter one beside it.</p><p class="tech">NumPy, Monte Carlo, Power BI (PBIP), Esports Data</p></div>
-      <div class="out"><p class="fact">50,000 simulated brackets</p><p class="go"><a class="lnk" href="https://github.com/Downey112/mpl-my-s18-ml-predictor" target="_blank" rel="noopener" aria-label="Read the code: MPL Season 18 Predictor">Read the code</a></p></div>
+      <div class="out"><p class="fact">50,000 simulated brackets</p><p class="go"><a class="lnk" href="https://github.com/Downey112/mpl-my-s18-ml-predictor" target="_blank" rel="noopener">Read the code<span class="sr">: MPL Season 18 Predictor</span></a></p></div>
     </li>
     <li class="row" id="p12" data-cat="econometrics" data-code>
       <div class="who"><h2 class="grow-line">LRT Ridership Events</h2><p>October 2026, public transport</p></div>
       <div class="what"><p class="why">Did free fares and network changes actually affect how many people ride Klang Valley trains?</p><p>The free month in June 2022 added 19% to 34% more riders on three lines. LRT Shah Alam lost about 4 in 10 weekday riders once it started charging. The effect of the My50 pass couldn’t be measured.</p><p class="tech">Python, Placebo Tests, Power BI (PBIP), Open Data</p></div>
-      <div class="out"><p class="fact">6 events, 3 checks each</p><p class="go"><a class="lnk" href="https://github.com/Downey112/lrt-ridership-events" target="_blank" rel="noopener" aria-label="Read the code: LRT Ridership Events">Read the code</a></p></div>
+      <div class="out"><p class="fact">6 events, 3 checks each</p><p class="go"><a class="lnk" href="https://github.com/Downey112/lrt-ridership-events" target="_blank" rel="noopener">Read the code<span class="sr">: LRT Ridership Events</span></a></p></div>
     </li>
     <li class="row" id="p13" data-cat="econometrics" data-code>
       <div class="who"><h2 class="grow-line">Malaysia Affordability Atlas</h2><p>November 2026, cost of living</p></div>
       <div class="what"><p class="why">Which Malaysian households feel the most cost-of-living pressure?</p><p>Buying a 17-item basket four times a month takes 30.8% of income for a household at Kelantan’s 10th percentile, and 10.6% at Selangor’s.</p><p class="tech">SQL (DuckDB), Python, Power BI (PBIP), Open Data</p></div>
-      <div class="out"><p class="fact">16 states, 45 checks</p><p class="go"><a class="lnk" href="https://github.com/Downey112/malaysia-affordability-atlas" target="_blank" rel="noopener" aria-label="Read the code: Malaysia Affordability Atlas">Read the code</a></p></div>
+      <div class="out"><p class="fact">16 states, 45 checks</p><p class="go"><a class="lnk" href="https://github.com/Downey112/malaysia-affordability-atlas" target="_blank" rel="noopener">Read the code<span class="sr">: Malaysia Affordability Atlas</span></a></p></div>
     </li>
     <li class="row" id="p14" data-cat="pipelines" data-code>
       <div class="who"><h2 class="grow-line">Korea’s AI Bet</h2><p>November 2026, trade and public finance</p></div>
       <div class="what"><p class="why">Korea proposes huge 2027 spending on AI and chips. Can the current chip boom pay for it?</p><p>Chip exports grew about tenfold in value from early 2023, and higher prices made up 55% of the rise. The plan needs 3.0 times the corporate tax collected in 2024.</p><p class="tech">Python, SQL (DuckDB), Power BI (PBIP), Open Data APIs</p></div>
-      <div class="out"><p class="fact">321 months of data, 17 checks</p><p class="go"><a class="lnk" href="https://github.com/Downey112/korea-ai-bet" target="_blank" rel="noopener" aria-label="Read the code: Korea’s AI Bet">Read the code</a></p></div>
+      <div class="out"><p class="fact">321 months of data, 17 checks</p><p class="go"><a class="lnk" href="https://github.com/Downey112/korea-ai-bet" target="_blank" rel="noopener">Read the code<span class="sr">: Korea’s AI Bet</span></a></p></div>
     </li>
     <li class="row" id="p15" data-cat="econometrics" data-code>
       <div class="who"><h2 class="grow-line">Marketing ROI Study</h2><p>October 2026, promotions and media</p></div>
       <div class="what"><p class="why">Which promotion should a shop run, and how much should it spend on advertising?</p><p>On simulated sales, my methods recovered the true promotion effects and the best budget. They could not pin down the most that advertising can achieve.</p><p class="tech">PostgreSQL, Docker, Split-plot ANOVA, Marketing Mix Model, Streamlit</p></div>
-      <div class="out"><p class="fact">Simulated, so the truth is known</p><p class="go"><a class="lnk" href="https://github.com/Downey112/Multi-Channel-Retail-Demand-Forecasting-Marketing-ROI-Optimizer" target="_blank" rel="noopener" aria-label="Read the code: Marketing ROI Study">Read the code</a></p></div>
+      <div class="out"><p class="fact">Simulated, so the truth is known</p><p class="go"><a class="lnk" href="https://github.com/Downey112/Multi-Channel-Retail-Demand-Forecasting-Marketing-ROI-Optimizer" target="_blank" rel="noopener">Read the code<span class="sr">: Marketing ROI Study</span></a></p></div>
     </li>
     <li class="row" id="p16" data-cat="pipelines" data-code>
       <div class="who"><h2 class="grow-line">DOSM Trade Engine</h2><p>October 2026, trade statistics</p></div>
       <div class="what"><p class="why">Malaysia’s official trade figures need cleaning and checking before they can tell a clear story.</p><p>It flags 8 unusual export months and 25 sector jumps or drops, and stops automatically if a check fails.</p><p class="tech">Python, pandas, Power BI, 51 DAX Measures, Z-Score Anomaly</p></div>
-      <div class="out"><p class="fact">320 months, 51 DAX measures</p><p class="go"><a class="lnk" href="https://github.com/Downey112/dosm_trade_engine" target="_blank" rel="noopener" aria-label="Read the code: DOSM Trade Engine">Read the code</a></p></div>
+      <div class="out"><p class="fact">320 months, 51 DAX measures</p><p class="go"><a class="lnk" href="https://github.com/Downey112/dosm_trade_engine" target="_blank" rel="noopener">Read the code<span class="sr">: DOSM Trade Engine</span></a></p></div>
     </li>
     <li class="row" id="p17" data-cat="apps" data-live data-code>
       <div class="who"><h2 class="grow-line">BudiPulse</h2><p>September 2026, public data app</p></div>
       <div class="what"><p class="why">How far are market fuel prices above the BUDI MADANI subsidised prices for RON95 and diesel?</p><p>A calculator estimates your monthly fuel cost against the 300-litre subsidised quota.</p><p class="tech">Python, PostgreSQL, Streamlit, GitHub Actions, OpenDOSM</p></div>
-      <div class="out"><p class="fact">Fuel prices, updated twice a week</p><p class="go"><a class="btn" href="https://budi-pulse.streamlit.app" target="_blank" rel="noopener" aria-label="Open the app: BudiPulse">Open the app</a><a class="lnk" href="https://github.com/Downey112/budi-pulse" target="_blank" rel="noopener" aria-label="Read the code: BudiPulse">Read the code</a></p></div>
+      <div class="out"><p class="fact">Fuel prices, updated twice a week</p><p class="go"><a class="btn" href="https://budi-pulse.streamlit.app" target="_blank" rel="noopener">Open the app<span class="sr">: BudiPulse</span></a><a class="lnk" href="https://github.com/Downey112/budi-pulse" target="_blank" rel="noopener">Read the code<span class="sr">: BudiPulse</span></a></p></div>
     </li>
     <li class="row" id="p18" data-cat="econometrics">
       <div class="who"><h2 class="grow-line">Smartphone Purchase Study</h2><p>2026, honours thesis at UiTM</p></div>
@@ -160,82 +160,82 @@
     <li class="row" id="p19" data-cat="pipelines" data-code>
       <div class="who"><h2 class="grow-line">Telco Churn Dashboard</h2><p>2024, customer retention</p></div>
       <div class="what"><p class="why">A phone company wants to know which customers cancel, and when.</p><p>1,037 customers left within their first year, so newer customers are the risk group.</p><p class="tech">Power BI, DAX, Customer Retention, Cohort Analysis</p></div>
-      <div class="out"><p class="fact">7,043 customers</p><p class="go"><a class="lnk" href="https://github.com/Downey112/DSC651-TelcoChurn-PowerBI" target="_blank" rel="noopener" aria-label="Read the code: Telco Churn Dashboard">Read the code</a></p></div>
+      <div class="out"><p class="fact">7,043 customers</p><p class="go"><a class="lnk" href="https://github.com/Downey112/DSC651-TelcoChurn-PowerBI" target="_blank" rel="noopener">Read the code<span class="sr">: Telco Churn Dashboard</span></a></p></div>
     </li>
     <li class="row" id="p20" data-cat="apps" data-live data-code>
       <div class="who"><h2 class="grow-line">WealthWatch</h2><p>October 2026, personal finance</p></div>
       <div class="what"><p class="why">People want a clear monthly picture of their money, broken down by category.</p><p>It’s live, and 53 automated tests check the service behind it.</p><p class="tech">React, FastAPI, Supabase (PostgreSQL), Vercel, pytest (53 Tests)</p></div>
-      <div class="out"><p class="fact">53 automated tests</p><p class="go"><a class="btn" href="https://wealthwatch-six.vercel.app" target="_blank" rel="noopener" aria-label="Open the app: WealthWatch">Open the app</a><a class="lnk" href="https://github.com/Downey112/wealthwatch" target="_blank" rel="noopener" aria-label="Read the code: WealthWatch">Read the code</a></p></div>
+      <div class="out"><p class="fact">53 automated tests</p><p class="go"><a class="btn" href="https://wealthwatch-six.vercel.app" target="_blank" rel="noopener">Open the app<span class="sr">: WealthWatch</span></a><a class="lnk" href="https://github.com/Downey112/wealthwatch" target="_blank" rel="noopener">Read the code<span class="sr">: WealthWatch</span></a></p></div>
     </li>
     <li class="row" id="p21" data-cat="apps" data-code>
       <div class="who"><h2 class="grow-line">SpaceX Landing Prediction</h2><p>November 2026</p></div>
       <div class="what"><p class="why">Predicts whether a SpaceX Falcon 9 booster will land, using 90 past launches. The models were right on 83.3% of test launches.</p><p class="tech">Python, SQL, Folium, Plotly Dash, scikit-learn</p></div>
-      <div class="out"><p class="fact">83.3% right on test launches</p><p class="go"><a class="lnk" href="https://github.com/Downey112/ibm-ds-capstone-spacex" target="_blank" rel="noopener" aria-label="Read the code: SpaceX Landing Prediction">Read the code</a></p></div>
+      <div class="out"><p class="fact">83.3% right on test launches</p><p class="go"><a class="lnk" href="https://github.com/Downey112/ibm-ds-capstone-spacex" target="_blank" rel="noopener">Read the code<span class="sr">: SpaceX Landing Prediction</span></a></p></div>
     </li>
     <li class="row" id="p22" data-cat="apps" data-live data-code>
       <div class="who"><h2 class="grow-line">Program Risk MY</h2><p>October 2026</p></div>
       <div class="what"><p class="why">Ranks fields of study by how risky they are for Malaysian graduates, using national survey data from 2020 to 2025, and forecasts ahead.</p><p class="tech">Python, Streamlit, Forecasting</p></div>
-      <div class="out"><p class="fact">Graduate risk by field, 2020 to 2025</p><p class="go"><a class="btn" href="https://programriskmy.streamlit.app/" target="_blank" rel="noopener" aria-label="Open the app: Program Risk MY">Open the app</a><a class="lnk" href="https://github.com/Downey112/program-risk-my" target="_blank" rel="noopener" aria-label="Read the code: Program Risk MY">Read the code</a></p></div>
+      <div class="out"><p class="fact">Graduate risk by field, 2020 to 2025</p><p class="go"><a class="btn" href="https://programriskmy.streamlit.app/" target="_blank" rel="noopener">Open the app<span class="sr">: Program Risk MY</span></a><a class="lnk" href="https://github.com/Downey112/program-risk-my" target="_blank" rel="noopener">Read the code<span class="sr">: Program Risk MY</span></a></p></div>
     </li>
     <li class="row" id="p23" data-cat="ai" data-code>
       <div class="who"><h2 class="grow-line">PriceCatcher Retail Pricing</h2><p>October 2026</p></div>
       <div class="what"><p class="why">Looks at how grocery prices differ between shops and types of store, using more than 20 million government price records.</p><p class="tech">DuckDB, Fixed-effects OLS, Power BI (34 measures)</p></div>
-      <div class="out"><p class="fact">Over 20 million price records</p><p class="go"><a class="lnk" href="https://github.com/Downey112/pricecatcher-retail-pricing" target="_blank" rel="noopener" aria-label="Read the code: PriceCatcher Retail Pricing">Read the code</a></p></div>
+      <div class="out"><p class="fact">Over 20 million price records</p><p class="go"><a class="lnk" href="https://github.com/Downey112/pricecatcher-retail-pricing" target="_blank" rel="noopener">Read the code<span class="sr">: PriceCatcher Retail Pricing</span></a></p></div>
     </li>
     <li class="row" id="p24" data-cat="econometrics" data-code>
       <div class="who"><h2 class="grow-line">EV Conformal</h2><p>October 2026</p></div>
       <div class="what"><p class="why">Stress-tests a published way of putting uncertainty ranges on electric-vehicle charging forecasts.</p><p class="tech">Python, Conformal Prediction, Hierarchical Forecasting</p></div>
-      <div class="out"><p class="fact">Uncertainty for charging forecasts</p><p class="go"><a class="lnk" href="https://github.com/Downey112/ev-conformal" target="_blank" rel="noopener" aria-label="Read the code: EV Conformal">Read the code</a></p></div>
+      <div class="out"><p class="fact">Uncertainty for charging forecasts</p><p class="go"><a class="lnk" href="https://github.com/Downey112/ev-conformal" target="_blank" rel="noopener">Read the code<span class="sr">: EV Conformal</span></a></p></div>
     </li>
     <li class="row" id="p25" data-cat="ai" data-code>
       <div class="who"><h2 class="grow-line">Audit Fraud Detection</h2><p>June 2026</p></div>
       <div class="what"><p class="why">Looks for suspicious patterns in more than a million transactions, where fraud is rare.</p><p class="tech">SMOTE, Logistic Regression, Neural Networks</p></div>
-      <div class="out"><p class="fact">Over a million transactions</p><p class="go"><a class="lnk" href="https://github.com/Downey112/audit-fraud-detection" target="_blank" rel="noopener" aria-label="Read the code: Audit Fraud Detection">Read the code</a></p></div>
+      <div class="out"><p class="fact">Over a million transactions</p><p class="go"><a class="lnk" href="https://github.com/Downey112/audit-fraud-detection" target="_blank" rel="noopener">Read the code<span class="sr">: Audit Fraud Detection</span></a></p></div>
     </li>
     <li class="row" id="p26" data-cat="ai" data-code>
       <div class="who"><h2 class="grow-line">ESG Multi-Agent Auditor</h2><p>September 2026</p></div>
       <div class="what"><p class="why">A design where several AI helpers work together to audit companies’ reported greenhouse gas emissions.</p><p class="tech">Multi-Agent AI, Gemini Enterprise Agent Platform</p></div>
-      <div class="out"><p class="fact">A design for agents that audit emissions</p><p class="go"><a class="lnk" href="https://github.com/Downey112/esg-multiagent-auditor" target="_blank" rel="noopener" aria-label="Read the code: ESG Multi-Agent Auditor">Read the code</a></p></div>
+      <div class="out"><p class="fact">A design for agents that audit emissions</p><p class="go"><a class="lnk" href="https://github.com/Downey112/esg-multiagent-auditor" target="_blank" rel="noopener">Read the code<span class="sr">: ESG Multi-Agent Auditor</span></a></p></div>
     </li>
     <li class="row" id="p27" data-cat="econometrics" data-code>
       <div class="who"><h2 class="grow-line">Wage Cost Model 2027</h2><p>October 2026</p></div>
       <div class="what"><p class="why">A spreadsheet showing what the new wage levels mean for employer costs and workers’ take-home pay.</p><p class="tech">Excel, Payroll Modelling</p></div>
-      <div class="out"><p class="fact">Employer cost, in Excel</p><p class="go"><a class="lnk" href="https://github.com/Downey112/belanjawan-2027-wage-cost-model" target="_blank" rel="noopener" aria-label="Read the code: Wage Cost Model 2027">Read the code</a></p></div>
+      <div class="out"><p class="fact">Employer cost, in Excel</p><p class="go"><a class="lnk" href="https://github.com/Downey112/belanjawan-2027-wage-cost-model" target="_blank" rel="noopener">Read the code<span class="sr">: Wage Cost Model 2027</span></a></p></div>
     </li>
     <li class="row" id="p28" data-cat="apps" data-live data-code>
       <div class="who"><h2 class="grow-line">Inclusive Economy Blueprint</h2><p>September 2026</p></div>
       <div class="what"><p class="why">An interactive site for trying out fairer tax and spending ideas, step-by-step living wages, and safety nets for low-cost public housing residents.</p><p class="tech">Interactive SPA, Data Visualisation</p></div>
-      <div class="out"><p class="fact">Tax and wage ideas to try out</p><p class="go"><a class="btn" href="https://Downey112.github.io/malaysia-inclusive-economy-blueprint/" target="_blank" rel="noopener" aria-label="Open the site: Inclusive Economy Blueprint">Open the site</a><a class="lnk" href="https://github.com/Downey112/malaysia-inclusive-economy-blueprint" target="_blank" rel="noopener" aria-label="Read the code: Inclusive Economy Blueprint">Read the code</a></p></div>
+      <div class="out"><p class="fact">Tax and wage ideas to try out</p><p class="go"><a class="btn" href="https://Downey112.github.io/malaysia-inclusive-economy-blueprint/" target="_blank" rel="noopener">Open the site<span class="sr">: Inclusive Economy Blueprint</span></a><a class="lnk" href="https://github.com/Downey112/malaysia-inclusive-economy-blueprint" target="_blank" rel="noopener">Read the code<span class="sr">: Inclusive Economy Blueprint</span></a></p></div>
     </li>
     <li class="row" id="p29" data-cat="pipelines" data-code>
       <div class="who"><h2 class="grow-line">Perasaan Malaysia</h2><p>September 2026</p></div>
       <div class="what"><p class="why">Every day it automatically saves Malaysia’s official 7-day weather forecast into an online spreadsheet.</p><p class="tech">GitHub Actions, data.gov.my API, Google Sheets</p></div>
-      <div class="out"><p class="fact">Daily weather forecasts, archived</p><p class="go"><a class="lnk" href="https://github.com/Downey112/perasaan-malaysia" target="_blank" rel="noopener" aria-label="Read the code: Perasaan Malaysia">Read the code</a></p></div>
+      <div class="out"><p class="fact">Daily weather forecasts, archived</p><p class="go"><a class="lnk" href="https://github.com/Downey112/perasaan-malaysia" target="_blank" rel="noopener">Read the code<span class="sr">: Perasaan Malaysia</span></a></p></div>
     </li>
     <li class="row" id="p30" data-cat="pipelines" data-code>
       <div class="who"><h2 class="grow-line">GitHub Ecosystem Helper</h2><p>October 2026</p></div>
       <div class="what"><p class="why">An automated helper that keeps my code projects healthy: checking outdated software, sorting issues and reviewing my portfolio.</p><p class="tech">GitHub Actions, Automation</p></div>
-      <div class="out"><p class="fact">Keeps my repositories healthy</p><p class="go"><a class="lnk" href="https://github.com/Downey112/antigravity-github-ecosystem" target="_blank" rel="noopener" aria-label="Read the code: GitHub Ecosystem Helper">Read the code</a></p></div>
+      <div class="out"><p class="fact">Keeps my repositories healthy</p><p class="go"><a class="lnk" href="https://github.com/Downey112/antigravity-github-ecosystem" target="_blank" rel="noopener">Read the code<span class="sr">: GitHub Ecosystem Helper</span></a></p></div>
     </li>
     <li class="row" id="p31" data-cat="ai" data-code>
       <div class="who"><h2 class="grow-line">free-worker</h2><p>October 2026</p></div>
       <div class="what"><p class="why">Sends each task to a free AI service that still has usage left, and switches automatically when one runs out.</p><p class="tech">Python, MCP, Claude Code</p></div>
-      <div class="out"><p class="fact">Routes tasks across free AI models</p><p class="go"><a class="lnk" href="https://github.com/Downey112/free-worker" target="_blank" rel="noopener" aria-label="Read the code: free-worker">Read the code</a></p></div>
+      <div class="out"><p class="fact">Routes tasks across free AI models</p><p class="go"><a class="lnk" href="https://github.com/Downey112/free-worker" target="_blank" rel="noopener">Read the code<span class="sr">: free-worker</span></a></p></div>
     </li>
     <li class="row" id="p32" data-cat="ai" data-code>
       <div class="who"><h2 class="grow-line">threads-mcp</h2><p>October 2026</p></div>
       <div class="what"><p class="why">Lets my AI assistant search and read Threads (Meta’s social app) for topic research, with results saved as a spreadsheet.</p><p class="tech">Python, MCP, Threads API</p></div>
-      <div class="out"><p class="fact">Lets an AI assistant search Threads</p><p class="go"><a class="lnk" href="https://github.com/Downey112/threads-mcp" target="_blank" rel="noopener" aria-label="Read the code: threads-mcp">Read the code</a></p></div>
+      <div class="out"><p class="fact">Lets an AI assistant search Threads</p><p class="go"><a class="lnk" href="https://github.com/Downey112/threads-mcp" target="_blank" rel="noopener">Read the code<span class="sr">: threads-mcp</span></a></p></div>
     </li>
     <li class="row" id="p33" data-cat="ai" data-code>
       <div class="who"><h2 class="grow-line">GAIA Agent</h2><p>October 2026</p></div>
       <div class="what"><p class="why">An AI assistant that searches the web, reads files and understands images, audio and videos to answer questions. Scored 85% (17 of 20) on a test.</p><p class="tech">smolagents, Gemini API, GAIA 85%</p></div>
-      <div class="out"><p class="fact">85% on a 20-question test</p><p class="go"><a class="lnk" href="https://github.com/Downey112/hf-agents-course-gaia" target="_blank" rel="noopener" aria-label="Read the code: GAIA Agent">Read the code</a></p></div>
+      <div class="out"><p class="fact">85% on a 20-question test</p><p class="go"><a class="lnk" href="https://github.com/Downey112/hf-agents-course-gaia" target="_blank" rel="noopener">Read the code<span class="sr">: GAIA Agent</span></a></p></div>
     </li>
     <li class="row" id="p34" data-cat="apps" data-live data-code>
       <div class="who"><h2 class="grow-line">The Residual</h2><p>October 2026</p></div>
       <div class="what"><p class="why">A blog digging into Malaysian open data to find what the headlines leave out.</p><p class="tech">Vercel, Data Writing</p></div>
-      <div class="out"><p class="fact">A blog about Malaysian open data</p><p class="go"><a class="btn" href="https://the-residual-lilac.vercel.app" target="_blank" rel="noopener" aria-label="Open the blog: The Residual">Open the blog</a><a class="lnk" href="https://github.com/Downey112/the-residual" target="_blank" rel="noopener" aria-label="Read the code: The Residual">Read the code</a></p></div>
+      <div class="out"><p class="fact">A blog about Malaysian open data</p><p class="go"><a class="btn" href="https://the-residual-lilac.vercel.app" target="_blank" rel="noopener">Open the blog<span class="sr">: The Residual</span></a><a class="lnk" href="https://github.com/Downey112/the-residual" target="_blank" rel="noopener">Read the code<span class="sr">: The Residual</span></a></p></div>
     </li>
   </ol>
   <p class="none" hidden>No project matches that. <button class="lnk" type="button">Show all 34</button></p>
