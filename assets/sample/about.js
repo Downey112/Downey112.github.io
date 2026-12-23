@@ -9,6 +9,10 @@ let field = null, plain = null, face = null, shape = null, box = null, fall = -1
 
 const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' });
 $$('.site, .tile').forEach(el => seen.observe(el));
+const soon = new IntersectionObserver(list => list.forEach(e => {  // pictures are fetched and decoded a screen or two ahead, never on arrival
+  if (!e.isIntersecting) return; soon.unobserve(e.target); $$('img', e.target).forEach(i => { i.loading = 'eager'; i.decode().catch(() => {}); });
+}), { rootMargin: '0px 0px 220% 0px' });
+$$('.site, .tile').forEach(el => soon.observe(el));
 
 const sections = page(layout);
 $$('.site').forEach(el => el.addEventListener('focusin', e => {    // a poster can lie under the next one: bring it back for the keyboard

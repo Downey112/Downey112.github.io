@@ -39,11 +39,11 @@ function furniture(y) {
   if (dock.hidden) return;
   links.forEach((l, i) => { const g = light(under(y + view / 2 + (i + .5 - links.length / 2) * 24).ground); if (l.light !== g) l.classList.toggle('light', l.light = g); });
   const mid = sections.findLast(s => s.top <= y + VH / 2) || sections[0], pos = mid.i + clamp((y + VH / 2 - mid.top) / mid.h) - .5;
-  if (Math.abs(pos - furniture.pos) < .004) return;
+  if (Math.abs(pos - furniture.pos) < .03) return;               // a bar changes by less than a pixel in between
   furniture.pos = pos;
   links.forEach((a, i) => {
-    const w = (.2 + .8 * Math.exp(-.5 * ((i - pos) / 1.15) ** 2)).toFixed(2); if (a.w !== w) { a.w = w; a.firstChild.style.transform = `scaleX(${w})`; }
-    if (i === mid.i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    const w = Math.round((.2 + .8 * Math.exp(-.5 * ((i - pos) / 1.15) ** 2)) * 26) / 26;          // whole pixels of its 26px if (a.w !== w) { a.w = w; a.firstChild.style.transform = `scaleX(${w})`; }
+    if ((i === mid.i) !== !!a.here) { a.here = i === mid.i; if (a.here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
   });
 }
 furniture.pos = -1;
