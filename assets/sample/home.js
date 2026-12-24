@@ -140,6 +140,9 @@ function paper(s) {
 function draft(key) { sketch(...paper(byKey[key]), shapes[key][scene.S[key].stillBeat || 0], scene.S[key].inks); }
 function stillWordmark() { mark ||= new Wordmark(); mark.place(...heroBox()); cutout(...paper(hero), mark.tris, mark.build(), scene.S.hero.inks); }
 function wordmark() {
+  // On a touch screen the canvas is as tall as the screen from the start (the rest hangs below the view), so a toolbar
+  // that comes and goes never changes its size: some WebKit builds show nothing after a canvas is resized.
+  canvas.style.height = ''; if (coarse()) canvas.style.height = `${Math.max(canvas.clientHeight, screen.height)}px`;
   field.resize(W, canvas.clientHeight, dpr);
   const [box, quiet] = heroBox();
   hero.text = quiet[0] ? [0, 0, quiet[0].right, quiet[0].bottom] : [0, 0, W, box.y - 4]; hero.loose = false;
@@ -370,7 +373,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) wake
 
 // What the drawing was made for. In a phone's own browser these stay the same while the address bar slides away, so
 // nothing is redrawn. An app's built-in browser (LinkedIn, Instagram) resizes the whole page instead, and svh with it.
-const fit = () => [root.clientWidth, hero.stage.offsetHeight, canvas.clientHeight].join();
+const coarse = () => matchMedia('(pointer: coarse)').matches, fit = () => [root.clientWidth, hero.stage.offsetHeight, canvas.clientHeight].join();
 let timer = 0;
 function refit(force) {
   clearTimeout(timer); timer = setTimeout(() => {
@@ -378,7 +381,7 @@ function refit(force) {
     arrange(); dpr = Math.min(devicePixelRatio || 1, 2); layout(); wake();
   }, 140);
 }
-addEventListener('resize', () => { view = innerHeight; wake(); refit(!matchMedia('(pointer: coarse)').matches); });
+addEventListener('resize', () => { view = innerHeight; wake(); refit(!coarse()); });
 document.fonts.addEventListener?.('loadingdone', () => { if (scene) refit(true); });      // a font that came late has moved the text
 
 // ---------------------------------------------------------------------------------- start
