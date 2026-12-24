@@ -117,7 +117,7 @@ function heroBox() {
   return [{ x: m.left - st.left, y: m.top - st.top, w: m.width, h: m.height }, quiet];
 }
 function layout() {
-  measure(); layout.stacked = stacked.matches;
+  measure(); layout.stacked = stacked.matches; layout.fit = fit();
   if (!scene || (!field && !plain)) return;                      // still downloading
   if (field) wordmark(); else stillWordmark();
   sections.forEach(s => {
@@ -368,13 +368,18 @@ addEventListener('pointercancel', () => { pointer.on = false; }, { passive: true
 addEventListener('scroll', () => { tip.classList.remove('on'); wake(); }, { passive: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
-let wide = innerWidth, tall = innerHeight, timer = 0;
-addEventListener('resize', () => {
-  // Phones resize when the address bar slides away: the canvas is already as tall as it can get, so ignore that.
-  const touch = matchMedia('(pointer: coarse)').matches; view = innerHeight; wake();
-  if (innerWidth === wide && touch && Math.abs(innerHeight - tall) < 160 && small.matches === arrange.small && stacked.matches === layout.stacked) return;
-  clearTimeout(timer); timer = setTimeout(() => { wide = innerWidth; tall = innerHeight; arrange(); dpr = Math.min(devicePixelRatio || 1, 2); layout(); wake(); }, 140);
-});
+// What the drawing was made for. In a phone's own browser these stay the same while the address bar slides away, so
+// nothing is redrawn. An app's built-in browser (LinkedIn, Instagram) resizes the whole page instead, and svh with it.
+const fit = () => [root.clientWidth, hero.stage.offsetHeight, canvas.clientHeight].join();
+let timer = 0;
+function refit(force) {
+  clearTimeout(timer); timer = setTimeout(() => {
+    if (!force && fit() === layout.fit && small.matches === arrange.small && stacked.matches === layout.stacked) return;
+    arrange(); dpr = Math.min(devicePixelRatio || 1, 2); layout(); wake();
+  }, 140);
+}
+addEventListener('resize', () => { view = innerHeight; wake(); refit(!matchMedia('(pointer: coarse)').matches); });
+document.fonts.addEventListener?.('loadingdone', () => { if (scene) refit(true); });      // a font that came late has moved the text
 
 // ---------------------------------------------------------------------------------- start
 measure(); wake();
